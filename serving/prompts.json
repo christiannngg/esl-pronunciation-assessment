@@ -1,0 +1,1187 @@
+[
+ {
+  "id": "p01",
+  "text": "She is out of this world.",
+  "source": "SO762 utt 012600177",
+  "so762_split": "train",
+  "words": [
+   {
+    "text": "she",
+    "token": "she__0",
+    "phones": [
+     "SH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "is",
+    "token": "is__1",
+    "phones": [
+     "IH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "out",
+    "token": "out__0",
+    "phones": [
+     "AW0",
+     "T"
+    ]
+   },
+   {
+    "text": "of",
+    "token": "of__0",
+    "phones": [
+     "AH0",
+     "V"
+    ]
+   },
+   {
+    "text": "this",
+    "token": "this__0",
+    "phones": [
+     "DH",
+     "IH0",
+     "S"
+    ]
+   },
+   {
+    "text": "world",
+    "token": "world__0",
+    "phones": [
+     "W",
+     "ER0",
+     "L",
+     "D"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p02",
+  "text": "The house was very still.",
+  "source": "SO762 utt 023800368",
+  "so762_split": "train",
+  "words": [
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "house",
+    "token": "house__0",
+    "phones": [
+     "HH",
+     "AW0",
+     "S"
+    ]
+   },
+   {
+    "text": "was",
+    "token": "was__0",
+    "phones": [
+     "W",
+     "AH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "very",
+    "token": "very__0",
+    "phones": [
+     "V",
+     "EH1",
+     "R",
+     "IY0"
+    ]
+   },
+   {
+    "text": "still",
+    "token": "still__0",
+    "phones": [
+     "S",
+     "T",
+     "IH0",
+     "L"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p03",
+  "text": "We want to play a little game.",
+  "source": "SO762 utt 022080192",
+  "so762_split": "train",
+  "words": [
+   {
+    "text": "we",
+    "token": "we__0",
+    "phones": [
+     "W",
+     "IY0"
+    ]
+   },
+   {
+    "text": "want",
+    "token": "want__0",
+    "phones": [
+     "W",
+     "AA0",
+     "N",
+     "T"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__1",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "play",
+    "token": "play__0",
+    "phones": [
+     "P",
+     "L",
+     "EY0"
+    ]
+   },
+   {
+    "text": "a",
+    "token": "a__0",
+    "phones": [
+     "AH0"
+    ]
+   },
+   {
+    "text": "little",
+    "token": "little__0",
+    "phones": [
+     "L",
+     "IH1",
+     "T",
+     "L"
+    ]
+   },
+   {
+    "text": "game",
+    "token": "game__0",
+    "phones": [
+     "G",
+     "EY0",
+     "M"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p04",
+  "text": "Make sure you have a great one.",
+  "source": "SO762 utt 003060226",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "make",
+    "token": "make__0",
+    "phones": [
+     "M",
+     "EY0",
+     "K"
+    ]
+   },
+   {
+    "text": "sure",
+    "token": "sure__1",
+    "phones": [
+     "SH",
+     "UH0",
+     "AH0"
+    ]
+   },
+   {
+    "text": "you",
+    "token": "you__0",
+    "phones": [
+     "Y",
+     "UW0"
+    ]
+   },
+   {
+    "text": "have",
+    "token": "have__0",
+    "phones": [
+     "HH",
+     "AE0",
+     "V"
+    ]
+   },
+   {
+    "text": "a",
+    "token": "a__0",
+    "phones": [
+     "AH0"
+    ]
+   },
+   {
+    "text": "great",
+    "token": "great__0",
+    "phones": [
+     "G",
+     "R",
+     "EY0",
+     "T"
+    ]
+   },
+   {
+    "text": "one",
+    "token": "one__0",
+    "phones": [
+     "W",
+     "AH0",
+     "N"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p05",
+  "text": "There is just so much work to do.",
+  "source": "SO762 utt 012280161",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "there",
+    "token": "there__0",
+    "phones": [
+     "DH",
+     "EH0",
+     "R"
+    ]
+   },
+   {
+    "text": "is",
+    "token": "is__1",
+    "phones": [
+     "IH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "just",
+    "token": "just__0",
+    "phones": [
+     "JH",
+     "AH0",
+     "S",
+     "T"
+    ]
+   },
+   {
+    "text": "so",
+    "token": "so__0",
+    "phones": [
+     "S",
+     "OW0"
+    ]
+   },
+   {
+    "text": "much",
+    "token": "much__0",
+    "phones": [
+     "M",
+     "AH0",
+     "CH"
+    ]
+   },
+   {
+    "text": "work",
+    "token": "work__0",
+    "phones": [
+     "W",
+     "ER0",
+     "K"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__1",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "do",
+    "token": "do__0",
+    "phones": [
+     "D",
+     "UH0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p06",
+  "text": "There may be a way to change all that.",
+  "source": "SO762 utt 024300001",
+  "so762_split": "train",
+  "words": [
+   {
+    "text": "there",
+    "token": "there__0",
+    "phones": [
+     "DH",
+     "EH0",
+     "R"
+    ]
+   },
+   {
+    "text": "may",
+    "token": "may__0",
+    "phones": [
+     "M",
+     "EY0"
+    ]
+   },
+   {
+    "text": "be",
+    "token": "be__0",
+    "phones": [
+     "B",
+     "IY0"
+    ]
+   },
+   {
+    "text": "a",
+    "token": "a__0",
+    "phones": [
+     "AH0"
+    ]
+   },
+   {
+    "text": "way",
+    "token": "way__0",
+    "phones": [
+     "W",
+     "EY0"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__1",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "change",
+    "token": "change__0",
+    "phones": [
+     "CH",
+     "EY0",
+     "N",
+     "JH"
+    ]
+   },
+   {
+    "text": "all",
+    "token": "all__0",
+    "phones": [
+     "AO0",
+     "L"
+    ]
+   },
+   {
+    "text": "that",
+    "token": "that__0",
+    "phones": [
+     "DH",
+     "AE0",
+     "T"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p07",
+  "text": "I will tell you the story of his death.",
+  "source": "SO762 utt 095580008",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "will",
+    "token": "will__0",
+    "phones": [
+     "W",
+     "IH0",
+     "L"
+    ]
+   },
+   {
+    "text": "tell",
+    "token": "tell__0",
+    "phones": [
+     "T",
+     "EH0",
+     "L"
+    ]
+   },
+   {
+    "text": "you",
+    "token": "you__0",
+    "phones": [
+     "Y",
+     "UW0"
+    ]
+   },
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "story",
+    "token": "story__0",
+    "phones": [
+     "S",
+     "T",
+     "AO1",
+     "R",
+     "IY0"
+    ]
+   },
+   {
+    "text": "of",
+    "token": "of__0",
+    "phones": [
+     "AH0",
+     "V"
+    ]
+   },
+   {
+    "text": "his",
+    "token": "his__0",
+    "phones": [
+     "HH",
+     "IH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "death",
+    "token": "death__0",
+    "phones": [
+     "D",
+     "EH0",
+     "TH"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p08",
+  "text": "The girl walked in and looked around.",
+  "source": "SO762 utt 096330015",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "girl",
+    "token": "girl__0",
+    "phones": [
+     "G",
+     "ER0",
+     "L"
+    ]
+   },
+   {
+    "text": "walked",
+    "token": "walked__0",
+    "phones": [
+     "W",
+     "AO0",
+     "K",
+     "T"
+    ]
+   },
+   {
+    "text": "in",
+    "token": "in__0",
+    "phones": [
+     "IH0",
+     "N"
+    ]
+   },
+   {
+    "text": "and",
+    "token": "and__0",
+    "phones": [
+     "AE0",
+     "N",
+     "D"
+    ]
+   },
+   {
+    "text": "looked",
+    "token": "looked__0",
+    "phones": [
+     "L",
+     "UH0",
+     "K",
+     "T"
+    ]
+   },
+   {
+    "text": "around",
+    "token": "around__0",
+    "phones": [
+     "AH0",
+     "R",
+     "AW1",
+     "N",
+     "D"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p09",
+  "text": "You have to leave the house please.",
+  "source": "SO762 utt 010270301",
+  "so762_split": "train",
+  "words": [
+   {
+    "text": "you",
+    "token": "you__0",
+    "phones": [
+     "Y",
+     "UW0"
+    ]
+   },
+   {
+    "text": "have",
+    "token": "have__0",
+    "phones": [
+     "HH",
+     "AE0",
+     "V"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__1",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "leave",
+    "token": "leave__0",
+    "phones": [
+     "L",
+     "IY0",
+     "V"
+    ]
+   },
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "house",
+    "token": "house__0",
+    "phones": [
+     "HH",
+     "AW0",
+     "S"
+    ]
+   },
+   {
+    "text": "please",
+    "token": "please__0",
+    "phones": [
+     "P",
+     "L",
+     "IY0",
+     "Z"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p10",
+  "text": "He was happy this morning like a boy.",
+  "source": "SO762 utt 034230051",
+  "so762_split": "train",
+  "words": [
+   {
+    "text": "he",
+    "token": "he__0",
+    "phones": [
+     "HH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "was",
+    "token": "was__0",
+    "phones": [
+     "W",
+     "AH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "happy",
+    "token": "happy__0",
+    "phones": [
+     "HH",
+     "AE1",
+     "P",
+     "IY0"
+    ]
+   },
+   {
+    "text": "this",
+    "token": "this__0",
+    "phones": [
+     "DH",
+     "IH0",
+     "S"
+    ]
+   },
+   {
+    "text": "morning",
+    "token": "morning__0",
+    "phones": [
+     "M",
+     "AO1",
+     "N",
+     "IH0",
+     "NG"
+    ]
+   },
+   {
+    "text": "like",
+    "token": "like__0",
+    "phones": [
+     "L",
+     "AY0",
+     "K"
+    ]
+   },
+   {
+    "text": "a",
+    "token": "a__0",
+    "phones": [
+     "AH0"
+    ]
+   },
+   {
+    "text": "boy",
+    "token": "boy__0",
+    "phones": [
+     "B",
+     "OY0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p11",
+  "text": "She did everything so well.",
+  "source": "SO762 utt 060480094",
+  "so762_split": "train",
+  "words": [
+   {
+    "text": "she",
+    "token": "she__0",
+    "phones": [
+     "SH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "did",
+    "token": "did__0",
+    "phones": [
+     "D",
+     "IH0",
+     "D"
+    ]
+   },
+   {
+    "text": "everything",
+    "token": "everything__0",
+    "phones": [
+     "EH1",
+     "V",
+     "R",
+     "IY0",
+     "TH",
+     "IH0",
+     "NG"
+    ]
+   },
+   {
+    "text": "so",
+    "token": "so__0",
+    "phones": [
+     "S",
+     "OW0"
+    ]
+   },
+   {
+    "text": "well",
+    "token": "well__0",
+    "phones": [
+     "W",
+     "EH0",
+     "L"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p12",
+  "text": "I believe we should all come with you.",
+  "source": "SO762 utt 096110012",
+  "so762_split": "train",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "believe",
+    "token": "believe__0",
+    "phones": [
+     "B",
+     "IH0",
+     "L",
+     "IY1",
+     "V"
+    ]
+   },
+   {
+    "text": "we",
+    "token": "we__0",
+    "phones": [
+     "W",
+     "IY0"
+    ]
+   },
+   {
+    "text": "should",
+    "token": "should__0",
+    "phones": [
+     "SH",
+     "UH0",
+     "D"
+    ]
+   },
+   {
+    "text": "all",
+    "token": "all__0",
+    "phones": [
+     "AO0",
+     "L"
+    ]
+   },
+   {
+    "text": "come",
+    "token": "come__0",
+    "phones": [
+     "K",
+     "AH0",
+     "M"
+    ]
+   },
+   {
+    "text": "with",
+    "token": "with__1",
+    "phones": [
+     "W",
+     "IH0",
+     "TH"
+    ]
+   },
+   {
+    "text": "you",
+    "token": "you__0",
+    "phones": [
+     "Y",
+     "UW0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p13",
+  "text": "What do you think we should do with it.",
+  "source": "SO762 utt 012280198",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "what",
+    "token": "what__0",
+    "phones": [
+     "W",
+     "AH0",
+     "T"
+    ]
+   },
+   {
+    "text": "do",
+    "token": "do__0",
+    "phones": [
+     "D",
+     "UH0"
+    ]
+   },
+   {
+    "text": "you",
+    "token": "you__0",
+    "phones": [
+     "Y",
+     "UW0"
+    ]
+   },
+   {
+    "text": "think",
+    "token": "think__0",
+    "phones": [
+     "TH",
+     "IH0",
+     "NG",
+     "K"
+    ]
+   },
+   {
+    "text": "we",
+    "token": "we__0",
+    "phones": [
+     "W",
+     "IY0"
+    ]
+   },
+   {
+    "text": "should",
+    "token": "should__0",
+    "phones": [
+     "SH",
+     "UH0",
+     "D"
+    ]
+   },
+   {
+    "text": "do",
+    "token": "do__0",
+    "phones": [
+     "D",
+     "UH0"
+    ]
+   },
+   {
+    "text": "with",
+    "token": "with__0",
+    "phones": [
+     "W",
+     "IH0",
+     "DH"
+    ]
+   },
+   {
+    "text": "it",
+    "token": "it__0",
+    "phones": [
+     "IH0",
+     "T"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p14",
+  "text": "How long was he going to be here.",
+  "source": "SO762 utt 096230013",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "how",
+    "token": "how__0",
+    "phones": [
+     "HH",
+     "AW0"
+    ]
+   },
+   {
+    "text": "long",
+    "token": "long__0",
+    "phones": [
+     "L",
+     "AH0",
+     "NG"
+    ]
+   },
+   {
+    "text": "was",
+    "token": "was__0",
+    "phones": [
+     "W",
+     "AH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "he",
+    "token": "he__0",
+    "phones": [
+     "HH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "going",
+    "token": "going__0",
+    "phones": [
+     "G",
+     "OW0",
+     "IH0",
+     "NG"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__1",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "be",
+    "token": "be__0",
+    "phones": [
+     "B",
+     "IY0"
+    ]
+   },
+   {
+    "text": "here",
+    "token": "here__0",
+    "phones": [
+     "HH",
+     "IH0",
+     "AH0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p15",
+  "text": "I must have time to think about it.",
+  "source": "SO762 utt 054280118",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "must",
+    "token": "must__0",
+    "phones": [
+     "M",
+     "AH0",
+     "S",
+     "T"
+    ]
+   },
+   {
+    "text": "have",
+    "token": "have__0",
+    "phones": [
+     "HH",
+     "AE0",
+     "V"
+    ]
+   },
+   {
+    "text": "time",
+    "token": "time__0",
+    "phones": [
+     "T",
+     "AY0",
+     "M"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__1",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "think",
+    "token": "think__0",
+    "phones": [
+     "TH",
+     "IH0",
+     "NG",
+     "K"
+    ]
+   },
+   {
+    "text": "about",
+    "token": "about__0",
+    "phones": [
+     "AH0",
+     "B",
+     "AW1",
+     "T"
+    ]
+   },
+   {
+    "text": "it",
+    "token": "it__0",
+    "phones": [
+     "IH0",
+     "T"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p16",
+  "text": "Three travelers found a strange purple treasure yesterday.",
+  "source": "custom (words from the SO762 dictionary; not in the corpus)",
+  "so762_split": null,
+  "words": [
+   {
+    "text": "three",
+    "token": "three__0",
+    "phones": [
+     "TH",
+     "R",
+     "IY0"
+    ]
+   },
+   {
+    "text": "travelers",
+    "token": "travelers__0",
+    "phones": [
+     "T",
+     "R",
+     "AE1",
+     "V",
+     "AH0",
+     "L",
+     "AH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "found",
+    "token": "found__0",
+    "phones": [
+     "F",
+     "AW0",
+     "N",
+     "D"
+    ]
+   },
+   {
+    "text": "a",
+    "token": "a__0",
+    "phones": [
+     "AH0"
+    ]
+   },
+   {
+    "text": "strange",
+    "token": "strange__0",
+    "phones": [
+     "S",
+     "T",
+     "R",
+     "EY0",
+     "N",
+     "JH"
+    ]
+   },
+   {
+    "text": "purple",
+    "token": "purple__0",
+    "phones": [
+     "P",
+     "ER1",
+     "P",
+     "L"
+    ]
+   },
+   {
+    "text": "treasure",
+    "token": "treasure__0",
+    "phones": [
+     "T",
+     "R",
+     "EH1",
+     "ZH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "yesterday",
+    "token": "yesterday__0",
+    "phones": [
+     "Y",
+     "EH1",
+     "S",
+     "T",
+     "AH0",
+     "D",
+     "EY0"
+    ]
+   }
+  ]
+ }
+]

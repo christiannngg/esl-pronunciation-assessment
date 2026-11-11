@@ -51,3 +51,6 @@ logs/
 *.zip
 PACK_MANIFEST.json
 processed/
+
+# Serving scratch space
+serving/work/

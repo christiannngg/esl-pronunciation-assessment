@@ -7,10 +7,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from src.preprocessing import alignment as AL
-
-
-class AlignmentError(ValueError):
-    """The alignment failed the structural checks (the app should show 'could not align your recording', not scores)."""
+from src.serving.errors import AlignmentError
 
 
 def words_from_textgrid(tg_path: Path | str, canonical: list[dict]) -> list[dict]:
@@ -18,7 +15,7 @@ def words_from_textgrid(tg_path: Path | str, canonical: list[dict]) -> list[dict
     cw = [{"text": w["text"], "phones": list(w["phones"]), "phone_scores": [0] * len(w["phones"]), "accuracy": 0, "stress": 0, "total": 0} for w in canonical]
     wrows, prows, problem = AL.ingest_so762_textgrid(Path(tg_path), "live", cw)
     if problem:
-        raise AlignmentError(problem)
+        raise AlignmentError(f"The recording does not match the sentence ({problem}).")
     return [{"word": w["word"], "start": float(w["start"]), "end": float(w["end"]),
              "phones": [{"phone": p["phone"], "start": float(p["start"]), "end": float(p["end"])} for p in prows if p["word_idx"] == w["word_idx"]]}
             for w in wrows]

@@ -35,3 +35,5 @@ pytest-cov==7.1.0
 # Web app (Sprint 9)
 fastapi==0.141.1
 uvicorn==0.54.0
+python-multipart==0.0.32
+httpx==0.28.1
