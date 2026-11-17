@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import subprocess
 import tempfile
 from collections.abc import Callable
@@ -12,6 +13,7 @@ from src.serving.errors import AudioError, ConfigurationError
 from src.serving.settings import Settings
 
 SAMPLE_RATE = 16_000
+logger = logging.getLogger(__name__)
 AUDIO_CLIPPED = "audio_clipped"
 
 Decoder = Callable[[bytes], np.ndarray]
@@ -39,6 +41,7 @@ def decode_with_ffmpeg(payload: bytes, timeout_s: float) -> np.ndarray:
         except subprocess.TimeoutExpired:
             raise AudioError("Decoding the recording took too long.") from None
     if result.returncode != 0 or not result.stdout:
+        logger.warning("ffmpeg failed (exit %s): %s", result.returncode, result.stderr.decode(errors="replace").strip()[-500:])
         raise AudioError("The recording could not be decoded.")
     return np.frombuffer(result.stdout, dtype=np.float32).copy()
 
