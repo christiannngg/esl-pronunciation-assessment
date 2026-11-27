@@ -1,0 +1,8 @@
+statistic,value
+n_clips,30.0
+clips_with_changed_flags,1.0
+max_flags_changed_in_one_clip,7.0
+max_abs_change_sentence_total,0.0
+median_max_boundary_ms,55.00000000000016
+max_boundary_ms,980.0
+mean_abs_change_word_accuracy,0.11097835566464101

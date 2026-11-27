@@ -1,0 +1,6 @@
+case,sprint,task,metric,better,before,after,delta,lo,hi,p,outcome
+class imbalance (US 3.3),3,phone_mispron_t1.0,macro_f1,higher,0.5040076269162617,0.5736296984119725,0.0696220714957108,0.0495919597378015,0.0844278896592204,0.0,fixed for detection (class weights + threshold)
+"over-fitting fix, selected variant (US 5.3)",5,sent_accuracy,rmse,lower,1.0708956740307125,1.1010847736975775,0.0301890996668652,0.0045272065824476,0.062990203465855,,stability improved; test RMSE did not improve
+"negative transfer, equal weights (US 6.2)",6,phone_mispron_t1.0,macro_f1,higher,0.6796934279019982,0.6541742266801198,-0.0255192012218784,-0.0452599208706217,-0.0093417850009322,0.004,negative transfer on the starved head
+GradNorm alpha 1.5 (US 6.3),6,phone_mispron_t1.0,macro_f1,higher,0.6796934279019982,0.6806869242488149,0.0009934963468167,-0.0119910226234259,0.0121999317553164,0.896,parity with single-task restored (not a rule-adopted fix)
+child/teen gap fix (US 8.3),8,phone_mispron_t1.0,adverse gap (macro-F1),lower,0.1195397877266157,0.1542632947672433,0.0347235070406275,-0.016876961493879,0.0753729143593022,0.256,negative result: gap did not narrow
