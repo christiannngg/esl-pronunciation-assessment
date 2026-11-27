@@ -1,0 +1,13 @@
+prompt_id,utt_id,speaker,age_group,gender,duration_s,expert_accuracy,expert_fluency,expert_prosodic,expert_total
+h01,000030012,3,child/teen,m,3.36,9,9,9,9
+h02,001140064,114,child/teen,m,3.914,9,9,8,9
+h03,007360280,736,adult,f,4.71,6,6,5,6
+h04,010990048,1099,adult,m,3.19,9,9,9,9
+h05,014080201,1408,adult,m,2.91,9,8,8,8
+h06,020160318,2016,adult,m,2.78,9,9,9,8
+h07,024510070,2451,adult,f,5.35,8,7,8,8
+h08,030270093,3027,child/teen,f,3.42,9,7,7,8
+h09,052200155,5220,child/teen,m,3.8,8,8,8,8
+h10,085840040,8584,child/teen,f,2.985,9,9,9,9
+h11,096120012,9612,adult,f,5.977,5,7,6,5
+h12,096470023,9647,adult,f,3.69,3,3,3,3

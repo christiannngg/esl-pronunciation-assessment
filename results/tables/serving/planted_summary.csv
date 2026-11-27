@@ -1,0 +1,8 @@
+sub,target_word,heard_as,normal_target_word_accuracy,normal_target_phone_flagged,normal_control_flags,normal_control_word_accuracy_mean,planted_target_word_accuracy,planted_target_phone_flagged,planted_control_flags,planted_control_word_accuracy_mean,planted_reads,normal_reads
+s1,this,dis (DH to D),10.0 10.0 10.0,0,0.0,9.89,8.2 8.1 8.1,0,0.0,9.92,,
+s2,very,wery (V to W),10.0 10.0 10.0,0,0.0,9.97,9.8 9.5 9.7,0,0.0,9.99,,
+s3,think,sink (TH to S),10.0 10.0 10.0,0,0.0,9.95,10.0 10.0 10.0,0,0.0,9.99,,
+s4,three,tree (TH to T),10.0 10.0 10.0,0,0.0,9.92,9.8 9.9 9.8,0,0.0,9.9,,
+s5,little,leetle (IH to IY),10.0 9.9 9.9,0,0.0,9.96,10.0 10.0 10.0,0,0.0,9.93,,
+s6,much,mush (CH to SH),10.0 10.0 9.9,0,0.0,9.94,10.0 10.0 10.0,0,0.0,9.98,,
+all,,,,0,,,,0,,,18.0,18.0

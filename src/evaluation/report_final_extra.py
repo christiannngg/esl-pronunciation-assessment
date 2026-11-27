@@ -224,6 +224,10 @@ def build_registry() -> list[dict]:
         reg.append(raw_entry(f"data.so762.{key}.n", "results/tables/eda/so762_imbalance_summary.csv", {"Unnamed: 0": label}, "n", 0))
     for label, key in (("l2arctic phone correct vs error", "phone"), ("l2arctic word has error", "word"), ("l2arctic utterance has error", "utterance")):
         reg.append(raw_entry(f"data.l2arctic.{key}.n", "results/tables/eda/l2arctic_imbalance_summary.csv", {"Unnamed: 0": label}, "n", 0))
+    hs = REPO / "results/tables/serving/heldout_replay_summary.csv"
+    if hs.exists():                                                   # Check 1 (docs/us92_no_participants.md); absent until the replay has been run
+        for stat in pd.read_csv(hs).statistic:
+            reg.append(raw_entry(f"heldout.{stat}", "results/tables/serving/heldout_replay_summary.csv", {"statistic": stat}, "value"))
     for key, value, source, evidence in PROSE:
         reg.append(prose_entry(key, value, source, evidence))
     for key, value, source, evidence, prec in CASEBOOK_PROSE:

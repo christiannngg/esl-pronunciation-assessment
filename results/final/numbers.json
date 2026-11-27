@@ -5969,6 +5969,246 @@
    "precision": 0
   },
   {
+   "key": "heldout.recordings",
+   "value": 12.0,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "recordings"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.scored",
+   "value": 12.0,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "scored"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.errors",
+   "value": 0.0,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "errors"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.sentence_accuracy_mae",
+   "value": 0.629,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "sentence_accuracy_mae"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.sentence_accuracy_bias",
+   "value": -0.04,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "sentence_accuracy_bias"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.sentence_accuracy_pearson",
+   "value": 0.915,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "sentence_accuracy_pearson"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.sentence_fluency_mae",
+   "value": 0.862,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "sentence_fluency_mae"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.sentence_fluency_bias",
+   "value": 0.304,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "sentence_fluency_bias"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.sentence_fluency_pearson",
+   "value": 0.657,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "sentence_fluency_pearson"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.sentence_prosodic_mae",
+   "value": 0.893,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "sentence_prosodic_mae"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.sentence_prosodic_bias",
+   "value": 0.159,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "sentence_prosodic_bias"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.sentence_prosodic_pearson",
+   "value": 0.748,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "sentence_prosodic_pearson"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.sentence_total_mae",
+   "value": 0.723,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "sentence_total_mae"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.sentence_total_bias",
+   "value": -0.073,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "sentence_total_bias"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.sentence_total_pearson",
+   "value": 0.875,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "sentence_total_pearson"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.words",
+   "value": 82.0,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "words"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.word_accuracy_mae",
+   "value": 0.718,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "word_accuracy_mae"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.word_accuracy_pearson",
+   "value": 0.547,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "word_accuracy_pearson"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.phones",
+   "value": 240.0,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "phones"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.expert_mispronounced_phones",
+   "value": 13.0,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "expert_mispronounced_phones"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.flagged_phones",
+   "value": 5.0,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "flagged_phones"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.flag_true_positive",
+   "value": 2.0,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "flag_true_positive"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.flag_false_positive",
+   "value": 3.0,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "flag_false_positive"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "heldout.flag_false_negative",
+   "value": 11.0,
+   "source": "results/tables/serving/heldout_replay_summary.csv",
+   "where": {
+    "statistic": "flag_false_negative"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
    "key": "serving.latency.model_forward_median_s",
    "value": 0.09,
    "source": "docs/us91_iter1_results.md",

@@ -1,0 +1,37 @@
+read,sub,prompt_id,target_word,condition,heard_as
+r01,s1,p01,this,planted,dis (DH to D)
+r02,s6,p05,much,planted,mush (CH to SH)
+r03,s6,p05,much,normal,as written
+r04,s1,p01,this,normal,as written
+r05,s1,p01,this,planted,dis (DH to D)
+r06,s4,p16,three,planted,tree (TH to T)
+r07,s5,p03,little,normal,as written
+r08,s4,p16,three,normal,as written
+r09,s2,p02,very,planted,wery (V to W)
+r10,s1,p01,this,normal,as written
+r11,s1,p01,this,normal,as written
+r12,s4,p16,three,normal,as written
+r13,s5,p03,little,planted,leetle (IH to IY)
+r14,s2,p02,very,planted,wery (V to W)
+r15,s2,p02,very,planted,wery (V to W)
+r16,s2,p02,very,normal,as written
+r17,s6,p05,much,planted,mush (CH to SH)
+r18,s4,p16,three,normal,as written
+r19,s2,p02,very,normal,as written
+r20,s3,p13,think,planted,sink (TH to S)
+r21,s4,p16,three,planted,tree (TH to T)
+r22,s3,p13,think,normal,as written
+r23,s6,p05,much,normal,as written
+r24,s3,p13,think,normal,as written
+r25,s2,p02,very,normal,as written
+r26,s1,p01,this,planted,dis (DH to D)
+r27,s3,p13,think,planted,sink (TH to S)
+r28,s5,p03,little,normal,as written
+r29,s3,p13,think,normal,as written
+r30,s5,p03,little,normal,as written
+r31,s5,p03,little,planted,leetle (IH to IY)
+r32,s4,p16,three,planted,tree (TH to T)
+r33,s5,p03,little,planted,leetle (IH to IY)
+r34,s6,p05,much,planted,mush (CH to SH)
+r35,s3,p13,think,planted,sink (TH to S)
+r36,s6,p05,much,normal,as written
