@@ -1,11 +1,11 @@
 # Independent numbers audit
 
-Registry entries re-read from source: 617. Checks run: 1617. Failures: 0.
+Registry entries re-read from source: 617. Checks run: 1684. Failures: 0.
 
 ## Checks by kind
 
 - `ci.point_inside_interval`: 61
-- `docs.traceable_decimals`: 157
+- `docs.traceable_decimals`: 224
 - `heldout.all_test_split`: 1
 - `heldout.expert_error_threshold_exists`: 1
 - `heldout.flag_confusion`: 3
@@ -54,4 +54,6 @@ Registry entries re-read from source: 617. Checks run: 1617. Failures: 0.
 - Check 2 control-word accuracy: normal 9.94, planted 9.95
 - docs/weakness_fix_casebook.md: every decimal traceable
 - docs/us92_no_participants.md: 4 decimals not traceable to the registry or raw CSVs (manual review): 2.7@L94, 6.1@L95, 6.1@L95, 3.1@L125
-- Manual review of the 4 remaining us92 decimals (2026-11-27): 2.7 = model total 5.7135 minus expert 3 for h12 (heldout_replay.csv); 6.1 = the 6.13 minimum above, rounded; 3.1 = a section cross-reference. Failure-example word scores 9.2, 9.9, 8.5, 9.2, 5.2 match heldout_failure_example_words.csv.
+- README.md: 1 decimals not traceable to the registry or raw CSVs (manual review): 3.10@L43
+- docs/model_card.md: 1 decimals not traceable to the registry or raw CSVs (manual review): 6.1@L39
+- Manual review of the 4 remaining us92 decimals (2026-11-27): 2.7 = model total 5.7135 minus expert 3 for h12 (heldout_replay.csv); 6.1 = the 6.13 minimum above, rounded; 3.1 = a section cross-reference. Failure-example word scores 9.2, 9.9, 8.5, 9.2, 5.2 match heldout_failure_example_words.csv. README 3.10 is the Python version; model_card 6.1 is the same 6.13 minimum. docs/methodology.md and docs/REPRODUCE.md are not scanned: they hold configuration values (learning rates, epochs) and no results.

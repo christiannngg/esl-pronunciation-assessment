@@ -259,7 +259,7 @@ def audit_docs(paths):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out")
-    ap.add_argument("--docs", nargs="*", default=["docs/weakness_fix_casebook.md", "docs/us92_no_participants.md"])
+    ap.add_argument("--docs", nargs="*", default=["docs/weakness_fix_casebook.md", "docs/us92_no_participants.md", "README.md", "docs/model_card.md"])
     a = ap.parse_args()
     n = audit_registry()
     audit_consistency()
@@ -268,7 +268,9 @@ def main():
     audit_docs(a.docs)
     NOTES.append("Manual review of the 4 remaining us92 decimals (2026-11-27): 2.7 = model total 5.7135 minus expert 3 for h12 "
                  "(heldout_replay.csv); 6.1 = the 6.13 minimum above, rounded; 3.1 = a section cross-reference. "
-                 "Failure-example word scores 9.2, 9.9, 8.5, 9.2, 5.2 match heldout_failure_example_words.csv.")
+                 "Failure-example word scores 9.2, 9.9, 8.5, 9.2, 5.2 match heldout_failure_example_words.csv. "
+                 "README 3.10 is the Python version; model_card 6.1 is the same 6.13 minimum. "
+                 "docs/methodology.md and docs/REPRODUCE.md are not scanned: they hold configuration values (learning rates, epochs) and no results.")
     lines = ["# Independent numbers audit", "",
              f"Registry entries re-read from source: {n}. Checks run: {sum(COUNTS.values())}. "
              f"Failures: {len(FAILS)}.", "", "## Checks by kind", ""]

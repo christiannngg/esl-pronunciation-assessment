@@ -1,188 +1,96 @@
 # Deep Learning for Multi-Level ESL Pronunciation Assessment and Feedback
 
-A research project comparing traditional acoustic-feature machine learning,
-frozen pretrained speech representations (wav2vec 2.0 / HuBERT / WavLM), and
-a fine-tuned multi-task deep learning model for automated, multi-level ESL
-pronunciation assessment — plus a demo web app.
+Course project (Track 2, machine learning). It asks whether pretrained speech models can score a non-native English learner at three levels at once (sentence, word, phone), and builds a local demo app that returns that feedback for a recorded sentence.
 
-**Research questions:**
+**Status:** results frozen (`results-freeze-v1`), demo frozen (`demo-v1.0`). No model work is planned.
 
-1. Do pretrained deep speech representations improve multi-level ESL
-   pronunciation assessment compared with traditional acoustic-feature
-   approaches?
-2. Does multi-task learning improve sentence-, word-, and phoneme-level
-   prediction compared with independently trained models?
-3. How well do these models generalize to speakers not seen during training?
+## What the project found
 
-Datasets: [SpeechOcean762](https://arxiv.org/pdf/2104.01378) and
-[L2-ARCTIC](https://www.isca-archive.org/interspeech_2018/zhao18b_interspeech.pdf).
-See `data/README.md` for acquisition and licensing details.
+1. **Pretrained speech representations beat handcrafted features on every task.** A fine-tuned WavLM encoder improves on the MFCC baseline on all nine tasks, and all nine differences survive Holm correction (family H1, 9 tasks). The table below gives the numbers.
+2. **One shared encoder matches seven separate ones.** The multi-task model with GradNorm loss balancing (**MT-GN15**, the model of record) is not distinguishable from the single-task models on any of the seven SpeechOcean762 heads (family H2, 7 tasks, no significant difference), at one seventh of the encoder cost. Without GradNorm, the mispronounced-phone head is significantly worse.
+3. **Generalization is uneven.** Child/teen speakers score worse than adults on mispronounced-phone detection, a gap that survives correction. A fix was tried and failed; this is reported as a negative result (casebook case 6).
+4. **Word and phone feedback is weaker than sentence feedback.** On 12 held-out learner recordings, sentence totals track the expert scores. Word and phone feedback does not follow the experts' low scores closely. Planted pronunciation errors are clearly detected for one of six substitutions. See `docs/us92_no_participants.md`.
 
----
+### Results on the held-out test speakers
 
-## Repository Structure
+Test-set values for the best model at each stage. B = MFCC baseline, F = frozen WavLM, FT-base = fine-tuned WavLM (one model per task), then the multi-task model. The last column is the improvement of FT-base over B as a share of B's value, all significant after Holm correction. Intervals and p-values are in `results/final/tables/t1_ladder.csv` and `t2_headline.csv`.
 
-```txt
-esl-pronunciation-assessment/
-├── data/                # raw/ processed/ external/ — see data/README.md
-├── src/                 # data/ models/ experiments/ evaluation/ visualization/ utils/
-├── notebooks/           # exploration & experiment notebooks
-├── experiments/         # configs/ scripts/ results/
-├── tests/                # unit/integration tests
-├── docs/                # methodology, results, technical report
-├── results/              # figures/ tables/ models/ analysis/
-├── presentation/         # slides + demo materials
-├── requirements.txt      # pip deps (works on Colab too)
-└── environment.yml       # conda deps (school cluster / local Mac)
-```
+| Task | Metric | B | F | FT-base | Multi-task | Improvement B to FT-base |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sentence accuracy | RMSE (lower is better) | 1.212 | 1.113 | 1.071 | 1.063 (MT-GN15) | 11.7 % |
+| Sentence fluency | RMSE (lower is better) | 0.957 | 0.915 | 0.870 | 0.880 (MT-GN15) | 9.1 % |
+| Sentence prosody | RMSE (lower is better) | 0.997 | 0.901 | 0.902 | 0.910 (MT-GN15) | 9.5 % |
+| Sentence total | RMSE (lower is better) | 1.180 | 1.114 | 1.066 | 1.061 (MT-GN15) | 9.7 % |
+| Word accuracy | RMSE (lower is better) | 1.687 | 1.633 | 1.598 | 1.607 (MT-GN15) | 5.3 % |
+| Phone score | RMSE (lower is better) | 0.352 | 0.314 | 0.306 | 0.305 (MT-GN15) | 12.9 % |
+| Mispronounced phone (SO762) | macro-F1 (higher is better) | 0.574 | 0.661 | 0.680 | 0.681 (MT-GN15) | 18.5 % |
+| Phone error (L2-ARCTIC) | macro-F1 (higher is better) | 0.403 | 0.523 | 0.559 | 0.577 (MT-full) | 38.7 % |
+| Word error (L2-ARCTIC) | macro-F1 (higher is better) | 0.615 | 0.716 | 0.721 | 0.720 (MT-full) | 17.1 % |
 
----
+Every number in this table, the casebook and the evaluation documents is read from a source table by `results/final/numbers.json` and re-checked by an independent script (`docs/numbers_audit.md`).
 
-## Environment Setup
+## The demo
 
-This project runs across **three environments**: Google Colab, the school
-GPU cluster, and a local Mac. Use whichever install method fits the
-environment — both are kept in sync.
+A FastAPI backend and a React front end. You pick one of 16 fixed sentences, record yourself, and get sentence scores, a word timeline and phone-level flags. Word and phone feedback needs a live forced alignment (Montreal Forced Aligner), so recordings that do not match the sentence are rejected instead of scored. Scores are estimates, not a grade, and the interface says so.
 
-### Option A — pip (any environment, including Colab)
+Two limits to know before relying on it (details in `docs/model_card.md`):
+
+- Word and phone feedback is approximate. Alignment shifts can move it, and about 1 recording in 30 aligns badly (one 30-clip check). When alignment goes wrong without failing outright, the app still returns normal-looking scores with no warning; one such clip is documented in `docs/us92_no_participants.md`, section 3.2.
+- No audio is stored. Audio lives in memory and a temporary folder that is deleted after each request.
+
+## Quick start
+
+Everything needs the conda environment (`environment.yml`: Python 3.10, ffmpeg, Montreal Forced Aligner). Full instructions, including what runs without a GPU or the datasets, are in `docs/REPRODUCE.md`.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate          # on Colab, skip this — just pip install directly
-pip install -r requirements.txt
+conda env create -f environment.yml && conda activate esl-pronunciation
+
+# 1. Tests (no datasets, weights or GPU needed for most of them)
+pytest -q
+
+# 2. Regenerate the final tables, figures and number registry from the saved result tables
+python -m src.evaluation.report_final
+python -m src.evaluation.render_casebook
+python -m src.evaluation.audit_numbers          # independent check, exits 1 on any mismatch
+
+# 3. Run the demo (needs the serving checkpoint, see "Model weights")
+./run_backend.sh                                 # http://127.0.0.1:8000, docs at /docs
+cd app/web && npm install && npm run dev        # http://127.0.0.1:5173, use Chrome
 ```
 
-### Option B — conda (recommended for the school cluster and local Mac)
+## Model weights
 
-```bash
-conda env create -f environment.yml
-conda activate esl-pronunciation
-```
+The served checkpoint (`mt63_gradnorm_a15`, seed 0, about 190 MB) is not in the repository. Weights link: **WEIGHTS_URL (to be added before submission)**. Download it to
+`results/models/multitask/mt63_gradnorm_a15/so762/fold0_seed0.pt`, or point `ESL_CHECKPOINT` at it. The pretrained WavLM encoder (`microsoft/wavlm-base-plus`) downloads from the Hugging Face hub on first use.
 
-> The conda environment additionally installs `ffmpeg` and the
-> **Montreal Forced Aligner** (used for phoneme/word alignment in Sprint 2),
-> which aren't reliably available via pip.
+## Data
 
-### GPU note (school cluster)
+SpeechOcean762 (CC BY 4.0) and L2-ARCTIC (CC BY-NC 4.0, non-commercial) are not redistributed. Acquisition and licences are in `data/README.md`. The served model was trained on SpeechOcean762 only; L2-ARCTIC results come from a separate multi-task model with its own encoder.
 
-If `torch.cuda.is_available()` is `False` after installing, your CUDA driver
-version likely doesn't match the default PyTorch build. Reinstall with the
-matching wheel, e.g.:
+## Repository map
 
-```bash
-pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu121
-```
+| Path | Contents |
+| --- | --- |
+| `src/preprocessing`, `src/data`, `src/features` | Audio standardising, speaker-independent splits, alignment, labels, MFCC / prosody / encoder features |
+| `src/models` | Baselines, frozen heads, fine-tuning, multi-task model and GradNorm, US 8.3 fix candidates |
+| `src/evaluation` | Metrics, per-sprint reports, `report_final`, casebook renderer, independent audit |
+| `src/serving` | Backend: audio preparation, MFA alignment, model, API; held-out replay and planted-error checks |
+| `app/web` | React front end |
+| `configs` | Every training and protocol setting; pre-declared rules are in the comments |
+| `results/tables`, `results/analysis` | Saved result tables and prediction bundles the reports read |
+| `results/final` | Final tables (`tables/`), figures (`figures/`), `numbers.json` |
+| `docs` | Methodology, reproduction guide, model card, casebook, evaluation and per-sprint write-ups |
+| `tests` | Test suite (backend tests use fakes; the integration test runs only when MFA and the weights are present) |
 
-### macOS note — OpenMP crash
+## Documentation
 
-On macOS with conda, you may see:
+- `docs/methodology.md`: data, splits, models, training, evaluation and the rules fixed in advance.
+- `docs/REPRODUCE.md`: which command reproduces which claim, and what needs a GPU or the datasets.
+- `docs/model_card.md`: intended use, limits, subgroup results, licences and ethics.
+- `docs/weakness_fix_casebook.md`: eight weaknesses, what was tried, and what worked, did not work or stays open.
+- `docs/us92_no_participants.md`: the two real-input checks that replace a user study (no participants were recruited).
+- `docs/numbers_audit.md`: result of the independent numbers audit.
 
-```txt
-OMP: Error #15: Initializing libomp.dylib, but found libomp.dylib already initialized.
-```
+## Environment notes
 
-This happens because conda-forge packages (numpy, scikit-learn) and the
-`torch` pip wheel each bundle their own OpenMP runtime. Fix:
-
-```bash
-conda env config vars set KMP_DUPLICATE_LIB_OK=TRUE
-conda deactivate && conda activate esl-pronunciation
-```
-
-This only appears to affect the local macOS/conda setup — not expected on
-Colab or the school cluster, but re-check there too.
-
----
-
-## Experiment Tracking (Weights & Biases)
-
-We use **W&B** so runs from Colab, the school cluster, and the local Mac all
-land in one shared dashboard.
-
-1. Create a free account at [wandb.ai](https://wandb.ai) if you don't have one.
-2. On **each machine**, run once:
-
-   ```bash
-   wandb login
-   ```
-
-3. Use the shared helper in `src/utils/tracking.py` to start runs — it
-   auto-tags which environment a run came from:
-
-    ```python
-    from src.utils.tracking import init_run
-
-    run = init_run(job_type="baseline-train", config={"model": "svm"})
-    run.log({"val_mae": 0.42})
-    run.finish()
-    ```
-
-All runs are logged under the W&B project **`esl-pronunciation-assessment`**.
-
----
-
-## Quickstart / Smoke Test
-
-After setting up the environment **on each machine**, verify everything works:
-
-```bash
-python experiments/scripts/smoke_test.py
-```
-
-This checks that core packages import, reports whether a GPU is visible to
-PyTorch, and logs a test run to W&B. Run it on Colab, the school cluster, and
-your local Mac before starting Sprint 1's data acquisition (US 1.2).
-
----
-
-## Project Status
-
-Sprints 1–5 of 10 are complete (midterm checkpoint). Each model sprint ends with a documented weakness diagnosis and fix.
-
-| Sprint | Scope                                                        | Status  | Write-up                                                                          |
-| ------ | ------------------------------------------------------------ | ------- | --------------------------------------------------------------------------------- |
-| 1      | Environment, dataset acquisition                             | Done    | `data/README.md`, `data/manifest.md`                                              |
-| 2      | EDA, preprocessing, speaker-independent splits               | Done    | `docs/eda_summary.md`, `docs/preprocessing_summary.md`                            |
-| 3      | MFCC baselines, weakness diagnosis and fix                   | Done    | `docs/weakness_memo_s3.md`, `docs/us33_fix_summary.md`                            |
-| 4      | Frozen WavLM / HuBERT / wav2vec 2.0 heads, diagnosis and fix | Done    | `docs/us41_frozen_heads.md`, `docs/weakness_memo_s4.md`                           |
-| 5      | End-to-end fine-tuned WavLM, diagnosis and fix               | Done    | `docs/us51_finetuning.md`, `docs/weakness_memo_s5.md`, `docs/us53_fix_summary.md` |
-| 6      | Multi-task model (shared encoder, per-task heads)            | Next    |                                                                                   |
-| 7      | Midterm evaluation and scope review                          | Planned |                                                                                   |
-| 8      | Generalization and ablations (unseen speakers, by L1)        | Planned |                                                                                   |
-| 9      | Web app (FastAPI + React) and user validation                | Planned |                                                                                   |
-| 10     | Final evaluation, report, presentation                       | Planned |                                                                                   |
-
-### Results so far (test set)
-
-Test scores are for the best model at each stage. Macro-F1 (higher is better):
-
-| Task                            | MFCC baseline (S3) | After S3 fix | Frozen WavLM (S4) | Fine-tuned (S5.1) | Stabilized (S5.3) |
-| ------------------------------- | ------------------ | ------------ | ----------------- | ----------------- | ----------------- |
-| L2-ARCTIC phone error type      | 0.326              | 0.403        | 0.523             | 0.559             | 0.576             |
-| SpeechOcean762 mispronunciation | 0.522              | 0.574        | 0.661             | 0.680             | 0.680             |
-
-Full tables are in `results/tables/` (`baseline/`, `frozen/`, `finetune/`). All choices are made on validation speakers. Test is scored afterwards, with paired speaker-level bootstrap confidence intervals.
-
-### Weakness -> fix case studies
-
-1. **Sprint 3, class imbalance.** The MFCC baseline labelled almost every phone "correct" (addition recall 0.00). Class weights and tuned decision thresholds raised L2 phone error macro-F1 from 0.254 to 0.403 for the random forest, which is the model that fix applied to.
-2. **Sprint 4, wrong encoder layer.** wav2vec 2.0's last layer was poor on L2-ARCTIC. Re-selecting the layer gained +0.113 macro-F1 on phone error and made the frozen comparison fair.
-3. **Sprint 5, overfitting.** Early stopping hid large train-validation gaps. Six fix variants were tested. A lower encoder learning rate fixed over-confident classifier heads (L2 phone error +0.017, significant). On the sentence-score tasks the gap closed, but test performance did not improve.
-
-### Known open issues
-
-- Fine-tuning flattens predictions for the lowest-scoring words and phones, which hurts feedback quality. It is not yet addressed; a low-score re-weighted loss is planned for Sprint 6.
-- Two classification tasks still hit the 15-epoch cap.
-- L2-ARCTIC prompts overlap across speakers, so those results measure generalization to new speakers, not new sentences.
-
-### Reproducing results
-
-- Setup: see Environment Setup above and `environment.yml`.
-- Preprocessing: `python -m src.preprocessing.pipeline {audio,splits,mfa-prep,mfa-run,ingest}`.
-- Frozen encoders (Sprint 4): `run_43_local.sh`, `run_43_layers.sh`.
-- Fine-tuning (Sprint 5): `run_51_local.sh`, `run_52_local.sh`, `run_53_local.sh`. Each script's header comment lists its usage.
-- Reports: `python -m src.evaluation.report_us33` (and `report_us43`, `report_us51`, `report_us53`).
-- Tests: `pytest tests`.
-
-See `docs/methodology.md` (added in later sprints) for the full experimental
-design, and the project roadmap for the complete 10-sprint plan.
+On macOS with conda, a duplicate OpenMP runtime can crash numpy and torch (`OMP: Error #15`). Fix: `conda env config vars set KMP_DUPLICATE_LIB_OK=TRUE`, then re-activate the environment. Experiment runs were tracked with Weights & Biases (project `esl-pronunciation-assessment`); it is only needed to retrain.
