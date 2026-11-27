@@ -40,8 +40,8 @@ def raw_entry(key: str, source: str, where: dict, column: str, precision: int = 
             "precision": precision}
 
 
-def prose_entry(key: str, value: float, source: str, evidence: str) -> dict:
-    return {"key": key, "value": value, "source": source, "evidence": evidence, "kind": "prose (not recomputed)"}
+def prose_entry(key: str, value: float, source: str, evidence: str, precision: int = 3) -> dict:
+    return {"key": key, "value": value, "source": source, "evidence": evidence, "precision": precision, "kind": "prose (not recomputed)"}
 
 
 def _rel(adj: float, base: float) -> float:
@@ -147,6 +147,40 @@ PROSE = [
 ]
 
 
+# numbers of the weakness casebook that only exist in sprint documents (no CSV); the exact sentence or table row must still be in the document
+_M3, _M5, _M6, _MID, _U33, _U53, _U83 = ("docs/weakness_memo_s3.md", "docs/weakness_memo_s5.md", "docs/weakness_memo_s6.md", "docs/midterm_results_report.md",
+                                         "docs/us33_fix_summary.md", "docs/us53_fix_summary.md", "docs/us83_fix.md")
+_F1B, _F1A = "macro-F1 0.504, bal.acc 0.507, F1 0.03", "macro-F1 0.574, bal.acc 0.565, F1 0.18"
+_PROS = "RMSE -0.085 / -0.116 / -0.116 / -0.101 (all p < 0.001)"
+_RES = "phone RF 0.358 -> 0.408, word RF 1.739 -> 1.985"
+_W8 = "slope 0.200 -> 0.168, 0.342 -> 0.275"
+_L2 = "fixed: L2 phone +0.090, L2 word +0.072 for that encoder"
+_CTL = "0.717 for adult speakers and 0.597 for child/teen speakers"
+_THR_A, _THR_B = "| default (0.5) | 0.307 | 0.430 | - | 0.124 |", "| per-group thresholds | 0.310 | 0.442 | +0.012 [-0.000, +0.022] | 0.132 |"
+CASEBOOK_PROSE = [
+    ("case.s3.mispron_f1_before", 0.03, _U33, _F1B, 2), ("case.s3.mispron_f1_after", 0.18, _U33, _F1A, 2),
+    ("case.s3.l2_type_delta", 0.149, _U33, "+0.149 [+0.132, +0.163]", 3), ("case.s3.l2_type_lo", 0.132, _U33, "+0.149 [+0.132, +0.163]", 3),
+    ("case.s3.l2_type_hi", 0.163, _U33, "+0.149 [+0.132, +0.163]", 3),
+    ("case.s3.prosody_rmse_accuracy", -0.085, _U33, _PROS, 3), ("case.s3.prosody_rmse_fluency", -0.116, _U33, _PROS, 3),
+    ("case.s3.prosody_rmse_prosodic", -0.116, _U33, _PROS, 3), ("case.s3.prosody_rmse_total", -0.101, _U33, _PROS, 3),
+    ("case.s3.resample_phone_rf_before", 0.358, _U33, _RES, 3), ("case.s3.resample_phone_rf_after", 0.408, _U33, _RES, 3),
+    ("case.s3.resample_word_rf_before", 1.739, _U33, _RES, 3), ("case.s3.resample_word_rf_after", 1.985, _U33, _RES, 3),
+    ("case.s4.w2v_l2_phone_gain", 0.090, _MID, _L2, 3), ("case.s4.w2v_l2_word_gain", 0.072, _MID, _L2, 3),
+    ("case.s5.loss_ratio_base", 5.35, _U53, "max epoch-to-epoch training-loss ratio 5.35 in base vs 0.86-0.98", 2),
+    ("case.s5.loss_ratio_fixed_low", 0.86, _U53, "max epoch-to-epoch training-loss ratio 5.35 in base vs 0.86-0.98", 2),
+    ("case.s5.loss_ratio_fixed_high", 0.98, _U53, "max epoch-to-epoch training-loss ratio 5.35 in base vs 0.86-0.98", 2),
+    ("case.s5.val_gain_low", 0.006, _U53, "by 0.006-0.039 RMSE", 3), ("case.s5.val_gain_high", 0.039, _U53, "by 0.006-0.039 RMSE", 3),
+    ("case.s5.test_loss_low", 0.007, _U53, "+0.007 to +0.033", 3), ("case.s5.test_loss_high", 0.033, _U53, "+0.007 to +0.033", 3),
+    ("case.w8.word_slope_frozen", 0.200, _M5, _W8, 3), ("case.w8.word_slope_ft", 0.168, _M5, _W8, 3),
+    ("case.w8.phone_slope_frozen", 0.342, _M5, _W8, 3), ("case.w8.phone_slope_ft", 0.275, _M5, _W8, 3),
+    ("case.s6.sentence_heads_gradient_pct", 73, _MID, "sentence heads hold 73% of the gradient", 0),
+    ("case.s8.control_f1_adult", 0.717, _U83, _CTL, 3), ("case.s8.control_f1_child", 0.597, _U83, _CTL, 3),
+    ("case.s8.f2_target_error_change", 0.038, _U83, "+0.038 [+0.016, +0.061]", 3), ("case.s8.f2_target_error_lo", 0.016, _U83, "+0.038 [+0.016, +0.061]", 3),
+    ("case.s8.f2_target_error_hi", 0.061, _U83, "+0.038 [+0.016, +0.061]", 3),
+    ("case.s8.thr_gap_default", 0.124, _U83, _THR_A, 3), ("case.s8.thr_gap_per_group", 0.132, _U83, _THR_B, 3),
+]
+
+
 # --------------------------------------------------------------------------- #
 # registry
 # --------------------------------------------------------------------------- #
@@ -192,6 +226,8 @@ def build_registry() -> list[dict]:
         reg.append(raw_entry(f"data.l2arctic.{key}.n", "results/tables/eda/l2arctic_imbalance_summary.csv", {"Unnamed: 0": label}, "n", 0))
     for key, value, source, evidence in PROSE:
         reg.append(prose_entry(key, value, source, evidence))
+    for key, value, source, evidence, prec in CASEBOOK_PROSE:
+        reg.append(prose_entry(key, value, source, evidence, prec))
     return reg
 
 

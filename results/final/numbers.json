@@ -5973,6 +5973,7 @@
    "value": 0.09,
    "source": "docs/us91_iter1_results.md",
    "evidence": "median 0.09 s, p90 0.11 s",
+   "precision": 3,
    "kind": "prose (not recomputed)"
   },
   {
@@ -5980,6 +5981,7 @@
    "value": 0.11,
    "source": "docs/us91_iter1_results.md",
    "evidence": "median 0.09 s, p90 0.11 s",
+   "precision": 3,
    "kind": "prose (not recomputed)"
   },
   {
@@ -5987,6 +5989,7 @@
    "value": 3.4,
    "source": "docs/us91_iter1_results.md",
    "evidence": "3.4-3.7 s warm",
+   "precision": 3,
    "kind": "prose (not recomputed)"
   },
   {
@@ -5994,6 +5997,7 @@
    "value": 3.7,
    "source": "docs/us91_iter1_results.md",
    "evidence": "3.4-3.7 s warm",
+   "precision": 3,
    "kind": "prose (not recomputed)"
   },
   {
@@ -6001,6 +6005,7 @@
    "value": 97,
    "source": "docs/us91_iter1_results.md",
    "evidence": "Alignment is about 97 % of the time",
+   "precision": 3,
    "kind": "prose (not recomputed)"
   },
   {
@@ -6008,6 +6013,7 @@
    "value": 41,
    "source": "docs/us91_iter1_results.md",
    "evidence": "41 of 500 phones differ by more than 100 ms, in 12 clips",
+   "precision": 3,
    "kind": "prose (not recomputed)"
   },
   {
@@ -6015,6 +6021,7 @@
    "value": 500,
    "source": "docs/us91_iter1_results.md",
    "evidence": "41 of 500 phones differ by more than 100 ms, in 12 clips",
+   "precision": 3,
    "kind": "prose (not recomputed)"
   },
   {
@@ -6022,6 +6029,7 @@
    "value": 12,
    "source": "docs/us91_iter1_results.md",
    "evidence": "41 of 500 phones differ by more than 100 ms, in 12 clips",
+   "precision": 3,
    "kind": "prose (not recomputed)"
   },
   {
@@ -6029,6 +6037,279 @@
    "value": 4,
    "source": "docs/us91_backend.md",
    "evidence": "Latency is about 4 s, mostly MFA.",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.mispron_f1_before",
+   "value": 0.03,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "macro-F1 0.504, bal.acc 0.507, F1 0.03",
+   "precision": 2,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.mispron_f1_after",
+   "value": 0.18,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "macro-F1 0.574, bal.acc 0.565, F1 0.18",
+   "precision": 2,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.l2_type_delta",
+   "value": 0.149,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "+0.149 [+0.132, +0.163]",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.l2_type_lo",
+   "value": 0.132,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "+0.149 [+0.132, +0.163]",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.l2_type_hi",
+   "value": 0.163,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "+0.149 [+0.132, +0.163]",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.prosody_rmse_accuracy",
+   "value": -0.085,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "RMSE -0.085 / -0.116 / -0.116 / -0.101 (all p < 0.001)",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.prosody_rmse_fluency",
+   "value": -0.116,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "RMSE -0.085 / -0.116 / -0.116 / -0.101 (all p < 0.001)",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.prosody_rmse_prosodic",
+   "value": -0.116,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "RMSE -0.085 / -0.116 / -0.116 / -0.101 (all p < 0.001)",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.prosody_rmse_total",
+   "value": -0.101,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "RMSE -0.085 / -0.116 / -0.116 / -0.101 (all p < 0.001)",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.resample_phone_rf_before",
+   "value": 0.358,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "phone RF 0.358 -> 0.408, word RF 1.739 -> 1.985",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.resample_phone_rf_after",
+   "value": 0.408,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "phone RF 0.358 -> 0.408, word RF 1.739 -> 1.985",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.resample_word_rf_before",
+   "value": 1.739,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "phone RF 0.358 -> 0.408, word RF 1.739 -> 1.985",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s3.resample_word_rf_after",
+   "value": 1.985,
+   "source": "docs/us33_fix_summary.md",
+   "evidence": "phone RF 0.358 -> 0.408, word RF 1.739 -> 1.985",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s4.w2v_l2_phone_gain",
+   "value": 0.09,
+   "source": "docs/midterm_results_report.md",
+   "evidence": "fixed: L2 phone +0.090, L2 word +0.072 for that encoder",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s4.w2v_l2_word_gain",
+   "value": 0.072,
+   "source": "docs/midterm_results_report.md",
+   "evidence": "fixed: L2 phone +0.090, L2 word +0.072 for that encoder",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s5.loss_ratio_base",
+   "value": 5.35,
+   "source": "docs/us53_fix_summary.md",
+   "evidence": "max epoch-to-epoch training-loss ratio 5.35 in base vs 0.86-0.98",
+   "precision": 2,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s5.loss_ratio_fixed_low",
+   "value": 0.86,
+   "source": "docs/us53_fix_summary.md",
+   "evidence": "max epoch-to-epoch training-loss ratio 5.35 in base vs 0.86-0.98",
+   "precision": 2,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s5.loss_ratio_fixed_high",
+   "value": 0.98,
+   "source": "docs/us53_fix_summary.md",
+   "evidence": "max epoch-to-epoch training-loss ratio 5.35 in base vs 0.86-0.98",
+   "precision": 2,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s5.val_gain_low",
+   "value": 0.006,
+   "source": "docs/us53_fix_summary.md",
+   "evidence": "by 0.006-0.039 RMSE",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s5.val_gain_high",
+   "value": 0.039,
+   "source": "docs/us53_fix_summary.md",
+   "evidence": "by 0.006-0.039 RMSE",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s5.test_loss_low",
+   "value": 0.007,
+   "source": "docs/us53_fix_summary.md",
+   "evidence": "+0.007 to +0.033",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s5.test_loss_high",
+   "value": 0.033,
+   "source": "docs/us53_fix_summary.md",
+   "evidence": "+0.007 to +0.033",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.w8.word_slope_frozen",
+   "value": 0.2,
+   "source": "docs/weakness_memo_s5.md",
+   "evidence": "slope 0.200 -> 0.168, 0.342 -> 0.275",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.w8.word_slope_ft",
+   "value": 0.168,
+   "source": "docs/weakness_memo_s5.md",
+   "evidence": "slope 0.200 -> 0.168, 0.342 -> 0.275",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.w8.phone_slope_frozen",
+   "value": 0.342,
+   "source": "docs/weakness_memo_s5.md",
+   "evidence": "slope 0.200 -> 0.168, 0.342 -> 0.275",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.w8.phone_slope_ft",
+   "value": 0.275,
+   "source": "docs/weakness_memo_s5.md",
+   "evidence": "slope 0.200 -> 0.168, 0.342 -> 0.275",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s6.sentence_heads_gradient_pct",
+   "value": 73,
+   "source": "docs/midterm_results_report.md",
+   "evidence": "sentence heads hold 73% of the gradient",
+   "precision": 0,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s8.control_f1_adult",
+   "value": 0.717,
+   "source": "docs/us83_fix.md",
+   "evidence": "0.717 for adult speakers and 0.597 for child/teen speakers",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s8.control_f1_child",
+   "value": 0.597,
+   "source": "docs/us83_fix.md",
+   "evidence": "0.717 for adult speakers and 0.597 for child/teen speakers",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s8.f2_target_error_change",
+   "value": 0.038,
+   "source": "docs/us83_fix.md",
+   "evidence": "+0.038 [+0.016, +0.061]",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s8.f2_target_error_lo",
+   "value": 0.016,
+   "source": "docs/us83_fix.md",
+   "evidence": "+0.038 [+0.016, +0.061]",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s8.f2_target_error_hi",
+   "value": 0.061,
+   "source": "docs/us83_fix.md",
+   "evidence": "+0.038 [+0.016, +0.061]",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s8.thr_gap_default",
+   "value": 0.124,
+   "source": "docs/us83_fix.md",
+   "evidence": "| default (0.5) | 0.307 | 0.430 | - | 0.124 |",
+   "precision": 3,
+   "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "case.s8.thr_gap_per_group",
+   "value": 0.132,
+   "source": "docs/us83_fix.md",
+   "evidence": "| per-group thresholds | 0.310 | 0.442 | +0.012 [-0.000, +0.022] | 0.132 |",
+   "precision": 3,
    "kind": "prose (not recomputed)"
   }
  ]
