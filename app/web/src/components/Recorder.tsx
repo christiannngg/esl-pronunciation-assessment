@@ -1,3 +1,4 @@
+import { usePlayback } from "../hooks/usePlayback";
 import { MAX_RECORDING_S, type Recorder as RecorderState } from "../hooks/useRecorder";
 
 interface Props {
@@ -15,6 +16,8 @@ const MICROPHONE_HELP: Partial<Record<RecorderState["status"], string>> = {
 
 export function Recorder({ recorder, analysing, onSubmit }: Props) {
   const { status, elapsedS, recording, start, stop, reset } = recorder;
+  const playback = usePlayback(status === "ready" && recording ? recording.blob : null);
+  const seconds = playback.status === "ready" ? playback.playable.durationS : elapsedS;
 
   return (
     <section aria-labelledby="record-heading" className="recorder">
@@ -41,8 +44,17 @@ export function Recorder({ recorder, analysing, onSubmit }: Props) {
 
       {status === "ready" && recording && (
         <>
-          <p className="elapsed">Recorded {elapsedS.toFixed(1)} s</p>
-          <audio controls src={recording.url} aria-label="Your recording" />
+          <p className="elapsed">Recorded {seconds.toFixed(1)} s</p>
+          {playback.status === "preparing" && <p className="hint">Preparing playback…</p>}
+          {playback.status === "ready" && (
+            <audio controls preload="auto" src={playback.playable.url} aria-label="Your recording" />
+          )}
+          {playback.status === "failed" && (
+            <>
+              <audio controls src={recording.url} aria-label="Your recording" />
+              <p className="hint">Playback may not work in this browser. You can still get feedback.</p>
+            </>
+          )}
           <div className="row">
             <button type="button" className="primary" disabled={analysing} onClick={onSubmit}>
               {analysing ? "Checking…" : "Get feedback"}

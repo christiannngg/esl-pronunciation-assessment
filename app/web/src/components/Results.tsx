@@ -22,7 +22,7 @@ export function Results({ result }: { result: Assessment }) {
       <SentenceScores scores={result.sentence} />
 
       <h3>Word by word</h3>
-      <p className="hint">Select a word to see its sounds.</p>
+      <p className="hint">Select a word to see its sounds. The label under each word is its rating (clear, mostly clear or needs practice), not a button.</p>
       <WordTimeline words={result.words} selectedIndex={selectedIndex} onSelect={setSelectedIndex} />
       {selectedWord && <WordDetail word={selectedWord} />}
 

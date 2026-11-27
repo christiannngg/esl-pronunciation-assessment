@@ -289,6 +289,7 @@ button.recording::before {
 .word-band {
   font-size: 0.8rem;
   font-weight: 400;
+  cursor: default;
 }
 
 .detail {
@@ -302,7 +303,13 @@ button.recording::before {
 
 .detail-band {
   font-weight: 400;
+  font-size: 0.8rem;
   color: var(--muted);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  margin-left: 0.4rem;
+  cursor: default;
 }
 
 .phones {
