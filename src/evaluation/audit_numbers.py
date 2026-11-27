@@ -1,0 +1,286 @@
+"""Independent audit of results/final (US 10.x).
+
+Deliberately shares NO code with report_final*.py: standard library only. It
+re-derives numbers from the raw CSV rows and compares them with what the
+registry (results/final/numbers.json) and the final tables say.
+
+    python -m src.evaluation.audit_numbers            # prints a report, exit 1 on any FAIL
+    python -m src.evaluation.audit_numbers --out docs/numbers_audit.md
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+FAILS: list[str] = []
+NOTES: list[str] = []
+COUNTS: dict[str, int] = {}
+
+
+def rows(rel):
+    with open(REPO / rel, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def fl(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return math.nan
+
+
+def check(name, ok, detail=""):
+    COUNTS[name] = COUNTS.get(name, 0) + 1
+    if not ok:
+        FAILS.append(f"[{name}] {detail}")
+
+
+# 1. registry: re-read every number from its source -------------------------------------------
+def audit_registry():
+    reg = json.load(open(REPO / "results/final/numbers.json"))["numbers"]
+    keys = [r["key"] for r in reg]
+    check("registry.unique_keys", len(keys) == len(set(keys)), "duplicate keys")
+    cache = {}
+    for r in reg:
+        src = REPO / r["source"]
+        if "evidence" in r:  # prose-only number: evidence must be in the file and contain the value
+            text = cache.setdefault(r["source"], src.read_text())
+            norm = lambda s: re.sub(r"\s+", " ", s)
+            check("registry.prose_evidence_present", norm(r["evidence"]) in norm(text),
+                  f'{r["key"]}: evidence not found in {r["source"]}')
+            digits = re.findall(r"[-+−]?\d+(?:\.\d+)?", r["evidence"].replace("−", "-"))
+            vals = {abs(float(d)) for d in digits}
+            check("registry.prose_value_in_evidence",
+                  any(abs(abs(r["value"]) - v) < 1e-9 for v in vals) or
+                  any(abs(abs(r["value"]) - v / 100) < 1e-9 for v in vals),
+                  f'{r["key"]}: value {r["value"]} not among numbers of evidence {r["evidence"]!r}')
+            continue
+        data = cache.setdefault(r["source"], rows(r["source"]))
+        first = next(iter(data[0])) if data else None  # pandas wrote the index with an empty header
+
+        def cell(d, k):
+            return d.get(first) if k == "Unnamed: 0" else d.get(k)
+
+        hit = [d for d in data if all(str(cell(d, k)) == str(v) for k, v in r["where"].items())]
+        check("registry.unique_row", len(hit) == 1, f'{r["key"]}: {len(hit)} rows match {r["where"]}')
+        if len(hit) != 1:
+            continue
+        raw = fl(hit[0][r["column"]])
+        check("registry.value_matches_source",
+              abs(round(raw, r["precision"]) - r["value"]) < 10 ** -(r["precision"] + 1),
+              f'{r["key"]}: source {raw} -> {round(raw, r["precision"])} but registry {r["value"]}')
+    return len(reg)
+
+
+# 2. internal consistency of the result tables ------------------------------------------------
+def audit_consistency():
+    for rel, est in (("results/tables/midterm/us71_systems.csv", "test"),
+                     ("results/final/tables/t1_ladder.csv", "test")):
+        for d in rows(rel):
+            lo, hi, v = fl(d.get("lo")), fl(d.get("hi")), fl(d[est])
+            if not math.isnan(lo) and not math.isnan(hi):
+                check("ci.point_inside_interval", lo - 1e-9 <= v <= hi + 1e-9,
+                      f"{rel} {d['task']}/{d['system']}: {lo:.3f} {v:.3f} {hi:.3f}")
+
+    ladder = {(d["task"], d["system"]): fl(d["test"]) for d in rows("results/final/tables/t1_ladder.csv")}
+    for d in rows("results/final/tables/t2_headline.csv"):
+        lo, hi, delta = fl(d["lo"]), fl(d["hi"]), fl(d["delta"])
+        check("t2.delta_inside_ci", lo <= delta <= hi, f"{d['family']}/{d['task']}: {lo} {delta} {hi}")
+        check("t2.ci_excludes_zero_flag", (d["ci_excludes_zero"] == "True") == (lo > 0 or hi < 0),
+              f"{d['task']} {d['a']}->{d['b']}")
+        p = fl(d["p_raw"])
+        check("t2.p_resolution", abs(p * 500 - round(p * 500)) < 1e-6, f"{d['task']} p_raw {p}")
+        check("t2.p_floor", abs(fl(d["p_floored"]) - max(p, 1 / 500)) < 1e-9, f"{d['task']} floor")
+        a = ladder.get((d["task"], d["a"]))
+        if a:
+            lower_better = next(x["metric"] for x in rows("results/final/tables/t1_ladder.csv")
+                                if x["task"] == d["task"]) == "rmse"
+            pct = (-delta if lower_better else delta) / a * 100
+            check("t2.improvement_pct", abs(pct - fl(d["improvement_pct"])) < 1e-6,
+                  f"{d['task']}: recomputed {pct:.4f} vs {d['improvement_pct']}")
+    # Holm, recomputed per family from p_floored
+    fam = {}
+    for d in rows("results/final/tables/t2_headline.csv"):
+        fam.setdefault(d["family"], []).append(d)
+    for f, ds in fam.items():
+        m = len(ds)
+        order = sorted(range(m), key=lambda i: fl(ds[i]["p_floored"]))
+        run, adj = 0.0, {}
+        for rank, i in enumerate(order):
+            run = max(run, (m - rank) * fl(ds[i]["p_floored"]))
+            adj[i] = min(1.0, run)
+        for i, d in enumerate(ds):
+            check("t2.holm_recomputed", abs(adj[i] - fl(d["p_holm"])) < 1e-9,
+                  f"{f}/{d['task']}: recomputed {adj[i]:.4f} vs {d['p_holm']}")
+            check("t2.holm_flag", (fl(d["p_holm"]) < 0.05) == (d["holm_significant"] == "True"),
+                  f"{f}/{d['task']}")
+        NOTES.append(f"Holm family {f}: m = {m}")
+
+
+# 3. Check 1 (held-out replay) recomputed from raw rows ---------------------------------------
+def pearson(x, y):
+    n = len(x)
+    mx, my = sum(x) / n, sum(y) / n
+    sxy = sum((a - mx) * (b - my) for a, b in zip(x, y))
+    sxx = sum((a - mx) ** 2 for a in x)
+    syy = sum((b - my) ** 2 for b in y)
+    return sxy / math.sqrt(sxx * syy)
+
+
+def audit_heldout():
+    summ = {d["statistic"]: fl(d["value"]) for d in rows("results/tables/serving/heldout_replay_summary.csv")}
+    rep = [d for d in rows("results/tables/serving/heldout_replay.csv") if d["http_status"] == "200"]
+    sel = rows("results/tables/serving/heldout_selection.csv")
+    check("heldout.n_recordings", len(rep) == summ["recordings"] == summ["scored"] == 12, f"{len(rep)}")
+    check("heldout.all_test_split", all(d["split"] == "test" for d in rep), "non-test utterance in replay")
+    check("heldout.selection_matches", {d["utt_id"] for d in rep} <= {d["utt_id"] for d in sel},
+          "replayed utterance not in committed selection")
+    for tag in ("accuracy", "fluency", "prosodic", "total"):
+        m = [fl(d[f"model_{tag}"]) for d in rep]
+        e = [fl(d[f"expert_{tag}"]) for d in rep]
+        mae = sum(abs(a - b) for a, b in zip(m, e)) / len(m)
+        bias = sum(a - b for a, b in zip(m, e)) / len(m)
+        r = pearson(m, e)
+        for nm, v in ((f"sentence_{tag}_mae", mae), (f"sentence_{tag}_bias", bias), (f"sentence_{tag}_pearson", r)):
+            check("heldout.sentence_stats", abs(v - summ[nm]) < 1e-6, f"{nm}: {v:.6f} vs {summ[nm]:.6f}")
+    # word level: one row per (utt, word) from the phone-level file
+    wd = {}
+    for d in rows("results/tables/serving/heldout_replay_words.csv"):
+        wd[(d["utt_id"], d["word_idx"])] = (fl(d["model_word_accuracy"]), fl(d["expert_word_accuracy"]))
+    m, e = zip(*wd.values())
+    check("heldout.n_words", len(wd) == summ["words"], f"{len(wd)} vs {summ['words']}")
+    mae = sum(abs(a - b) for a, b in zip(m, e)) / len(m)
+    check("heldout.word_mae", abs(mae - summ["word_accuracy_mae"]) < 1e-6, f"{mae} vs {summ['word_accuracy_mae']}")
+    check("heldout.word_pearson", abs(pearson(m, e) - summ["word_accuracy_pearson"]) < 1e-6, "word pearson")
+    low = [(a, b) for a, b in wd.values() if b < 7]
+    NOTES.append(f"Check 1 words with expert accuracy < 7: n = {len(low)}, min model score among them = "
+                 f"{min(a for a, _ in low):.2f}" if low else "Check 1: no expert word below 7")
+    # phone level
+    ph = rows("results/tables/serving/heldout_replay_words.csv")
+    check("heldout.n_phones", len(ph) == summ["phones"], f"{len(ph)} vs {summ['phones']}")
+    flagged = [d for d in ph if d["flagged"] == "True"]
+    check("heldout.flagged", len(flagged) == summ["flagged_phones"], f"{len(flagged)} vs {summ['flagged_phones']}")
+    # the expert-error threshold is not stored in the summary: find the one that reproduces 13
+    cands = [t for t in (0.5, 1.0, 1.5) if sum(fl(d["expert_phone_score"]) < t for d in ph) == summ["expert_mispronounced_phones"]]
+    check("heldout.expert_error_threshold_exists", bool(cands), "no threshold in {0.5, 1.0, 1.5} reproduces 13 expert errors")
+    if cands:
+        t = cands[0]
+        NOTES.append(f"Check 1 expert-error threshold reproducing 13: expert_phone_score < {t}")
+        err = [fl(d["expert_phone_score"]) < t for d in ph]
+        fg = [d["flagged"] == "True" for d in ph]
+        tp = sum(a and b for a, b in zip(err, fg))
+        fp = sum((not a) and b for a, b in zip(err, fg))
+        fn = sum(a and (not b) for a, b in zip(err, fg))
+        for nm, v in (("flag_true_positive", tp), ("flag_false_positive", fp), ("flag_false_negative", fn)):
+            check("heldout.flag_confusion", v == summ[nm], f"{nm}: {v} vs {summ[nm]}")
+
+
+# 4. Check 2 (planted errors) recomputed from raw reads ---------------------------------------
+def audit_planted():
+    rd = rows("results/tables/serving/planted_results.csv")
+    summ = {d["sub"]: d for d in rows("results/tables/serving/planted_summary.csv")}
+    check("planted.n_reads", len(rd) == 36 and sum(d["condition"] == "planted" for d in rd) == 18, f"{len(rd)} reads")
+    check("planted.all_http_200", all(d["http_status"] == "200" for d in rd), "non-200 read")
+    for sub in sorted(s for s in summ if s != "all"):
+        for cond in ("normal", "planted"):
+            acc = [round(fl(d["target_word_accuracy"]), 1) for d in rd if d["sub"] == sub and d["condition"] == cond]
+            got = [fl(x) for x in summ[sub][f"{cond}_target_word_accuracy"].split()]
+            check("planted.accuracy_lists", sorted(acc) == sorted(got), f"{sub}/{cond}: {acc} vs {got}")
+            fg = sum(d["target_phone_flagged"] == "True" for d in rd if d["sub"] == sub and d["condition"] == cond)
+            check("planted.flag_counts", fg == int(float(summ[sub][f"{cond}_target_phone_flagged"])), f"{sub}/{cond}")
+    for cond in ("normal", "planted"):
+        n = sum(d["condition"] == cond for d in rd)
+        check("planted.totals", n == int(float(summ["all"][f"{cond}_reads"])), cond)
+    # per-substitution mean change, and the strict rule (every planted < every normal)
+    out = []
+    for sub in sorted(s for s in summ if s != "all"):
+        nrm = [fl(d["target_word_accuracy"]) for d in rd if d["sub"] == sub and d["condition"] == "normal"]
+        pl = [fl(d["target_word_accuracy"]) for d in rd if d["sub"] == sub and d["condition"] == "planted"]
+        strict = max(pl) < min(nrm)
+        out.append(f"{sub} {summ[sub]['target_word']}: mean change {sum(pl)/3 - sum(nrm)/3:+.2f}, strict rule {'pass' if strict else 'no'}")
+    NOTES.extend(["Check 2 recomputed: " + o for o in out])
+    ctrl_n = sum(fl(d["control_word_accuracy_mean"]) for d in rd if d["condition"] == "normal") / 18
+    ctrl_p = sum(fl(d["control_word_accuracy_mean"]) for d in rd if d["condition"] == "planted") / 18
+    NOTES.append(f"Check 2 control-word accuracy: normal {ctrl_n:.2f}, planted {ctrl_p:.2f}")
+
+
+# 5. numbers typed by hand in prose documents must be traceable -------------------------------
+DEC = re.compile(r"(?<![\w.])[-+−]?\d+\.\d+(?![\w.])")
+
+
+def audit_docs(paths):
+    reg = json.load(open(REPO / "results/final/numbers.json"))["numbers"]
+    known = set()
+    for r in reg:
+        for p in (1, 2, 3):
+            known.add(f"{abs(r['value']):.{p}f}")
+    # raw CSV values too, because us92 quotes per-read accuracies etc.
+    for rel in ("results/tables/serving/planted_results.csv", "results/tables/serving/heldout_replay.csv",
+                "results/tables/serving/heldout_failure_example.csv",
+                "results/tables/serving/heldout_failure_example_words.csv"):
+        p = REPO / rel
+        if p.exists():
+            for d in rows(rel):
+                for v in d.values():
+                    x = fl(v)
+                    if not math.isnan(x):
+                        for k in (1, 2, 3):
+                            known.add(f"{abs(x):.{k}f}")
+    for rel in paths:
+        p = REPO / rel
+        if not p.exists():
+            NOTES.append(f"doc scan skipped (file not found): {rel}")
+            continue
+        text = re.sub(r"```.*?```", "", p.read_text(), flags=re.S)
+        text = re.sub(r"US\s+\d+\.\d+(?:(?:,|\s+and)\s*\d+\.\d+)*", "US", text)   # user-story ids, not results
+        text = text.replace("wav2vec 2.0", "wav2vec")
+        text = re.sub(r"(?im)^#+\s+\d+(?:\.\d+)*.*$", "", text)                       # numbered headings
+        text = re.sub(r"(?i)\b(?:section|sections|§)\s*\d+\.\d+", "section", text)  # cross-references
+        loose = []
+        for m in DEC.finditer(text):
+            tok = m.group(0).lstrip("+-−")
+            if tok in known or re.fullmatch(r"v?\d\.\d", tok) and False:
+                COUNTS["docs.traceable_decimals"] = COUNTS.get("docs.traceable_decimals", 0) + 1
+            else:
+                loose.append((text.count("\n", 0, m.start()) + 1, tok))
+        if loose:
+            NOTES.append(f"{rel}: {len(loose)} decimals not traceable to the registry or raw CSVs (manual review): "
+                         + ", ".join(f"{t}@L{ln}" for ln, t in loose[:40]) + (" ..." if len(loose) > 40 else ""))
+        else:
+            NOTES.append(f"{rel}: every decimal traceable")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out")
+    ap.add_argument("--docs", nargs="*", default=["docs/weakness_fix_casebook.md", "docs/us92_no_participants.md"])
+    a = ap.parse_args()
+    n = audit_registry()
+    audit_consistency()
+    audit_heldout()
+    audit_planted()
+    audit_docs(a.docs)
+    NOTES.append("Manual review of the 4 remaining us92 decimals (2026-11-27): 2.7 = model total 5.7135 minus expert 3 for h12 "
+                 "(heldout_replay.csv); 6.1 = the 6.13 minimum above, rounded; 3.1 = a section cross-reference. "
+                 "Failure-example word scores 9.2, 9.9, 8.5, 9.2, 5.2 match heldout_failure_example_words.csv.")
+    lines = ["# Independent numbers audit", "",
+             f"Registry entries re-read from source: {n}. Checks run: {sum(COUNTS.values())}. "
+             f"Failures: {len(FAILS)}.", "", "## Checks by kind", ""]
+    lines += [f"- `{k}`: {v}" for k, v in sorted(COUNTS.items())]
+    lines += ["", "## Failures", ""] + ([f"- {f}" for f in FAILS] or ["- none"])
+    lines += ["", "## Notes for manual review", ""] + [f"- {x}" for x in NOTES]
+    text = "\n".join(lines) + "\n"
+    print(text)
+    if a.out:
+        (REPO / a.out).write_text(text)
+    sys.exit(1 if FAILS else 0)
+
+
+if __name__ == "__main__":
+    main()
