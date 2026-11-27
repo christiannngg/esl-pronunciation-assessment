@@ -317,7 +317,7 @@ def test_real_unit_tables_resolve_every_sprint3_row():
     cfg = se.load_config()
     tables = se.build_tables(cfg["units"], cfg["l2_window_half_s"])
     for name, t in tables.items():
-        meta = se._read_meta(name)
+        meta = se._read_meta("so762_word" if name == "so762_word_ms" else name)      # _ms (US 4.3) has the same rows as so762_word and no meta file of its own
         assert len(t.df) == len(meta)
         assert (t.df["utt_id"].to_numpy() == meta["utt_id"].to_numpy()).all()
         if t.kind == "segment":
