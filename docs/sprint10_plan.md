@@ -109,12 +109,12 @@ Each iteration ends with something that exists and a gate. If a gate fails, the 
 Deliverable: `python -m src.evaluation.report_final` (new, thin) writing `results/final/` (CSV tables, PNG and PDF figures, `numbers.json`). It **reads** saved tables and bundles; it recomputes nothing that a sprint already stored, except where a figure needs the paired intervals that `report_us71_pairs` already produces.
 
 - Tables (each with a caption written next to the CSV):
-    - T1 systems ladder B, F, FT, MT-GN15 on 9 tasks, with intervals (from `us71_systems.csv`).
-        - T2 paired comparisons with significance verdicts, **Holm-adjusted for the headline family** (the primary contrast per research question). The family is declared in the inventory before generating the table; the unadjusted verdicts stay in the appendix. This closes the "no multiple-comparison correction" limit from the midterm report as far as the evidence allows.
-        - T3 single-task vs multi-task (FT-base, MT-full, MT-GN15, MT-regroup) with the GradNorm disclosure.
-        - T4 generalization by L1 and age group (from `us81_*.csv`), and the ablation chain (`us82_ablation*.csv`).
-        - T5 the weakness-to-fix ledger (iteration 2 owns its text).
-        - T6 serving: parity, latency, alignment sensitivity (`results/tables/serving/`).
+  - T1 systems ladder B, F, FT, MT-GN15 on 9 tasks, with intervals (from `us71_systems.csv`).
+  - T2 paired comparisons with significance verdicts, **Holm-adjusted for the headline family** (the primary contrast per research question). The family is declared in the inventory before generating the table; tunadjusted verdicts stay in the appendix. This closes the "no multiple-comparison correction" limit from the midterm report as far as the evidence allows.
+  - T3 single-task vs multi-task (FT-base, MT-full, MT-GN15, MT-regroup) with the GradNorm disclosure.
+  - T4 generalization by L1 and age group (from `us81_*.csv`), and the ablation chain (`us82_ablation*.csv`).
+  - T5 the weakness-to-fix ledger (iteration 2 owns its text).
+  - T6 serving: parity, latency, alignment sensitivity (`results/tables/serving/`).
 - Figures (one script function each, shared style from the `dataviz` skill, readable in grayscale, captions state n and interval type):
   F1 results ladder with intervals; F2 forest plot of paired deltas; F3 single vs multi-task per head with GradNorm; F4 child/teen vs adult gap and per-L1 results; F5 ablation chain; F6 before/after for each weakness case; F7 gradient shares (existing `us62` figure, restyled); F8 system diagram; F9 app screenshot.
 - **Number integrity:** `numbers.json` stores each reported number with its source file and column. A test (`tests/test_report_final.py`) recomputes it from the source and asserts equality to the stated precision. The report and slides take numbers only from this file.
