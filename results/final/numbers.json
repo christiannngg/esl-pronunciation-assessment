@@ -6209,6 +6209,46 @@
    "precision": 3
   },
   {
+   "key": "planted.planted_target_phone_flagged",
+   "value": 0.0,
+   "source": "results/tables/serving/planted_summary.csv",
+   "where": {
+    "sub": "all"
+   },
+   "column": "planted_target_phone_flagged",
+   "precision": 0
+  },
+  {
+   "key": "planted.planted_reads",
+   "value": 18.0,
+   "source": "results/tables/serving/planted_summary.csv",
+   "where": {
+    "sub": "all"
+   },
+   "column": "planted_reads",
+   "precision": 0
+  },
+  {
+   "key": "planted.normal_target_phone_flagged",
+   "value": 0.0,
+   "source": "results/tables/serving/planted_summary.csv",
+   "where": {
+    "sub": "all"
+   },
+   "column": "normal_target_phone_flagged",
+   "precision": 0
+  },
+  {
+   "key": "planted.normal_reads",
+   "value": 18.0,
+   "source": "results/tables/serving/planted_summary.csv",
+   "where": {
+    "sub": "all"
+   },
+   "column": "normal_reads",
+   "precision": 0
+  },
+  {
    "key": "serving.latency.model_forward_median_s",
    "value": 0.09,
    "source": "docs/us91_iter1_results.md",

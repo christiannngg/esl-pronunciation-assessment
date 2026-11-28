@@ -228,6 +228,10 @@ def build_registry() -> list[dict]:
     if hs.exists():                                                   # Check 1 (docs/us92_no_participants.md); absent until the replay has been run
         for stat in pd.read_csv(hs).statistic:
             reg.append(raw_entry(f"heldout.{stat}", "results/tables/serving/heldout_replay_summary.csv", {"statistic": stat}, "value"))
+    ps = REPO / "results/tables/serving/planted_summary.csv"
+    if ps.exists():                                                   # Check 2 (docs/us92_no_participants.md)
+        for col in ("planted_target_phone_flagged", "planted_reads", "normal_target_phone_flagged", "normal_reads"):
+            reg.append(raw_entry(f"planted.{col}", "results/tables/serving/planted_summary.csv", {"sub": "all"}, col, 0))
     for key, value, source, evidence in PROSE:
         reg.append(prose_entry(key, value, source, evidence))
     for key, value, source, evidence, prec in CASEBOOK_PROSE:
