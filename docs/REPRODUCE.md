@@ -2,11 +2,11 @@
 
 Three levels, from cheapest to most expensive. Only level 1 is needed to check every number in the README, the casebook and the video.
 
-| Level | Needs | What it reproduces |
-| --- | --- | --- |
-| 1. From saved tables | Laptop, conda environment, nothing else | Final tables, figures, number registry, casebook, audit, tests |
+| Level                                     | Needs                                                                                        | What it reproduces                                               |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 1. From saved tables                      | Laptop, conda environment, nothing else                                                      | Final tables, figures, number registry, casebook, audit, tests   |
 | 2. The demo and the two real-input checks | Level 1 plus MFA, ffmpeg, the serving checkpoint; Check 1 also needs the SpeechOcean762 data | The running app, Check 1, Check 2, parity, alignment sensitivity |
-| 3. Retraining | GPU (lab scripts), both datasets, the Sprint 3 to 8 outputs | Every model in the ladder |
+| 3. Retraining                             | GPU (lab scripts), both datasets, the Sprint 3 to 8 outputs                                  | Every model in the ladder                                        |
 
 ## Setup
 
@@ -17,22 +17,22 @@ conda activate esl-pronunciation
 
 `environment.yml` installs Python 3.10, ffmpeg and the Montreal Forced Aligner through conda and the Python packages through pip. `requirements.txt` has the same pins for Colab. The front end needs Node and `npm` (`app/web`).
 
-On macOS, if numpy or torch crash with `OMP: Error #15`, run `conda env config vars set KMP_DUPLICATE_LIB_OK=TRUE` and re-activate the environment.
+**macOS: do this once before running the demo or anything that imports torch.** A fresh environment aborts with `OMP: Error #15: Initializing libomp.dylib, but found libomp.dylib already initialized` (conda's numpy and scikit-learn and the torch wheel each bundle an OpenMP runtime). Run `conda env config vars set KMP_DUPLICATE_LIB_OK=TRUE`, then `conda deactivate && conda activate esl-pronunciation`. The setting is documented by the OpenMP runtime as an unsupported workaround; it has been used throughout this project without problems, but it is the reason a fresh clone fails until it is set. Linux and Colab were not affected.
 
 ## Level 1: claim to command
 
-| Claim | Command | Output |
-| --- | --- | --- |
-| Test suite passes | `pytest -q` | Backend tests use fakes. The serving integration test is skipped when MFA or the weights are missing |
-| Ladder B, F, FT-base, MT, paired comparisons, Holm-corrected headline families | `python -m src.evaluation.report_final` | `results/final/tables/t1_ladder.csv`, `t2_headline.csv`, `t2_exploratory.csv` |
-| Multi-task against seven single-task models, GradNorm effect | same command | `t3_multitask.csv`, figure `f3_multitask` |
-| Child/teen and adult gaps, ablation chain | same command | `t4_age_gap.csv`, `t4_ablation.csv`, figures `f4`, `f5` |
-| Weakness before/after, gradient shares | same command | `t5_weakness.csv`, figures `f6`, `f7` |
-| Serving parity and alignment sensitivity tables | same command | `t6_parity.csv`, `t6_align_summary.csv` |
-| Every reported number has a source | same command (`--no-fig` skips figures) | `results/final/numbers.json` |
-| Casebook text and numbers | `python -m src.evaluation.render_casebook` | `docs/weakness_fix_casebook.md` (a lint rejects hand-typed decimals) |
-| Independent check of all of the above | `python -m src.evaluation.audit_numbers` | Prints a report and exits 1 on any mismatch; the committed result is `docs/numbers_audit.md` |
-| Earlier sprint tables | `python -m src.evaluation.report_us33` (and `report_us43`, `report_us51`, `report_us53`, `report_us61`, `report_us62`, `report_us63`, `report_us71`, `report_us71_pairs`, `report_us81`, `report_us82`, `report_us83`) | `results/tables/**` |
+| Claim                                                                          | Command                                                                                                                                                                                                                | Output                                                                                               |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Test suite passes                                                              | `pytest -q`                                                                                                                                                                                                            | Backend tests use fakes. The serving integration test is skipped when MFA or the weights are missing |
+| Ladder B, F, FT-base, MT, paired comparisons, Holm-corrected headline families | `python -m src.evaluation.report_final`                                                                                                                                                                                | `results/final/tables/t1_ladder.csv`, `t2_headline.csv`, `t2_exploratory.csv`                        |
+| Multi-task against seven single-task models, GradNorm effect                   | same command                                                                                                                                                                                                           | `t3_multitask.csv`, figure `f3_multitask`                                                            |
+| Child/teen and adult gaps, ablation chain                                      | same command                                                                                                                                                                                                           | `t4_age_gap.csv`, `t4_ablation.csv`, figures `f4`, `f5`                                              |
+| Weakness before/after, gradient shares                                         | same command                                                                                                                                                                                                           | `t5_weakness.csv`, figures `f6`, `f7`                                                                |
+| Serving parity and alignment sensitivity tables                                | same command                                                                                                                                                                                                           | `t6_parity.csv`, `t6_align_summary.csv`                                                              |
+| Every reported number has a source                                             | same command (`--no-fig` skips figures)                                                                                                                                                                                | `results/final/numbers.json`                                                                         |
+| Casebook text and numbers                                                      | `python -m src.evaluation.render_casebook`                                                                                                                                                                             | `docs/weakness_fix_casebook.md` (a lint rejects hand-typed decimals)                                 |
+| Independent check of all of the above                                          | `python -m src.evaluation.audit_numbers`                                                                                                                                                                               | Prints a report and exits 1 on any mismatch; the committed result is `docs/numbers_audit.md`         |
+| Earlier sprint tables                                                          | `python -m src.evaluation.report_us33` (and `report_us43`, `report_us51`, `report_us53`, `report_us61`, `report_us62`, `report_us63`, `report_us71`, `report_us71_pairs`, `report_us81`, `report_us82`, `report_us83`) | `results/tables/**`                                                                                  |
 
 These modules read saved prediction bundles in `results/analysis/` and tables in `results/tables/`; they use numpy, pandas and matplotlib only. The bootstrap is seeded (500 resamples, seed 0), so reruns reproduce the committed values.
 
@@ -42,7 +42,7 @@ These modules read saved prediction bundles in `results/analysis/` and tables in
 
 The checkpoint is not in git. Get `fold0_seed0.pt` from the weights link in the README and put it at
 
-```
+```txt
 results/models/multitask/mt63_gradnorm_a15/so762/fold0_seed0.pt
 ```
 
@@ -74,12 +74,12 @@ MFA caches a pronunciation dictionary by file name (stem). Two different prompt 
 
 ### Real-input checks
 
-| Check | Commands | Needs |
-| --- | --- | --- |
-| Check 1, held-out replay | `python -m src.serving.heldout_replay select`, then `run`, and `run --failure-example` | `select` needs only pandas; `run` needs the full serving environment and the SpeechOcean762 audio under `data/processed` |
-| Check 2, planted errors | `python -m src.serving.planted_check sheet`, `devices`, `record --dir <folder>`, `run --dir <folder>` | Serving environment and a microphone. The recordings are the author's own voice and are not committed; the committed result is `results/tables/serving/planted_results.csv` |
-| Parity | `python -m src.serving.parity` | Serving environment, the SpeechOcean762 data and the prediction files from training |
-| Alignment sensitivity | `python -m src.serving.time_mfa --n 30 --keep results/tables/serving/mfa_live`, then `python -m src.serving.align_sensitivity --align-dir results/tables/serving/mfa_live` | MFA, the data, the checkpoint |
+| Check                    | Commands                                                                                                                                                                   | Needs                                                                                                                                                                       |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Check 1, held-out replay | `python -m src.serving.heldout_replay select`, then `run`, and `run --failure-example`                                                                                     | `select` needs only pandas; `run` needs the full serving environment and the SpeechOcean762 audio under `data/processed`                                                    |
+| Check 2, planted errors  | `python -m src.serving.planted_check sheet`, `devices`, `record --dir <folder>`, `run --dir <folder>`                                                                      | Serving environment and a microphone. The recordings are the author's own voice and are not committed; the committed result is `results/tables/serving/planted_results.csv` |
+| Parity                   | `python -m src.serving.parity`                                                                                                                                             | Serving environment, the SpeechOcean762 data and the prediction files from training                                                                                         |
+| Alignment sensitivity    | `python -m src.serving.time_mfa --n 30 --keep results/tables/serving/mfa_live`, then `python -m src.serving.align_sensitivity --align-dir results/tables/serving/mfa_live` | MFA, the data, the checkpoint                                                                                                                                               |
 
 Both checks, their rules and the deviations from the plan are documented in `docs/us92_no_participants.md`. Check 2 is one speaker, one microphone and one day; rerunning it with a different speaker gives a different result, not a reproduction.
 
@@ -87,14 +87,14 @@ Both checks, their rules and the deviations from the plan are documented in `doc
 
 Scripts live in the repository root; each has a header listing its commands. They were run on the school GPU cluster or the local Mac with the lab account and are resumable (finished jobs are skipped).
 
-| Stage | Script |
-| --- | --- |
-| Preprocessing and splits | `python -m src.preprocessing.pipeline {audio,splits,mfa-prep,mfa-run,ingest}` (needs the datasets and `DATA_ROOT`, see `data/README.md`) |
-| Frozen encoders (Sprint 4) | `run_43_local.sh`, `run_43_layers.sh` |
-| Fine-tuning (Sprint 5) | `run_51_local.sh`, `run_52_local.sh`, `run_53_local.sh` |
-| Multi-task models (Sprint 6) | `run_61_local.sh`, `run_62_local.sh`, `run_63_local.sh`; the served model is `bash run_63_local.sh train gradnorm_a15` |
-| Generalization fix (Sprint 8, negative result) | `run_83_lab.sh` (a Slurm job script, for example `sbatch --gres=gpu:1 -c 8 --mem=32G -t 04:00:00 run_83_lab.sh cv all`) |
-| Export serving constants | `python -m src.serving.export_stats` (needs the Sprint 3 feature tables) |
+| Stage                                          | Script                                                                                                                                   |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Preprocessing and splits                       | `python -m src.preprocessing.pipeline {audio,splits,mfa-prep,mfa-run,ingest}` (needs the datasets and `DATA_ROOT`, see `data/README.md`) |
+| Frozen encoders (Sprint 4)                     | `run_43_local.sh`, `run_43_layers.sh`                                                                                                    |
+| Fine-tuning (Sprint 5)                         | `run_51_local.sh`, `run_52_local.sh`, `run_53_local.sh`                                                                                  |
+| Multi-task models (Sprint 6)                   | `run_61_local.sh`, `run_62_local.sh`, `run_63_local.sh`; the served model is `bash run_63_local.sh train gradnorm_a15`                   |
+| Generalization fix (Sprint 8, negative result) | `run_83_lab.sh` (a Slurm job script, for example `sbatch --gres=gpu:1 -c 8 --mem=32G -t 04:00:00 run_83_lab.sh cv all`)                  |
+| Export serving constants                       | `python -m src.serving.export_stats` (needs the Sprint 3 feature tables)                                                                 |
 
 Training is not bit-for-bit reproducible across GPUs and bf16 autocast; expect differences of the size of the seed-to-seed spread (validation RMSE differs by about 0.01 to 0.02 between seeds). The reported numbers are the committed ones.
 

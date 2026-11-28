@@ -39,3 +39,16 @@ class Settings:
         if "ESL_CORS_ORIGINS" in os.environ:
             overrides["cors_origins"] = tuple(o.strip() for o in os.environ["ESL_CORS_ORIGINS"].split(",") if o.strip())
         return replace(settings, **overrides)
+
+
+def require_checkpoint(path: Path) -> Path:
+    """Fail early, and say what to do, when the serving checkpoint (git-ignored, see the README) is missing."""
+    path = Path(path)
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Serving checkpoint not found: {path}\n"
+            "The weights are not in the repository. Download fold0_seed0.pt from the weights link in the README and put it at\n"
+            f"  {DEFAULT_CHECKPOINT.relative_to(REPO_ROOT)}\n"
+            "or point the ESL_CHECKPOINT environment variable at it. See docs/REPRODUCE.md, section 'Serving checkpoint'."
+        )
+    return path

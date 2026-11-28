@@ -6,10 +6,11 @@ from src.serving.assessment import AssessmentService
 from src.serving.audio import AudioPreparer
 from src.serving.mfa_runner import MfaAligner
 from src.serving.prompts import PromptBank
-from src.serving.settings import Settings
+from src.serving.settings import Settings, require_checkpoint
 
 
 def build_service(settings: Settings) -> AssessmentService:
+    require_checkpoint(settings.checkpoint)             # before the encoder download / load, so the message is the first thing seen
     from src.serving.model import PronunciationModel
 
     bank = PromptBank.from_file(settings.prompts)

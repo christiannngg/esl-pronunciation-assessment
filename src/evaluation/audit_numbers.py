@@ -46,6 +46,10 @@ def audit_registry():
     reg = json.load(open(REPO / "results/final/numbers.json"))["numbers"]
     keys = [r["key"] for r in reg]
     check("registry.unique_keys", len(keys) == len(set(keys)), "duplicate keys")
+    # completeness: the registry must contain every group the documents quote (a stale registry would otherwise audit cleanly)
+    for prefix, n_expected in (("planted.", 4), ("heldout.", 24), ("parity.", 21), ("align.", 7), ("case.", 34)):
+        n_found = sum(k.startswith(prefix) for k in keys)
+        check("registry.groups_complete", n_found == n_expected, f"{prefix}* has {n_found} entries, expected {n_expected}")
     cache = {}
     for r in reg:
         src = REPO / r["source"]

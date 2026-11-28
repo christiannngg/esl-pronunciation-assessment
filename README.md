@@ -15,17 +15,17 @@ Course project (Track 2, machine learning). It asks whether pretrained speech mo
 
 Test-set values for the best model at each stage. B = MFCC baseline, F = frozen WavLM, FT-base = fine-tuned WavLM (one model per task), then the multi-task model. The last column is the improvement of FT-base over B as a share of B's value, all significant after Holm correction. Intervals and p-values are in `results/final/tables/t1_ladder.csv` and `t2_headline.csv`.
 
-| Task | Metric | B | F | FT-base | Multi-task | Improvement B to FT-base |
-| --- | --- | --- | --- | --- | --- | --- |
-| Sentence accuracy | RMSE (lower is better) | 1.212 | 1.113 | 1.071 | 1.063 (MT-GN15) | 11.7 % |
-| Sentence fluency | RMSE (lower is better) | 0.957 | 0.915 | 0.870 | 0.880 (MT-GN15) | 9.1 % |
-| Sentence prosody | RMSE (lower is better) | 0.997 | 0.901 | 0.902 | 0.910 (MT-GN15) | 9.5 % |
-| Sentence total | RMSE (lower is better) | 1.180 | 1.114 | 1.066 | 1.061 (MT-GN15) | 9.7 % |
-| Word accuracy | RMSE (lower is better) | 1.687 | 1.633 | 1.598 | 1.607 (MT-GN15) | 5.3 % |
-| Phone score | RMSE (lower is better) | 0.352 | 0.314 | 0.306 | 0.305 (MT-GN15) | 12.9 % |
-| Mispronounced phone (SO762) | macro-F1 (higher is better) | 0.574 | 0.661 | 0.680 | 0.681 (MT-GN15) | 18.5 % |
-| Phone error (L2-ARCTIC) | macro-F1 (higher is better) | 0.403 | 0.523 | 0.559 | 0.577 (MT-full) | 38.7 % |
-| Word error (L2-ARCTIC) | macro-F1 (higher is better) | 0.615 | 0.716 | 0.721 | 0.720 (MT-full) | 17.1 % |
+| Task                        | Metric                      | B     | F     | FT-base | Multi-task      | Improvement B to FT-base |
+| --------------------------- | --------------------------- | ----- | ----- | ------- | --------------- | ------------------------ |
+| Sentence accuracy           | RMSE (lower is better)      | 1.212 | 1.113 | 1.071   | 1.063 (MT-GN15) | 11.7 %                   |
+| Sentence fluency            | RMSE (lower is better)      | 0.957 | 0.915 | 0.870   | 0.880 (MT-GN15) | 9.1 %                    |
+| Sentence prosody            | RMSE (lower is better)      | 0.997 | 0.901 | 0.902   | 0.910 (MT-GN15) | 9.5 %                    |
+| Sentence total              | RMSE (lower is better)      | 1.180 | 1.114 | 1.066   | 1.061 (MT-GN15) | 9.7 %                    |
+| Word accuracy               | RMSE (lower is better)      | 1.687 | 1.633 | 1.598   | 1.607 (MT-GN15) | 5.3 %                    |
+| Phone score                 | RMSE (lower is better)      | 0.352 | 0.314 | 0.306   | 0.305 (MT-GN15) | 12.9 %                   |
+| Mispronounced phone (SO762) | macro-F1 (higher is better) | 0.574 | 0.661 | 0.680   | 0.681 (MT-GN15) | 18.5 %                   |
+| Phone error (L2-ARCTIC)     | macro-F1 (higher is better) | 0.403 | 0.523 | 0.559   | 0.577 (MT-full) | 38.7 %                   |
+| Word error (L2-ARCTIC)      | macro-F1 (higher is better) | 0.615 | 0.716 | 0.721   | 0.720 (MT-full) | 17.1 %                   |
 
 Every number in this table, the casebook and the evaluation documents is read from a source table by `results/final/numbers.json` and re-checked by an independent script (`docs/numbers_audit.md`).
 
@@ -54,6 +54,8 @@ python -m src.evaluation.render_casebook
 python -m src.evaluation.audit_numbers          # independent check, exits 1 on any mismatch
 
 # 3. Run the demo (needs the serving checkpoint, see "Model weights")
+#    macOS only, once: conda env config vars set KMP_DUPLICATE_LIB_OK=TRUE
+#    then: conda deactivate && conda activate esl-pronunciation   (see "Environment notes")
 ./run_backend.sh                                 # http://127.0.0.1:8000, docs at /docs
 cd app/web && npm install && npm run dev        # http://127.0.0.1:5173, use Chrome
 ```
@@ -69,18 +71,18 @@ SpeechOcean762 (CC BY 4.0) and L2-ARCTIC (CC BY-NC 4.0, non-commercial) are not 
 
 ## Repository map
 
-| Path | Contents |
-| --- | --- |
-| `src/preprocessing`, `src/data`, `src/features` | Audio standardising, speaker-independent splits, alignment, labels, MFCC / prosody / encoder features |
-| `src/models` | Baselines, frozen heads, fine-tuning, multi-task model and GradNorm, US 8.3 fix candidates |
-| `src/evaluation` | Metrics, per-sprint reports, `report_final`, casebook renderer, independent audit |
-| `src/serving` | Backend: audio preparation, MFA alignment, model, API; held-out replay and planted-error checks |
-| `app/web` | React front end |
-| `configs` | Every training and protocol setting; pre-declared rules are in the comments |
-| `results/tables`, `results/analysis` | Saved result tables and prediction bundles the reports read |
-| `results/final` | Final tables (`tables/`), figures (`figures/`), `numbers.json` |
-| `docs` | Methodology, reproduction guide, model card, casebook, evaluation and per-sprint write-ups |
-| `tests` | Test suite (backend tests use fakes; the integration test runs only when MFA and the weights are present) |
+| Path                                            | Contents                                                                                                  |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `src/preprocessing`, `src/data`, `src/features` | Audio standardising, speaker-independent splits, alignment, labels, MFCC / prosody / encoder features     |
+| `src/models`                                    | Baselines, frozen heads, fine-tuning, multi-task model and GradNorm, US 8.3 fix candidates                |
+| `src/evaluation`                                | Metrics, per-sprint reports, `report_final`, casebook renderer, independent audit                         |
+| `src/serving`                                   | Backend: audio preparation, MFA alignment, model, API; held-out replay and planted-error checks           |
+| `app/web`                                       | React front end                                                                                           |
+| `configs`                                       | Every training and protocol setting; pre-declared rules are in the comments                               |
+| `results/tables`, `results/analysis`            | Saved result tables and prediction bundles the reports read                                               |
+| `results/final`                                 | Final tables (`tables/`), figures (`figures/`), `numbers.json`                                            |
+| `docs`                                          | Methodology, reproduction guide, model card, casebook, evaluation and per-sprint write-ups                |
+| `tests`                                         | Test suite (backend tests use fakes; the integration test runs only when MFA and the weights are present) |
 
 ## Documentation
 
