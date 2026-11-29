@@ -36,6 +36,7 @@ A FastAPI backend and a React front end. You pick one of 16 fixed sentences, rec
 Two limits to know before relying on it (details in `docs/model_card.md`):
 
 - Word and phone feedback is approximate. Alignment shifts can move it, and about 1 recording in 30 aligns badly (one 30-clip check). When alignment goes wrong without failing outright, the app still returns normal-looking scores with no warning; one such clip is documented in `docs/us92_no_participants.md`, section 3.2.
+- The app does not check what was said. A recording of a different sentence still gets scores, but a rough check of the alignment adds a notice for most such clips (about 9 in 10 of the test clips; about 1 in 10 correct recordings also gets it, mostly weaker speakers). It does not catch shifted alignments. Details in `docs/us92_no_participants.md`, section 3.4.
 - No audio is stored. Audio lives in memory and a temporary folder that is deleted after each request.
 
 ## Quick start

@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 
 from src.serving.assessment import AssessmentService
+from src.serving.guard import SentenceFitGuard
 from src.serving.audio import AudioPreparer
 from src.serving.mfa_runner import MfaAligner
 from src.serving.prompts import PromptBank
@@ -22,4 +23,5 @@ def build_service(settings: Settings) -> AssessmentService:
         aligner=MfaAligner(bank, settings),
         scorer=model,
         model_label=f"{source['tag']} ({settings.checkpoint.stem})",
+        guard=SentenceFitGuard(),
     )

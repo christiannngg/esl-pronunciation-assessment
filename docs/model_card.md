@@ -39,6 +39,7 @@ All numbers are on held-out test speakers (125 speakers, 2,500 utterances for Sp
 
 - **12 held-out recordings, run through the live app.** Sentence totals track the expert scores (correlation 0.87, mean absolute error 0.72). Word accuracy is weaker (correlation 0.55). All nine words the experts scored below 7 got a model score of at least 6.1, and 2 of 13 expert-marked phone errors were flagged.
 - **Planted errors (one speaker, 36 reads).** Only "this" read as "dis" is clearly detected (target-word accuracy falls by about 1.9 points). "very" and "three" move slightly; "think", "little" and "much" do not move. No planted phone and no normal phone was flagged (0 of 18 each). Controls are unaffected.
+- **Different sentence read.** A recording of another sentence is still aligned and scored. A sentence-fit check on the alignment adds the notice `poor_sentence_fit` for most of these (0.946 of 147 validation alignments), and for 6 of 49 matched validation alignments (0.122); it did not fire on the failure clip below. See `docs/us92_no_participants.md`, section 3.4.
 - **A failure clip.** One training-split utterance whose alignment goes wrong returns HTTP 200, no warning, and wrong word scores.
 
 These are not a user study. No participants were recruited, and nothing here says how learners experience the feedback.

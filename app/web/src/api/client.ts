@@ -46,7 +46,9 @@ export function assess(recording: Blob, promptId: string): Promise<Assessment> {
 
 // The server decodes by content, so the extension only helps humans reading logs.
 function extensionFor(mimeType: string): string {
-  if (mimeType.includes("mp4")) return "mp4";
+  if (mimeType.includes("wav")) return "wav";
+  if (mimeType.includes("mpeg")) return "mp3";
+  if (mimeType.includes("mp4") || mimeType.includes("m4a")) return "mp4";
   if (mimeType.includes("ogg")) return "ogg";
   return "webm";
 }

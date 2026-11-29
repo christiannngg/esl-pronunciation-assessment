@@ -1,0 +1,3 @@
+kind,alignments,rejected_by_aligner,aligned,flagged_by_guard,flagged_rate
+matched,49,0,49,6,0.12244897959183673
+mismatched,147,0,147,139,0.9455782312925171

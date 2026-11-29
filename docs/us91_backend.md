@@ -28,6 +28,8 @@ Errors always return `{error, message}`:
 
 Warning `audio_clipped` is returned with a normal result.
 
+Warning `poor_sentence_fit` (also with a normal result) means the alignment looks like the recording does not match the sentence: 21.73 % or more of the phones sit at the aligner's 30 ms minimum. It is a heuristic with a measured false-alarm rate (`docs/us92_no_participants.md`, section 3.4); the scores are still returned.
+
 ## Design
 
 - `AssessmentService` receives an `Aligner` and a `Scorer` (Protocols). Tests use fakes, so they need no torch or MFA.

@@ -47,7 +47,7 @@ def audit_registry():
     keys = [r["key"] for r in reg]
     check("registry.unique_keys", len(keys) == len(set(keys)), "duplicate keys")
     # completeness: the registry must contain every group the documents quote (a stale registry would otherwise audit cleanly)
-    for prefix, n_expected in (("planted.", 4), ("heldout.", 24), ("parity.", 21), ("align.", 7), ("case.", 34)):
+    for prefix, n_expected in (("planted.", 4), ("guard.", 12), ("heldout.", 24), ("parity.", 21), ("align.", 7), ("case.", 34)):
         n_found = sum(k.startswith(prefix) for k in keys)
         check("registry.groups_complete", n_found == n_expected, f"{prefix}* has {n_found} entries, expected {n_expected}")
     cache = {}
@@ -214,6 +214,33 @@ def audit_planted():
     NOTES.append(f"Check 2 control-word accuracy: normal {ctrl_n:.2f}, planted {ctrl_p:.2f}")
 
 
+# 4b. sentence-fit guard recomputed from the per-alignment features --------------------------------
+def audit_guard():
+    code = (REPO / "src/serving/guard.py").read_text()
+    m = re.search(r'Rule\("min_phone_frac", "high", ([0-9.]+)\)', code)
+    check("guard.rule_in_code", m is not None, "frozen rule not found in guard.py")
+    if not m:
+        return
+    thr = float(m.group(1))
+    for tag, feats, summ in (("cal", "mismatch_features.csv", "mismatch_summary.csv"), ("val", "mismatch_validate_features.csv", "mismatch_validate_summary.csv")):
+        data = rows(f"results/tables/serving/{feats}")
+        s = rows(f"results/tables/serving/{summ}")
+        for kind in ("matched", "mismatched"):
+            al = [d for d in data if d["kind"] == kind and d["status"] == "aligned"]
+            flagged = sum(fl(d["min_phone_frac"]) >= thr for d in al)
+            if tag == "val":
+                row = next(d for d in s if d["kind"] == kind)
+                check("guard.val_counts", (len(al), flagged) == (int(float(row["aligned"])), int(float(row["flagged_by_guard"]))), f"{kind}: {len(al)}/{flagged} vs {row}")
+            else:
+                row = next(d for d in s if d["feature"] == "min_phone_frac")
+                # the calibration threshold is the matched 95th percentile (0.217391); the frozen rule 0.2173 must flag the same clips
+                check("guard.cal_rate", abs(flagged / len(al) - fl(row[f"{kind}_flagged"])) < 1e-9, f"{kind}: {flagged}/{len(al)} vs {row[f'{kind}_flagged']}")
+        check("guard.no_overlap", not ({d["utt_id"] for d in rows("results/tables/serving/mismatch_features.csv")} & {d["utt_id"] for d in rows("results/tables/serving/mismatch_validate_features.csv")}),
+              "a clip is in both the calibration and the validation set")
+    hr = rows("results/tables/serving/heldout_replay.csv")
+    NOTES.append("Guard on the 12 held-out clips: " + ", ".join(f"{d['prompt_id']} ({d['expert_total']})" for d in hr if "poor_sentence_fit" in d["warnings"]) + " flagged (expert total in brackets).")
+
+
 # 5. numbers typed by hand in prose documents must be traceable -------------------------------
 DEC = re.compile(r"(?<![\w.])[-+−]?\d+\.\d+(?![\w.])")
 
@@ -227,6 +254,7 @@ def audit_docs(paths):
     # raw CSV values too, because us92 quotes per-read accuracies etc.
     for rel in ("results/tables/serving/planted_results.csv", "results/tables/serving/heldout_replay.csv",
                 "results/tables/serving/heldout_failure_example.csv",
+                "results/tables/serving/mismatch_summary.csv", "results/tables/serving/mismatch_validate_summary.csv",
                 "results/tables/serving/heldout_failure_example_words.csv"):
         p = REPO / rel
         if p.exists():
@@ -269,6 +297,7 @@ def main():
     audit_consistency()
     audit_heldout()
     audit_planted()
+    audit_guard()
     audit_docs(a.docs)
     NOTES.append("Manual review of the 4 remaining us92 decimals (2026-11-27): 2.7 = model total 5.7135 minus expert 3 for h12 "
                  "(heldout_replay.csv); 6.1 = the 6.13 minimum above, rounded; 3.1 = a section cross-reference. "

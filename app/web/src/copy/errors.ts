@@ -29,4 +29,6 @@ export function describeError(error: ApiError): ErrorCopy {
 
 export const WARNING_COPY: Record<string, string> = {
   audio_clipped: "Your recording was very loud and may be distorted. Move back from the microphone and try again for a better result.",
+  poor_sentence_fit:
+    "This recording may not match the sentence on screen, or the speech was hard to line up with it. Check that you read the sentence as shown. If you did, the scores below may be less reliable.",
 };

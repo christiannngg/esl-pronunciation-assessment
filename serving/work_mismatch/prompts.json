@@ -1,0 +1,3342 @@
+[
+ {
+  "id": "m01",
+  "text": "Mark is going to see elephant.",
+  "source": "SO762 utt 000030012",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "mark",
+    "token": "mark__0",
+    "phones": [
+     "M",
+     "AA0",
+     "R",
+     "K"
+    ]
+   },
+   {
+    "text": "is",
+    "token": "is__0",
+    "phones": [
+     "IH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "going",
+    "token": "going__0",
+    "phones": [
+     "G",
+     "OW0",
+     "IH0",
+     "NG"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "see",
+    "token": "see__0",
+    "phones": [
+     "S",
+     "IY0"
+    ]
+   },
+   {
+    "text": "elephant",
+    "token": "elephant__0",
+    "phones": [
+     "EH1",
+     "L",
+     "IH0",
+     "F",
+     "AH0",
+     "N",
+     "T"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m02",
+  "text": "Sandy has a big arm.",
+  "source": "SO762 utt 000440089",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "sandy",
+    "token": "sandy__0",
+    "phones": [
+     "S",
+     "AE1",
+     "N",
+     "D",
+     "IY0"
+    ]
+   },
+   {
+    "text": "has",
+    "token": "has__0",
+    "phones": [
+     "HH",
+     "AE0",
+     "Z"
+    ]
+   },
+   {
+    "text": "a",
+    "token": "a__0",
+    "phones": [
+     "AH0"
+    ]
+   },
+   {
+    "text": "big",
+    "token": "big__0",
+    "phones": [
+     "B",
+     "IH0",
+     "G"
+    ]
+   },
+   {
+    "text": "arm",
+    "token": "arm__0",
+    "phones": [
+     "AA0",
+     "M"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m03",
+  "text": "They need new homes.",
+  "source": "SO762 utt 000920167",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "they",
+    "token": "they__0",
+    "phones": [
+     "DH",
+     "EY0"
+    ]
+   },
+   {
+    "text": "need",
+    "token": "need__0",
+    "phones": [
+     "N",
+     "IY0",
+     "D"
+    ]
+   },
+   {
+    "text": "new",
+    "token": "new__0",
+    "phones": [
+     "N",
+     "Y",
+     "UW0"
+    ]
+   },
+   {
+    "text": "homes",
+    "token": "homes__0",
+    "phones": [
+     "HH",
+     "OW0",
+     "M",
+     "Z"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m04",
+  "text": "Three two five one.",
+  "source": "SO762 utt 000960049",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "three",
+    "token": "three__0",
+    "phones": [
+     "TH",
+     "R",
+     "IY0"
+    ]
+   },
+   {
+    "text": "two",
+    "token": "two__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "five",
+    "token": "five__0",
+    "phones": [
+     "F",
+     "AY0",
+     "V"
+    ]
+   },
+   {
+    "text": "one",
+    "token": "one__0",
+    "phones": [
+     "W",
+     "AH0",
+     "N"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m05",
+  "text": "Mandy lived in canberra.",
+  "source": "SO762 utt 001120148",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "mandy",
+    "token": "mandy__0",
+    "phones": [
+     "M",
+     "AE1",
+     "N",
+     "D",
+     "IY0"
+    ]
+   },
+   {
+    "text": "lived",
+    "token": "lived__0",
+    "phones": [
+     "L",
+     "IH0",
+     "V",
+     "D"
+    ]
+   },
+   {
+    "text": "in",
+    "token": "in__0",
+    "phones": [
+     "IH0",
+     "N"
+    ]
+   },
+   {
+    "text": "canberra",
+    "token": "canberra__0",
+    "phones": [
+     "K",
+     "AE1",
+     "N",
+     "B",
+     "EH0",
+     "R",
+     "AH0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m06",
+  "text": "At my age you have to be more careful.",
+  "source": "SO762 utt 001200103",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "at",
+    "token": "at__0",
+    "phones": [
+     "AE0",
+     "T"
+    ]
+   },
+   {
+    "text": "my",
+    "token": "my__0",
+    "phones": [
+     "M",
+     "AY0"
+    ]
+   },
+   {
+    "text": "age",
+    "token": "age__0",
+    "phones": [
+     "EY0",
+     "JH"
+    ]
+   },
+   {
+    "text": "you",
+    "token": "you__0",
+    "phones": [
+     "Y",
+     "UW0"
+    ]
+   },
+   {
+    "text": "have",
+    "token": "have__0",
+    "phones": [
+     "HH",
+     "AE0",
+     "V"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "be",
+    "token": "be__0",
+    "phones": [
+     "B",
+     "IY0"
+    ]
+   },
+   {
+    "text": "more",
+    "token": "more__0",
+    "phones": [
+     "M",
+     "AO0"
+    ]
+   },
+   {
+    "text": "careful",
+    "token": "careful__0",
+    "phones": [
+     "K",
+     "EH1",
+     "R",
+     "F",
+     "L"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m07",
+  "text": "I can smell the soap.",
+  "source": "SO762 utt 001330129",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "can",
+    "token": "can__0",
+    "phones": [
+     "K",
+     "AE0",
+     "N"
+    ]
+   },
+   {
+    "text": "smell",
+    "token": "smell__0",
+    "phones": [
+     "S",
+     "M",
+     "EH0",
+     "L"
+    ]
+   },
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "soap",
+    "token": "soap__0",
+    "phones": [
+     "S",
+     "OW0",
+     "P"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m08",
+  "text": "People make things a lot more difficult than they are.",
+  "source": "SO762 utt 003060028",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "people",
+    "token": "people__0",
+    "phones": [
+     "P",
+     "IY1",
+     "P",
+     "L"
+    ]
+   },
+   {
+    "text": "make",
+    "token": "make__0",
+    "phones": [
+     "M",
+     "EY0",
+     "K"
+    ]
+   },
+   {
+    "text": "things",
+    "token": "things__0",
+    "phones": [
+     "TH",
+     "IH0",
+     "NG",
+     "Z"
+    ]
+   },
+   {
+    "text": "a",
+    "token": "a__0",
+    "phones": [
+     "AH0"
+    ]
+   },
+   {
+    "text": "lot",
+    "token": "lot__0",
+    "phones": [
+     "L",
+     "AH0",
+     "T"
+    ]
+   },
+   {
+    "text": "more",
+    "token": "more__1",
+    "phones": [
+     "M",
+     "AO0",
+     "R"
+    ]
+   },
+   {
+    "text": "difficult",
+    "token": "difficult__0",
+    "phones": [
+     "D",
+     "IH1",
+     "F",
+     "IH0",
+     "K",
+     "AH0",
+     "L",
+     "T"
+    ]
+   },
+   {
+    "text": "than",
+    "token": "than__0",
+    "phones": [
+     "DH",
+     "AE0",
+     "N"
+    ]
+   },
+   {
+    "text": "they",
+    "token": "they__0",
+    "phones": [
+     "DH",
+     "EY0"
+    ]
+   },
+   {
+    "text": "are",
+    "token": "are__0",
+    "phones": [
+     "AA0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m09",
+  "text": "Depends on a number of things.",
+  "source": "SO762 utt 004610238",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "depends",
+    "token": "depends__0",
+    "phones": [
+     "D",
+     "IH0",
+     "P",
+     "EH1",
+     "N",
+     "D",
+     "Z"
+    ]
+   },
+   {
+    "text": "on",
+    "token": "on__0",
+    "phones": [
+     "AH0",
+     "N"
+    ]
+   },
+   {
+    "text": "a",
+    "token": "a__0",
+    "phones": [
+     "AH0"
+    ]
+   },
+   {
+    "text": "number",
+    "token": "number__0",
+    "phones": [
+     "N",
+     "AH1",
+     "M",
+     "B",
+     "ER0"
+    ]
+   },
+   {
+    "text": "of",
+    "token": "of__0",
+    "phones": [
+     "AH0",
+     "V"
+    ]
+   },
+   {
+    "text": "things",
+    "token": "things__0",
+    "phones": [
+     "TH",
+     "IH0",
+     "NG",
+     "Z"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m10",
+  "text": "He's just being himself and that's all we need.",
+  "source": "SO762 utt 007360006",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "he's",
+    "token": "he's__0",
+    "phones": [
+     "HH",
+     "IY0",
+     "Z"
+    ]
+   },
+   {
+    "text": "just",
+    "token": "just__0",
+    "phones": [
+     "JH",
+     "AH0",
+     "S",
+     "T"
+    ]
+   },
+   {
+    "text": "being",
+    "token": "being__0",
+    "phones": [
+     "B",
+     "IY1",
+     "IH0",
+     "NG"
+    ]
+   },
+   {
+    "text": "himself",
+    "token": "himself__0",
+    "phones": [
+     "HH",
+     "IH0",
+     "M",
+     "S",
+     "EH1",
+     "L",
+     "F"
+    ]
+   },
+   {
+    "text": "and",
+    "token": "and__0",
+    "phones": [
+     "AE0",
+     "N",
+     "D"
+    ]
+   },
+   {
+    "text": "that's",
+    "token": "that's__0",
+    "phones": [
+     "DH",
+     "AE0",
+     "T",
+     "S"
+    ]
+   },
+   {
+    "text": "all",
+    "token": "all__0",
+    "phones": [
+     "AO0",
+     "L"
+    ]
+   },
+   {
+    "text": "we",
+    "token": "we__0",
+    "phones": [
+     "W",
+     "IY0"
+    ]
+   },
+   {
+    "text": "need",
+    "token": "need__0",
+    "phones": [
+     "N",
+     "IY0",
+     "D"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m11",
+  "text": "So beautiful i want to see inside.",
+  "source": "SO762 utt 008110204",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "so",
+    "token": "so__0",
+    "phones": [
+     "S",
+     "OW0"
+    ]
+   },
+   {
+    "text": "beautiful",
+    "token": "beautiful__0",
+    "phones": [
+     "B",
+     "Y",
+     "UW1",
+     "T",
+     "IH0",
+     "F",
+     "L"
+    ]
+   },
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "want",
+    "token": "want__0",
+    "phones": [
+     "W",
+     "AH0",
+     "N",
+     "T"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "see",
+    "token": "see__0",
+    "phones": [
+     "S",
+     "IY0"
+    ]
+   },
+   {
+    "text": "inside",
+    "token": "inside__0",
+    "phones": [
+     "IH2",
+     "N",
+     "S",
+     "AY1",
+     "D"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m12",
+  "text": "Let's get them into that field.",
+  "source": "SO762 utt 010300328",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "let's",
+    "token": "let's__0",
+    "phones": [
+     "L",
+     "EH0",
+     "T",
+     "S"
+    ]
+   },
+   {
+    "text": "get",
+    "token": "get__0",
+    "phones": [
+     "G",
+     "EH0",
+     "T"
+    ]
+   },
+   {
+    "text": "them",
+    "token": "them__0",
+    "phones": [
+     "DH",
+     "EH0",
+     "M"
+    ]
+   },
+   {
+    "text": "into",
+    "token": "into__0",
+    "phones": [
+     "IH1",
+     "N",
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "that",
+    "token": "that__0",
+    "phones": [
+     "DH",
+     "AE0",
+     "T"
+    ]
+   },
+   {
+    "text": "field",
+    "token": "field__0",
+    "phones": [
+     "F",
+     "IY0",
+     "L",
+     "D"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m13",
+  "text": "Does layla likes the food fries.",
+  "source": "SO762 utt 010460066",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "does",
+    "token": "does__0",
+    "phones": [
+     "D",
+     "AH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "layla",
+    "token": "layla__0",
+    "phones": [
+     "L",
+     "EY1",
+     "L",
+     "AA0"
+    ]
+   },
+   {
+    "text": "likes",
+    "token": "likes__0",
+    "phones": [
+     "L",
+     "AY0",
+     "K",
+     "S"
+    ]
+   },
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "food",
+    "token": "food__0",
+    "phones": [
+     "F",
+     "UW0",
+     "D"
+    ]
+   },
+   {
+    "text": "fries",
+    "token": "fries__0",
+    "phones": [
+     "F",
+     "R",
+     "AY0",
+     "Z"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m14",
+  "text": "Where is his home.",
+  "source": "SO762 utt 010610151",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "where",
+    "token": "where__0",
+    "phones": [
+     "W",
+     "EH0",
+     "R"
+    ]
+   },
+   {
+    "text": "is",
+    "token": "is__0",
+    "phones": [
+     "IH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "his",
+    "token": "his__0",
+    "phones": [
+     "HH",
+     "IH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "home",
+    "token": "home__0",
+    "phones": [
+     "HH",
+     "OW0",
+     "M"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m15",
+  "text": "Time to go to the game.",
+  "source": "SO762 utt 010990123",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "time",
+    "token": "time__0",
+    "phones": [
+     "T",
+     "AY0",
+     "M"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "go",
+    "token": "go__0",
+    "phones": [
+     "G",
+     "OW0"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "game",
+    "token": "game__0",
+    "phones": [
+     "G",
+     "EY0",
+     "M"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m16",
+  "text": "Fall in love with your owner company.",
+  "source": "SO762 utt 011350290",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "fall",
+    "token": "fall__0",
+    "phones": [
+     "F",
+     "AO0",
+     "L"
+    ]
+   },
+   {
+    "text": "in",
+    "token": "in__0",
+    "phones": [
+     "IH0",
+     "N"
+    ]
+   },
+   {
+    "text": "love",
+    "token": "love__0",
+    "phones": [
+     "L",
+     "AH0",
+     "V"
+    ]
+   },
+   {
+    "text": "with",
+    "token": "with__0",
+    "phones": [
+     "W",
+     "IH0",
+     "DH"
+    ]
+   },
+   {
+    "text": "your",
+    "token": "your__0",
+    "phones": [
+     "Y",
+     "AO0"
+    ]
+   },
+   {
+    "text": "owner",
+    "token": "owner__0",
+    "phones": [
+     "OW1",
+     "N",
+     "AH0"
+    ]
+   },
+   {
+    "text": "company",
+    "token": "company__0",
+    "phones": [
+     "K",
+     "AH1",
+     "M",
+     "P",
+     "AH0",
+     "N",
+     "IY0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m17",
+  "text": "You have to work for them.",
+  "source": "SO762 utt 011860285",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "you",
+    "token": "you__0",
+    "phones": [
+     "Y",
+     "UW0"
+    ]
+   },
+   {
+    "text": "have",
+    "token": "have__0",
+    "phones": [
+     "HH",
+     "AE0",
+     "V"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "work",
+    "token": "work__0",
+    "phones": [
+     "W",
+     "ER0",
+     "K"
+    ]
+   },
+   {
+    "text": "for",
+    "token": "for__0",
+    "phones": [
+     "F",
+     "AO0"
+    ]
+   },
+   {
+    "text": "them",
+    "token": "them__0",
+    "phones": [
+     "DH",
+     "EH0",
+     "M"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m18",
+  "text": "Listening to death grips in public.",
+  "source": "SO762 utt 012920254",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "listening",
+    "token": "listening__0",
+    "phones": [
+     "L",
+     "IH1",
+     "S",
+     "N",
+     "IH0",
+     "NG"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "death",
+    "token": "death__0",
+    "phones": [
+     "D",
+     "EH0",
+     "TH"
+    ]
+   },
+   {
+    "text": "grips",
+    "token": "grips__0",
+    "phones": [
+     "G",
+     "R",
+     "IH0",
+     "P",
+     "S"
+    ]
+   },
+   {
+    "text": "in",
+    "token": "in__0",
+    "phones": [
+     "IH0",
+     "N"
+    ]
+   },
+   {
+    "text": "public",
+    "token": "public__0",
+    "phones": [
+     "P",
+     "AH1",
+     "B",
+     "L",
+     "IH0",
+     "K"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m19",
+  "text": "She loves canada.",
+  "source": "SO762 utt 014040027",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "she",
+    "token": "she__0",
+    "phones": [
+     "SH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "loves",
+    "token": "loves__0",
+    "phones": [
+     "L",
+     "AH0",
+     "V",
+     "Z"
+    ]
+   },
+   {
+    "text": "canada",
+    "token": "canada__0",
+    "phones": [
+     "K",
+     "AE1",
+     "N",
+     "AH0",
+     "D",
+     "AH0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m20",
+  "text": "They had to get out.",
+  "source": "SO762 utt 014200238",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "they",
+    "token": "they__0",
+    "phones": [
+     "DH",
+     "EY0"
+    ]
+   },
+   {
+    "text": "had",
+    "token": "had__0",
+    "phones": [
+     "HH",
+     "AE0",
+     "D"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "get",
+    "token": "get__0",
+    "phones": [
+     "G",
+     "EH0",
+     "T"
+    ]
+   },
+   {
+    "text": "out",
+    "token": "out__0",
+    "phones": [
+     "AW0",
+     "T"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m21",
+  "text": "I ran away from the goat.",
+  "source": "SO762 utt 014690004",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "ran",
+    "token": "ran__0",
+    "phones": [
+     "R",
+     "AE0",
+     "N"
+    ]
+   },
+   {
+    "text": "away",
+    "token": "away__0",
+    "phones": [
+     "AH0",
+     "W",
+     "EY1"
+    ]
+   },
+   {
+    "text": "from",
+    "token": "from__0",
+    "phones": [
+     "F",
+     "R",
+     "AH0",
+     "M"
+    ]
+   },
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "goat",
+    "token": "goat__0",
+    "phones": [
+     "G",
+     "OW0",
+     "T"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m22",
+  "text": "Jayme got some hamburger.",
+  "source": "SO762 utt 015020065",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "jayme",
+    "token": "jayme__0",
+    "phones": [
+     "JH",
+     "EY1",
+     "M",
+     "IY0"
+    ]
+   },
+   {
+    "text": "got",
+    "token": "got__0",
+    "phones": [
+     "G",
+     "AH0",
+     "T"
+    ]
+   },
+   {
+    "text": "some",
+    "token": "some__0",
+    "phones": [
+     "S",
+     "AH0",
+     "M"
+    ]
+   },
+   {
+    "text": "hamburger",
+    "token": "hamburger__0",
+    "phones": [
+     "HH",
+     "AE1",
+     "M",
+     "B",
+     "ER0",
+     "G",
+     "AH0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m23",
+  "text": "What have i to care for.",
+  "source": "SO762 utt 020020361",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "what",
+    "token": "what__0",
+    "phones": [
+     "W",
+     "AH0",
+     "T"
+    ]
+   },
+   {
+    "text": "have",
+    "token": "have__0",
+    "phones": [
+     "HH",
+     "AE0",
+     "V"
+    ]
+   },
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "care",
+    "token": "care__0",
+    "phones": [
+     "K",
+     "EH0",
+     "R"
+    ]
+   },
+   {
+    "text": "for",
+    "token": "for__1",
+    "phones": [
+     "F",
+     "AO0",
+     "R"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m24",
+  "text": "Wonder if anyone was on the course.",
+  "source": "SO762 utt 020160171",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "wonder",
+    "token": "wonder__0",
+    "phones": [
+     "W",
+     "AH1",
+     "N",
+     "D",
+     "AH0"
+    ]
+   },
+   {
+    "text": "if",
+    "token": "if__0",
+    "phones": [
+     "IH0",
+     "F"
+    ]
+   },
+   {
+    "text": "anyone",
+    "token": "anyone__0",
+    "phones": [
+     "EH1",
+     "N",
+     "IY0",
+     "W",
+     "AH0",
+     "N"
+    ]
+   },
+   {
+    "text": "was",
+    "token": "was__0",
+    "phones": [
+     "W",
+     "AH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "on",
+    "token": "on__0",
+    "phones": [
+     "AH0",
+     "N"
+    ]
+   },
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "course",
+    "token": "course__0",
+    "phones": [
+     "K",
+     "AO0",
+     "R",
+     "S"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m25",
+  "text": "He put it on the table.",
+  "source": "SO762 utt 020300147",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "he",
+    "token": "he__0",
+    "phones": [
+     "HH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "put",
+    "token": "put__0",
+    "phones": [
+     "P",
+     "UH0",
+     "T"
+    ]
+   },
+   {
+    "text": "it",
+    "token": "it__0",
+    "phones": [
+     "IH0",
+     "T"
+    ]
+   },
+   {
+    "text": "on",
+    "token": "on__0",
+    "phones": [
+     "AH0",
+     "N"
+    ]
+   },
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "table",
+    "token": "table__0",
+    "phones": [
+     "T",
+     "EY1",
+     "B",
+     "L"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m26",
+  "text": "Police responded with tear gas.",
+  "source": "SO762 utt 021160090",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "police",
+    "token": "police__0",
+    "phones": [
+     "P",
+     "AH0",
+     "L",
+     "IY1",
+     "S"
+    ]
+   },
+   {
+    "text": "responded",
+    "token": "responded__0",
+    "phones": [
+     "R",
+     "IH0",
+     "S",
+     "P",
+     "AH1",
+     "N",
+     "D",
+     "IH0",
+     "D"
+    ]
+   },
+   {
+    "text": "with",
+    "token": "with__0",
+    "phones": [
+     "W",
+     "IH0",
+     "DH"
+    ]
+   },
+   {
+    "text": "tear",
+    "token": "tear__0",
+    "phones": [
+     "T",
+     "IH0",
+     "AH0"
+    ]
+   },
+   {
+    "text": "gas",
+    "token": "gas__0",
+    "phones": [
+     "G",
+     "AE0",
+     "S"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m27",
+  "text": "Time for me to make some decision.",
+  "source": "SO762 utt 023270303",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "time",
+    "token": "time__0",
+    "phones": [
+     "T",
+     "AY0",
+     "M"
+    ]
+   },
+   {
+    "text": "for",
+    "token": "for__0",
+    "phones": [
+     "F",
+     "AO0"
+    ]
+   },
+   {
+    "text": "me",
+    "token": "me__0",
+    "phones": [
+     "M",
+     "IY0"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "make",
+    "token": "make__0",
+    "phones": [
+     "M",
+     "EY0",
+     "K"
+    ]
+   },
+   {
+    "text": "some",
+    "token": "some__0",
+    "phones": [
+     "S",
+     "AH0",
+     "M"
+    ]
+   },
+   {
+    "text": "decision",
+    "token": "decision__0",
+    "phones": [
+     "D",
+     "IH0",
+     "S",
+     "IH1",
+     "ZH",
+     "N"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m28",
+  "text": "He is also among those trying to learn how.",
+  "source": "SO762 utt 024410098",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "he",
+    "token": "he__0",
+    "phones": [
+     "HH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "is",
+    "token": "is__0",
+    "phones": [
+     "IH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "also",
+    "token": "also__0",
+    "phones": [
+     "AO1",
+     "L",
+     "S",
+     "OW0"
+    ]
+   },
+   {
+    "text": "among",
+    "token": "among__0",
+    "phones": [
+     "AH0",
+     "M",
+     "AH1",
+     "NG"
+    ]
+   },
+   {
+    "text": "those",
+    "token": "those__0",
+    "phones": [
+     "DH",
+     "OW0",
+     "Z"
+    ]
+   },
+   {
+    "text": "trying",
+    "token": "trying__0",
+    "phones": [
+     "T",
+     "R",
+     "AY1",
+     "IH0",
+     "NG"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "learn",
+    "token": "learn__0",
+    "phones": [
+     "L",
+     "ER0",
+     "N"
+    ]
+   },
+   {
+    "text": "how",
+    "token": "how__0",
+    "phones": [
+     "HH",
+     "AW0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m29",
+  "text": "Someone want to go to work for me.",
+  "source": "SO762 utt 024510252",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "someone",
+    "token": "someone__0",
+    "phones": [
+     "S",
+     "AH1",
+     "M",
+     "W",
+     "AH0",
+     "N"
+    ]
+   },
+   {
+    "text": "want",
+    "token": "want__1",
+    "phones": [
+     "W",
+     "AA0",
+     "N",
+     "T"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "go",
+    "token": "go__0",
+    "phones": [
+     "G",
+     "OW0"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "work",
+    "token": "work__0",
+    "phones": [
+     "W",
+     "ER0",
+     "K"
+    ]
+   },
+   {
+    "text": "for",
+    "token": "for__0",
+    "phones": [
+     "F",
+     "AO0"
+    ]
+   },
+   {
+    "text": "me",
+    "token": "me__0",
+    "phones": [
+     "M",
+     "IY0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m30",
+  "text": "Ask them if they plan to vote.",
+  "source": "SO762 utt 027400094",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "ask",
+    "token": "ask__0",
+    "phones": [
+     "AA0",
+     "S",
+     "K"
+    ]
+   },
+   {
+    "text": "them",
+    "token": "them__0",
+    "phones": [
+     "DH",
+     "EH0",
+     "M"
+    ]
+   },
+   {
+    "text": "if",
+    "token": "if__0",
+    "phones": [
+     "IH0",
+     "F"
+    ]
+   },
+   {
+    "text": "they",
+    "token": "they__0",
+    "phones": [
+     "DH",
+     "EY0"
+    ]
+   },
+   {
+    "text": "plan",
+    "token": "plan__0",
+    "phones": [
+     "P",
+     "L",
+     "AE0",
+     "N"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "vote",
+    "token": "vote__0",
+    "phones": [
+     "V",
+     "OW0",
+     "T"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m31",
+  "text": "I was just going to write that.",
+  "source": "SO762 utt 028970158",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "was",
+    "token": "was__0",
+    "phones": [
+     "W",
+     "AH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "just",
+    "token": "just__0",
+    "phones": [
+     "JH",
+     "AH0",
+     "S",
+     "T"
+    ]
+   },
+   {
+    "text": "going",
+    "token": "going__0",
+    "phones": [
+     "G",
+     "OW0",
+     "IH0",
+     "NG"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "write",
+    "token": "write__0",
+    "phones": [
+     "R",
+     "AY0",
+     "T"
+    ]
+   },
+   {
+    "text": "that",
+    "token": "that__0",
+    "phones": [
+     "DH",
+     "AE0",
+     "T"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m32",
+  "text": "Best to play safe anyway.",
+  "source": "SO762 utt 029370379",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "best",
+    "token": "best__0",
+    "phones": [
+     "B",
+     "EH0",
+     "S",
+     "T"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "play",
+    "token": "play__0",
+    "phones": [
+     "P",
+     "L",
+     "EY0"
+    ]
+   },
+   {
+    "text": "safe",
+    "token": "safe__0",
+    "phones": [
+     "S",
+     "EY0",
+     "F"
+    ]
+   },
+   {
+    "text": "anyway",
+    "token": "anyway__0",
+    "phones": [
+     "EH1",
+     "N",
+     "IY0",
+     "W",
+     "EY0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m33",
+  "text": "I was then eighteen.",
+  "source": "SO762 utt 030140089",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "was",
+    "token": "was__0",
+    "phones": [
+     "W",
+     "AH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "then",
+    "token": "then__0",
+    "phones": [
+     "DH",
+     "EH0",
+     "N"
+    ]
+   },
+   {
+    "text": "eighteen",
+    "token": "eighteen__0",
+    "phones": [
+     "EY2",
+     "T",
+     "IY1",
+     "N"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m34",
+  "text": "Why where then coming back.",
+  "source": "SO762 utt 030600156",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "why",
+    "token": "why__0",
+    "phones": [
+     "W",
+     "AY0"
+    ]
+   },
+   {
+    "text": "where",
+    "token": "where__0",
+    "phones": [
+     "W",
+     "EH0",
+     "R"
+    ]
+   },
+   {
+    "text": "then",
+    "token": "then__0",
+    "phones": [
+     "DH",
+     "EH0",
+     "N"
+    ]
+   },
+   {
+    "text": "coming",
+    "token": "coming__0",
+    "phones": [
+     "K",
+     "AH1",
+     "M",
+     "IH0",
+     "NG"
+    ]
+   },
+   {
+    "text": "back",
+    "token": "back__0",
+    "phones": [
+     "B",
+     "AE0",
+     "K"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m35",
+  "text": "I wait and wait and wait.",
+  "source": "SO762 utt 034120052",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "wait",
+    "token": "wait__0",
+    "phones": [
+     "W",
+     "EY0",
+     "T"
+    ]
+   },
+   {
+    "text": "and",
+    "token": "and__0",
+    "phones": [
+     "AE0",
+     "N",
+     "D"
+    ]
+   },
+   {
+    "text": "wait",
+    "token": "wait__0",
+    "phones": [
+     "W",
+     "EY0",
+     "T"
+    ]
+   },
+   {
+    "text": "and",
+    "token": "and__0",
+    "phones": [
+     "AE0",
+     "N",
+     "D"
+    ]
+   },
+   {
+    "text": "wait",
+    "token": "wait__0",
+    "phones": [
+     "W",
+     "EY0",
+     "T"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m36",
+  "text": "I never could tell.",
+  "source": "SO762 utt 050150163",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "never",
+    "token": "never__0",
+    "phones": [
+     "N",
+     "EH1",
+     "V",
+     "ER0"
+    ]
+   },
+   {
+    "text": "could",
+    "token": "could__0",
+    "phones": [
+     "K",
+     "UH0",
+     "D"
+    ]
+   },
+   {
+    "text": "tell",
+    "token": "tell__0",
+    "phones": [
+     "T",
+     "EH0",
+     "L"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m37",
+  "text": "I think i have no more to say at pans.",
+  "source": "SO762 utt 050390038",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "think",
+    "token": "think__0",
+    "phones": [
+     "TH",
+     "IH0",
+     "NG",
+     "K"
+    ]
+   },
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "have",
+    "token": "have__0",
+    "phones": [
+     "HH",
+     "AE0",
+     "V"
+    ]
+   },
+   {
+    "text": "no",
+    "token": "no__0",
+    "phones": [
+     "N",
+     "OW0"
+    ]
+   },
+   {
+    "text": "more",
+    "token": "more__0",
+    "phones": [
+     "M",
+     "AO0"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "say",
+    "token": "say__0",
+    "phones": [
+     "S",
+     "EY0"
+    ]
+   },
+   {
+    "text": "at",
+    "token": "at__0",
+    "phones": [
+     "AE0",
+     "T"
+    ]
+   },
+   {
+    "text": "pans",
+    "token": "pans__0",
+    "phones": [
+     "P",
+     "AE0",
+     "N",
+     "Z"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m38",
+  "text": "Well you shall have my story.",
+  "source": "SO762 utt 052200110",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "well",
+    "token": "well__0",
+    "phones": [
+     "W",
+     "EH0",
+     "L"
+    ]
+   },
+   {
+    "text": "you",
+    "token": "you__0",
+    "phones": [
+     "Y",
+     "UW0"
+    ]
+   },
+   {
+    "text": "shall",
+    "token": "shall__0",
+    "phones": [
+     "SH",
+     "AH0",
+     "L"
+    ]
+   },
+   {
+    "text": "have",
+    "token": "have__0",
+    "phones": [
+     "HH",
+     "AE0",
+     "V"
+    ]
+   },
+   {
+    "text": "my",
+    "token": "my__0",
+    "phones": [
+     "M",
+     "AY0"
+    ]
+   },
+   {
+    "text": "story",
+    "token": "story__0",
+    "phones": [
+     "S",
+     "T",
+     "AO1",
+     "R",
+     "IY0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m39",
+  "text": "That old woman can follow.",
+  "source": "SO762 utt 054320020",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "that",
+    "token": "that__0",
+    "phones": [
+     "DH",
+     "AE0",
+     "T"
+    ]
+   },
+   {
+    "text": "old",
+    "token": "old__0",
+    "phones": [
+     "OW0",
+     "L",
+     "D"
+    ]
+   },
+   {
+    "text": "woman",
+    "token": "woman__0",
+    "phones": [
+     "W",
+     "UH1",
+     "M",
+     "AH0",
+     "N"
+    ]
+   },
+   {
+    "text": "can",
+    "token": "can__0",
+    "phones": [
+     "K",
+     "AE0",
+     "N"
+    ]
+   },
+   {
+    "text": "follow",
+    "token": "follow__0",
+    "phones": [
+     "F",
+     "AH1",
+     "L",
+     "OW0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m40",
+  "text": "But wonder of wonders.",
+  "source": "SO762 utt 060670062",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "but",
+    "token": "but__0",
+    "phones": [
+     "B",
+     "AH0",
+     "T"
+    ]
+   },
+   {
+    "text": "wonder",
+    "token": "wonder__1",
+    "phones": [
+     "W",
+     "AH1",
+     "N",
+     "D",
+     "ER0"
+    ]
+   },
+   {
+    "text": "of",
+    "token": "of__0",
+    "phones": [
+     "AH0",
+     "V"
+    ]
+   },
+   {
+    "text": "wonders",
+    "token": "wonders__0",
+    "phones": [
+     "W",
+     "AH1",
+     "N",
+     "D",
+     "ER0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m41",
+  "text": "What would she do under this be.",
+  "source": "SO762 utt 080630011",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "what",
+    "token": "what__0",
+    "phones": [
+     "W",
+     "AH0",
+     "T"
+    ]
+   },
+   {
+    "text": "would",
+    "token": "would__0",
+    "phones": [
+     "W",
+     "UH0",
+     "D"
+    ]
+   },
+   {
+    "text": "she",
+    "token": "she__0",
+    "phones": [
+     "SH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "do",
+    "token": "do__0",
+    "phones": [
+     "D",
+     "UH0"
+    ]
+   },
+   {
+    "text": "under",
+    "token": "under__0",
+    "phones": [
+     "AH1",
+     "N",
+     "D",
+     "ER0"
+    ]
+   },
+   {
+    "text": "this",
+    "token": "this__0",
+    "phones": [
+     "DH",
+     "IH0",
+     "S"
+    ]
+   },
+   {
+    "text": "be",
+    "token": "be__0",
+    "phones": [
+     "B",
+     "IY0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m42",
+  "text": "As if he could forget him.",
+  "source": "SO762 utt 081530088",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "as",
+    "token": "as__0",
+    "phones": [
+     "AE0",
+     "Z"
+    ]
+   },
+   {
+    "text": "if",
+    "token": "if__0",
+    "phones": [
+     "IH0",
+     "F"
+    ]
+   },
+   {
+    "text": "he",
+    "token": "he__0",
+    "phones": [
+     "HH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "could",
+    "token": "could__0",
+    "phones": [
+     "K",
+     "UH0",
+     "D"
+    ]
+   },
+   {
+    "text": "forget",
+    "token": "forget__0",
+    "phones": [
+     "F",
+     "AH0",
+     "G",
+     "EH0",
+     "T"
+    ]
+   },
+   {
+    "text": "him",
+    "token": "him__0",
+    "phones": [
+     "HH",
+     "IH0",
+     "M"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m43",
+  "text": "I believe in the fight which is in everything.",
+  "source": "SO762 utt 085840157",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "believe",
+    "token": "believe__0",
+    "phones": [
+     "B",
+     "IH0",
+     "L",
+     "IY1",
+     "V"
+    ]
+   },
+   {
+    "text": "in",
+    "token": "in__0",
+    "phones": [
+     "IH0",
+     "N"
+    ]
+   },
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "fight",
+    "token": "fight__0",
+    "phones": [
+     "F",
+     "AY0",
+     "T"
+    ]
+   },
+   {
+    "text": "which",
+    "token": "which__0",
+    "phones": [
+     "W",
+     "IH0",
+     "CH"
+    ]
+   },
+   {
+    "text": "is",
+    "token": "is__0",
+    "phones": [
+     "IH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "in",
+    "token": "in__0",
+    "phones": [
+     "IH0",
+     "N"
+    ]
+   },
+   {
+    "text": "everything",
+    "token": "everything__0",
+    "phones": [
+     "EH1",
+     "V",
+     "R",
+     "IY0",
+     "TH",
+     "IH0",
+     "NG"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m44",
+  "text": "I had not the heart to kill her.",
+  "source": "SO762 utt 091070065",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "had",
+    "token": "had__0",
+    "phones": [
+     "HH",
+     "AE0",
+     "D"
+    ]
+   },
+   {
+    "text": "not",
+    "token": "not__0",
+    "phones": [
+     "N",
+     "AH0",
+     "T"
+    ]
+   },
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "heart",
+    "token": "heart__0",
+    "phones": [
+     "HH",
+     "AA0",
+     "R",
+     "T"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "kill",
+    "token": "kill__0",
+    "phones": [
+     "K",
+     "IH0",
+     "L"
+    ]
+   },
+   {
+    "text": "her",
+    "token": "her__0",
+    "phones": [
+     "HH",
+     "ER0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m45",
+  "text": "He could pay no attention.",
+  "source": "SO762 utt 095530152",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "he",
+    "token": "he__0",
+    "phones": [
+     "HH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "could",
+    "token": "could__0",
+    "phones": [
+     "K",
+     "UH0",
+     "D"
+    ]
+   },
+   {
+    "text": "pay",
+    "token": "pay__0",
+    "phones": [
+     "P",
+     "EY0"
+    ]
+   },
+   {
+    "text": "no",
+    "token": "no__0",
+    "phones": [
+     "N",
+     "OW0"
+    ]
+   },
+   {
+    "text": "attention",
+    "token": "attention__0",
+    "phones": [
+     "AH0",
+     "T",
+     "EH1",
+     "N",
+     "SH",
+     "N"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m46",
+  "text": "You may not want to know.",
+  "source": "SO762 utt 096010007",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "you",
+    "token": "you__0",
+    "phones": [
+     "Y",
+     "UW0"
+    ]
+   },
+   {
+    "text": "may",
+    "token": "may__0",
+    "phones": [
+     "M",
+     "EY0"
+    ]
+   },
+   {
+    "text": "not",
+    "token": "not__0",
+    "phones": [
+     "N",
+     "AH0",
+     "T"
+    ]
+   },
+   {
+    "text": "want",
+    "token": "want__1",
+    "phones": [
+     "W",
+     "AA0",
+     "N",
+     "T"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "know",
+    "token": "know__0",
+    "phones": [
+     "N",
+     "OW0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m47",
+  "text": "He turned his head away from her.",
+  "source": "SO762 utt 096100015",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "he",
+    "token": "he__0",
+    "phones": [
+     "HH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "turned",
+    "token": "turned__0",
+    "phones": [
+     "T",
+     "ER0",
+     "N",
+     "D"
+    ]
+   },
+   {
+    "text": "his",
+    "token": "his__0",
+    "phones": [
+     "HH",
+     "IH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "head",
+    "token": "head__0",
+    "phones": [
+     "HH",
+     "EH0",
+     "D"
+    ]
+   },
+   {
+    "text": "away",
+    "token": "away__0",
+    "phones": [
+     "AH0",
+     "W",
+     "EY1"
+    ]
+   },
+   {
+    "text": "from",
+    "token": "from__0",
+    "phones": [
+     "F",
+     "R",
+     "AH0",
+     "M"
+    ]
+   },
+   {
+    "text": "her",
+    "token": "her__0",
+    "phones": [
+     "HH",
+     "ER0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m48",
+  "text": "He could never see her before.",
+  "source": "SO762 utt 096180005",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "he",
+    "token": "he__0",
+    "phones": [
+     "HH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "could",
+    "token": "could__0",
+    "phones": [
+     "K",
+     "UH0",
+     "D"
+    ]
+   },
+   {
+    "text": "never",
+    "token": "never__0",
+    "phones": [
+     "N",
+     "EH1",
+     "V",
+     "ER0"
+    ]
+   },
+   {
+    "text": "see",
+    "token": "see__0",
+    "phones": [
+     "S",
+     "IY0"
+    ]
+   },
+   {
+    "text": "her",
+    "token": "her__0",
+    "phones": [
+     "HH",
+     "ER0"
+    ]
+   },
+   {
+    "text": "before",
+    "token": "before__0",
+    "phones": [
+     "B",
+     "IH0",
+     "F",
+     "AO1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m49",
+  "text": "There was nothing in it from side to side.",
+  "source": "SO762 utt 096230014",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "there",
+    "token": "there__0",
+    "phones": [
+     "DH",
+     "EH0",
+     "R"
+    ]
+   },
+   {
+    "text": "was",
+    "token": "was__0",
+    "phones": [
+     "W",
+     "AH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "nothing",
+    "token": "nothing__0",
+    "phones": [
+     "N",
+     "AH1",
+     "TH",
+     "IH0",
+     "NG"
+    ]
+   },
+   {
+    "text": "in",
+    "token": "in__0",
+    "phones": [
+     "IH0",
+     "N"
+    ]
+   },
+   {
+    "text": "it",
+    "token": "it__0",
+    "phones": [
+     "IH0",
+     "T"
+    ]
+   },
+   {
+    "text": "from",
+    "token": "from__0",
+    "phones": [
+     "F",
+     "R",
+     "AH0",
+     "M"
+    ]
+   },
+   {
+    "text": "side",
+    "token": "side__0",
+    "phones": [
+     "S",
+     "AY0",
+     "D"
+    ]
+   },
+   {
+    "text": "to",
+    "token": "to__0",
+    "phones": [
+     "T",
+     "UW0"
+    ]
+   },
+   {
+    "text": "side",
+    "token": "side__0",
+    "phones": [
+     "S",
+     "AY0",
+     "D"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m50",
+  "text": "She smiled for the first time that day.",
+  "source": "SO762 utt 096310002",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "she",
+    "token": "she__0",
+    "phones": [
+     "SH",
+     "IY0"
+    ]
+   },
+   {
+    "text": "smiled",
+    "token": "smiled__0",
+    "phones": [
+     "S",
+     "M",
+     "AY0",
+     "L",
+     "D"
+    ]
+   },
+   {
+    "text": "for",
+    "token": "for__0",
+    "phones": [
+     "F",
+     "AO0"
+    ]
+   },
+   {
+    "text": "the",
+    "token": "the__0",
+    "phones": [
+     "DH",
+     "AH0"
+    ]
+   },
+   {
+    "text": "first",
+    "token": "first__0",
+    "phones": [
+     "F",
+     "ER0",
+     "S",
+     "T"
+    ]
+   },
+   {
+    "text": "time",
+    "token": "time__0",
+    "phones": [
+     "T",
+     "AY0",
+     "M"
+    ]
+   },
+   {
+    "text": "that",
+    "token": "that__0",
+    "phones": [
+     "DH",
+     "AE0",
+     "T"
+    ]
+   },
+   {
+    "text": "day",
+    "token": "day__0",
+    "phones": [
+     "D",
+     "EY0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m51",
+  "text": "I put them on and i saw where we were.",
+  "source": "SO762 utt 096350016",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "put",
+    "token": "put__0",
+    "phones": [
+     "P",
+     "UH0",
+     "T"
+    ]
+   },
+   {
+    "text": "them",
+    "token": "them__0",
+    "phones": [
+     "DH",
+     "EH0",
+     "M"
+    ]
+   },
+   {
+    "text": "on",
+    "token": "on__0",
+    "phones": [
+     "AH0",
+     "N"
+    ]
+   },
+   {
+    "text": "and",
+    "token": "and__0",
+    "phones": [
+     "AE0",
+     "N",
+     "D"
+    ]
+   },
+   {
+    "text": "i",
+    "token": "i__0",
+    "phones": [
+     "AY0"
+    ]
+   },
+   {
+    "text": "saw",
+    "token": "saw__0",
+    "phones": [
+     "S",
+     "AO0"
+    ]
+   },
+   {
+    "text": "where",
+    "token": "where__0",
+    "phones": [
+     "W",
+     "EH0",
+     "R"
+    ]
+   },
+   {
+    "text": "we",
+    "token": "we__0",
+    "phones": [
+     "W",
+     "IY0"
+    ]
+   },
+   {
+    "text": "were",
+    "token": "were__0",
+    "phones": [
+     "W",
+     "ER0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m52",
+  "text": "His head hurt even worse.",
+  "source": "SO762 utt 096470023",
+  "so762_split": "test",
+  "words": [
+   {
+    "text": "his",
+    "token": "his__0",
+    "phones": [
+     "HH",
+     "IH0",
+     "Z"
+    ]
+   },
+   {
+    "text": "head",
+    "token": "head__0",
+    "phones": [
+     "HH",
+     "EH0",
+     "D"
+    ]
+   },
+   {
+    "text": "hurt",
+    "token": "hurt__0",
+    "phones": [
+     "HH",
+     "ER0",
+     "T"
+    ]
+   },
+   {
+    "text": "even",
+    "token": "even__0",
+    "phones": [
+     "IY1",
+     "V",
+     "N"
+    ]
+   },
+   {
+    "text": "worse",
+    "token": "worse__0",
+    "phones": [
+     "W",
+     "ER0",
+     "S"
+    ]
+   }
+  ]
+ }
+]

@@ -191,6 +191,7 @@ def run(failure_example: bool = False) -> None:
     from dataclasses import replace
 
     from src.serving.assessment import AssessmentService
+    from src.serving.guard import SentenceFitGuard
     from src.serving.audio import AudioPreparer
     from src.serving.model import PronunciationModel
     from src.serving.prompts import PromptBank
@@ -206,7 +207,7 @@ def run(failure_example: bool = False) -> None:
     bank = PromptBank.from_file(settings.prompts)
     model = PronunciationModel(settings.checkpoint, settings.stats, settings.device)
     service = AssessmentService(bank=bank, audio=AudioPreparer(settings), aligner=replay_aligner(bank, settings), scorer=model,
-                                model_label=f"MT-GN15 ({settings.checkpoint.stem}), replay bank")
+                                model_label=f"MT-GN15 ({settings.checkpoint.stem}), replay bank", guard=SentenceFitGuard())
     with TestClient(create_app(service=service, settings=settings)) as client:
         sent_rows, word_rows = [], []
         for utt, pid in sorted(todo):

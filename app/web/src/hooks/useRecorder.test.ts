@@ -63,3 +63,22 @@ describe("useRecorder", () => {
     expect(hook.result.current.status).toBe("denied");
   });
 });
+
+describe("loadFile", () => {
+  it("makes a chosen file the recording", () => {
+    installFakeMediaRecorder([]);
+    const hook = renderHook(() => useRecorder());
+    const file = new File([new Uint8Array([1, 2, 3])], "clip.wav", { type: "audio/wav" });
+    act(() => hook.result.current.loadFile(file));
+    expect(hook.result.current.status).toBe("ready");
+    expect(hook.result.current.recording?.blob).toBe(file);
+  });
+
+  it("rejects an empty file", () => {
+    installFakeMediaRecorder([]);
+    const hook = renderHook(() => useRecorder());
+    act(() => hook.result.current.loadFile(new File([], "empty.wav", { type: "audio/wav" })));
+    expect(hook.result.current.status).toBe("empty");
+    expect(hook.result.current.recording).toBeNull();
+  });
+});

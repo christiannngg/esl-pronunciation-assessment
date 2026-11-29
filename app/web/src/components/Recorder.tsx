@@ -1,3 +1,4 @@
+import { useRef, type ChangeEvent } from "react";
 import { usePlayback } from "../hooks/usePlayback";
 import { MAX_RECORDING_S, type Recorder as RecorderState } from "../hooks/useRecorder";
 
@@ -15,7 +16,14 @@ const MICROPHONE_HELP: Partial<Record<RecorderState["status"], string>> = {
 };
 
 export function Recorder({ recorder, analysing, onSubmit }: Props) {
-  const { status, elapsedS, recording, start, stop, reset } = recorder;
+  const { status, elapsedS, recording, start, loadFile, stop, reset } = recorder;
+  const fileInput = useRef<HTMLInputElement>(null);
+  const onFileChosen = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = ""; // lets the same file be chosen again
+    if (file) loadFile(file);
+  };
+  const canChooseFile = status !== "recording";
   const playback = usePlayback(status === "ready" && recording ? recording.blob : null);
   const seconds = playback.status === "ready" ? playback.playable.durationS : elapsedS;
 
@@ -31,6 +39,16 @@ export function Recorder({ recorder, analysing, onSubmit }: Props) {
         </button>
       )}
 
+      <input
+        ref={fileInput}
+        type="file"
+        accept="audio/*,.wav,.mp3,.m4a,.webm,.ogg,.flac"
+        className="visually-hidden"
+        aria-label="Audio file to upload"
+        tabIndex={-1}
+        onChange={onFileChosen}
+      />
+
       {status === "recording" && (
         <>
           <button type="button" className="primary recording" onClick={stop}>
@@ -44,7 +62,7 @@ export function Recorder({ recorder, analysing, onSubmit }: Props) {
 
       {status === "ready" && recording && (
         <>
-          <p className="elapsed">Recorded {seconds.toFixed(1)} s</p>
+          <p className="elapsed">{recording.blob instanceof File ? recording.blob.name : "Recorded"} · {seconds.toFixed(1)} s</p>
           {playback.status === "preparing" && <p className="hint">Preparing playback…</p>}
           {playback.status === "ready" && (
             <audio controls preload="auto" src={playback.playable.url} aria-label="Your recording" />
@@ -62,8 +80,22 @@ export function Recorder({ recorder, analysing, onSubmit }: Props) {
             <button type="button" className="secondary" disabled={analysing} onClick={reset}>
               Record again
             </button>
+            <button type="button" className="secondary" disabled={analysing} onClick={() => fileInput.current?.click()}>
+              Upload a different file
+            </button>
           </div>
         </>
+      )}
+
+      {status !== "ready" && (
+        <button
+          type="button"
+          className="secondary"
+          disabled={!canChooseFile || analysing}
+          onClick={() => fileInput.current?.click()}
+        >
+          Upload a recording
+        </button>
       )}
 
       {MICROPHONE_HELP[status] && (

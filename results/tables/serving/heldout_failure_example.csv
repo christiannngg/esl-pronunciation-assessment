@@ -1,2 +1,2 @@
 utt_id,prompt_id,http_status,model_accuracy,model_fluency,model_prosodic,model_total,duration_s,warnings,align_s,score_s,decode_s,speaker,age_group,split,expert_accuracy,expert_fluency,expert_prosodic,expert_total
-096490020,x01,200,5.465122222900391,6.49026346206665,6.170961380004883,5.482461452484131,3.965,,3.641,0.116,0.122,9649,adult,train,4,5,4,4
+096490020,x01,200,5.465122222900391,6.49026346206665,6.170961380004883,5.482461452484131,3.965,,3.838,0.168,0.118,9649,adult,train,4,5,4,4

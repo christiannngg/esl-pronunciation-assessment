@@ -20,6 +20,8 @@ export interface Recorder {
   elapsedS: number;
   recording: Recording | null;
   start: () => Promise<void>;
+  /** Uses an audio file chosen from disk in place of a microphone recording. */
+  loadFile: (file: File) => void;
   stop: () => void;
   reset: () => void;
 }
@@ -93,6 +95,22 @@ export function useRecorder(): Recorder {
     }, 200);
   }, [discardRecording, releaseMicrophone]);
 
+  const loadFile = useCallback(
+    (file: File) => {
+      if (mediaRecorder.current?.state === "recording") mediaRecorder.current.stop();
+      releaseMicrophone();
+      discardRecording();
+      if (file.size === 0) {
+        setStatus("empty");
+        return;
+      }
+      setRecording({ blob: file, url: URL.createObjectURL(file) });
+      setElapsedS(0);
+      setStatus("ready");
+    },
+    [discardRecording, releaseMicrophone],
+  );
+
   const reset = useCallback(() => {
     stop();
     releaseMicrophone();
@@ -103,5 +121,5 @@ export function useRecorder(): Recorder {
 
   useEffect(() => releaseMicrophone, [releaseMicrophone]);
 
-  return { status, elapsedS, recording, start, stop, reset };
+  return { status, elapsedS, recording, start, loadFile, stop, reset };
 }

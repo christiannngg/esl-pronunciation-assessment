@@ -38,6 +38,7 @@ The smoke test plays a generated tone through Chrome's fake microphone, records 
 - Word blocks are as wide as the word took to say, coloured by band, and each carries a text label so colour is never the only cue.
 - Phones flagged by the model say "might need practice", not "mispronounced".
 - A fixed note says scores are estimates and that word and sound feedback is less reliable.
+- **Upload a recording** lets you choose an audio file (for example a held-out `.wav`) instead of recording. It becomes the current recording and goes through the same **Get feedback** path as a microphone clip. Pick the file's own sentence; a different sentence is not rejected, but usually gets the `poor_sentence_fit` notice (see `docs/us92_no_participants.md`, section 3.4).
 - Recording stops by itself at 18 s (the server limit is 20 s).
 
 ## Not yet done (iteration 4)

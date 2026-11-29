@@ -232,6 +232,16 @@ def build_registry() -> list[dict]:
     if ps.exists():                                                   # Check 2 (docs/us92_no_participants.md)
         for col in ("planted_target_phone_flagged", "planted_reads", "normal_target_phone_flagged", "normal_reads"):
             reg.append(raw_entry(f"planted.{col}", "results/tables/serving/planted_summary.csv", {"sub": "all"}, col, 0))
+    cs, vs = REPO / "results/tables/serving/mismatch_summary.csv", REPO / "results/tables/serving/mismatch_validate_summary.csv"
+    if cs.exists() and vs.exists():                                   # sentence-fit guard (docs/us92_no_participants.md, section 4)
+        src = "results/tables/serving/mismatch_summary.csv"
+        for col in ("matched_aligned", "mismatched_aligned"):
+            reg.append(raw_entry(f"guard.cal.{col}", src, {"feature": "(counts)"}, col, 0))
+        for col in ("auc", "threshold", "matched_flagged", "mismatched_flagged"):
+            reg.append(raw_entry(f"guard.cal.{col}", src, {"feature": "min_phone_frac"}, col))
+        for kind in ("matched", "mismatched"):
+            for col, prec in (("aligned", 0), ("flagged_by_guard", 0), ("flagged_rate", 3)):
+                reg.append(raw_entry(f"guard.val.{kind}.{col}", "results/tables/serving/mismatch_validate_summary.csv", {"kind": kind}, col, prec))
     for key, value, source, evidence in PROSE:
         reg.append(prose_entry(key, value, source, evidence))
     for key, value, source, evidence, prec in CASEBOOK_PROSE:

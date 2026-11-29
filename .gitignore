@@ -54,3 +54,4 @@ processed/
 
 # Serving scratch space
 serving/work/
+serving/work_*/mfa/

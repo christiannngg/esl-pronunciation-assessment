@@ -6249,6 +6249,126 @@
    "precision": 0
   },
   {
+   "key": "guard.cal.matched_aligned",
+   "value": 52.0,
+   "source": "results/tables/serving/mismatch_summary.csv",
+   "where": {
+    "feature": "(counts)"
+   },
+   "column": "matched_aligned",
+   "precision": 0
+  },
+  {
+   "key": "guard.cal.mismatched_aligned",
+   "value": 156.0,
+   "source": "results/tables/serving/mismatch_summary.csv",
+   "where": {
+    "feature": "(counts)"
+   },
+   "column": "mismatched_aligned",
+   "precision": 0
+  },
+  {
+   "key": "guard.cal.auc",
+   "value": 0.974,
+   "source": "results/tables/serving/mismatch_summary.csv",
+   "where": {
+    "feature": "min_phone_frac"
+   },
+   "column": "auc",
+   "precision": 3
+  },
+  {
+   "key": "guard.cal.threshold",
+   "value": 0.217,
+   "source": "results/tables/serving/mismatch_summary.csv",
+   "where": {
+    "feature": "min_phone_frac"
+   },
+   "column": "threshold",
+   "precision": 3
+  },
+  {
+   "key": "guard.cal.matched_flagged",
+   "value": 0.077,
+   "source": "results/tables/serving/mismatch_summary.csv",
+   "where": {
+    "feature": "min_phone_frac"
+   },
+   "column": "matched_flagged",
+   "precision": 3
+  },
+  {
+   "key": "guard.cal.mismatched_flagged",
+   "value": 0.885,
+   "source": "results/tables/serving/mismatch_summary.csv",
+   "where": {
+    "feature": "min_phone_frac"
+   },
+   "column": "mismatched_flagged",
+   "precision": 3
+  },
+  {
+   "key": "guard.val.matched.aligned",
+   "value": 49.0,
+   "source": "results/tables/serving/mismatch_validate_summary.csv",
+   "where": {
+    "kind": "matched"
+   },
+   "column": "aligned",
+   "precision": 0
+  },
+  {
+   "key": "guard.val.matched.flagged_by_guard",
+   "value": 6.0,
+   "source": "results/tables/serving/mismatch_validate_summary.csv",
+   "where": {
+    "kind": "matched"
+   },
+   "column": "flagged_by_guard",
+   "precision": 0
+  },
+  {
+   "key": "guard.val.matched.flagged_rate",
+   "value": 0.122,
+   "source": "results/tables/serving/mismatch_validate_summary.csv",
+   "where": {
+    "kind": "matched"
+   },
+   "column": "flagged_rate",
+   "precision": 3
+  },
+  {
+   "key": "guard.val.mismatched.aligned",
+   "value": 147.0,
+   "source": "results/tables/serving/mismatch_validate_summary.csv",
+   "where": {
+    "kind": "mismatched"
+   },
+   "column": "aligned",
+   "precision": 0
+  },
+  {
+   "key": "guard.val.mismatched.flagged_by_guard",
+   "value": 139.0,
+   "source": "results/tables/serving/mismatch_validate_summary.csv",
+   "where": {
+    "kind": "mismatched"
+   },
+   "column": "flagged_by_guard",
+   "precision": 0
+  },
+  {
+   "key": "guard.val.mismatched.flagged_rate",
+   "value": 0.946,
+   "source": "results/tables/serving/mismatch_validate_summary.csv",
+   "where": {
+    "kind": "mismatched"
+   },
+   "column": "flagged_rate",
+   "precision": 3
+  },
+  {
    "key": "serving.latency.model_forward_median_s",
    "value": 0.09,
    "source": "docs/us91_iter1_results.md",

@@ -8,6 +8,7 @@ import numpy as np
 
 from src.serving.audio import AudioPreparer, PreparedAudio
 from src.serving.errors import ScoringError
+from src.serving.guard import SentenceFitGuard
 from src.serving.prompts import Prompt, PromptBank
 from src.serving.schemas import Assessment, PhoneFeedback, SentenceScores, Timings, WordFeedback
 
@@ -63,11 +64,12 @@ def _phone_feedback(phone: dict, prediction: dict) -> PhoneFeedback:
 
 
 class AssessmentService:
-    def __init__(self, bank: PromptBank, audio: AudioPreparer, aligner: Aligner, scorer: Scorer, model_label: str):
+    def __init__(self, bank: PromptBank, audio: AudioPreparer, aligner: Aligner, scorer: Scorer, model_label: str, guard: SentenceFitGuard | None = None):
         self._bank = bank
         self._audio = audio
         self._aligner = aligner
         self._scorer = scorer
+        self._guard = guard
         self._lock = threading.Lock()
         self.model_label = model_label
 
@@ -85,4 +87,7 @@ class AssessmentService:
             prediction = self._scorer.predict(audio.samples, words)
         scored = time.perf_counter()
         timings = Timings(decode_s=round(decoded - started, 3), align_s=round(aligned - decoded, 3), score_s=round(scored - aligned, 3))
-        return build_assessment(prompt, audio, words, prediction, timings)
+        assessment = build_assessment(prompt, audio, words, prediction, timings)
+        if self._guard:
+            assessment.warnings.extend(self._guard.warnings(words, audio.duration_s))
+        return assessment
