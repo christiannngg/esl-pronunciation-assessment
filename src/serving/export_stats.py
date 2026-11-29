@@ -97,6 +97,11 @@ def main(argv=None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=1))
     print(f"wrote {path} ({path.stat().st_size / 1024:.0f} KB)")
+    from src.serving import decision as D
+
+    if (D.REPO / "results" / "tables" / "s11" / "us112_decision.json").exists():                # keep the US 11.2 rule when the stats are regenerated
+        D.attach(path, D.REPO / "results" / "tables" / "s11" / "us112_decision.json")
+        print("attached decision_s11")
 
 
 if __name__ == "__main__":

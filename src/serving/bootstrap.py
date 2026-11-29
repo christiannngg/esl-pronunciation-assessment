@@ -15,7 +15,7 @@ def build_service(settings: Settings) -> AssessmentService:
     from src.serving.model import PronunciationModel
 
     bank = PromptBank.from_file(settings.prompts)
-    model = PronunciationModel(settings.checkpoint, settings.stats, settings.device)
+    model = PronunciationModel(settings.checkpoint, settings.stats, settings.device, settings.decision)
     source = json.loads(settings.stats.read_text())["source"]
     return AssessmentService(
         bank=bank,
@@ -24,4 +24,5 @@ def build_service(settings: Settings) -> AssessmentService:
         scorer=model,
         model_label=f"{source['tag']} ({settings.checkpoint.stem})",
         guard=SentenceFitGuard(),
+        decision=model.decision,
     )

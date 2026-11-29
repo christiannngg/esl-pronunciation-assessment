@@ -1,0 +1,30 @@
+{
+ "primary": "seed0 (served checkpoint)",
+ "phone_flag": {
+  "threshold": 0.075,
+  "current": 0.5
+ },
+ "word_band": {
+  "practice_below": 9.6,
+  "clear_from": 9.65,
+  "current_practice_below": 5.0,
+  "current_clear_from": 8.0
+ },
+ "rule": {
+  "beta": 2.0,
+  "phone_grid": [
+   0.005,
+   0.5,
+   0.005
+  ],
+  "word_grid": [
+   3.0,
+   9.95,
+   0.05
+  ],
+  "low_word_below": 7.0,
+  "clear_expert_from": 8.0,
+  "clear_share": 0.95,
+  "clear_min_n": 100
+ }
+}

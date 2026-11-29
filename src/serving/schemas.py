@@ -38,6 +38,14 @@ class Timings(BaseModel):
     score_s: float
 
 
+class Decision(BaseModel):
+    """The rule the feedback was produced with: a phone is flagged above ``phone_threshold``; a word is "needs practice" below ``practice_below`` and "clear" from ``clear_from``."""
+    rule: str
+    phone_threshold: float
+    practice_below: float
+    clear_from: float
+
+
 class Assessment(BaseModel):
     prompt_id: str
     duration_s: float
@@ -45,6 +53,7 @@ class Assessment(BaseModel):
     words: list[WordFeedback]
     warnings: list[str]
     timings: Timings
+    decision: Decision | None = None
 
 
 class Health(BaseModel):

@@ -10,7 +10,7 @@ from src.serving.audio import AudioPreparer, PreparedAudio
 from src.serving.errors import ScoringError
 from src.serving.guard import SentenceFitGuard
 from src.serving.prompts import Prompt, PromptBank
-from src.serving.schemas import Assessment, PhoneFeedback, SentenceScores, Timings, WordFeedback
+from src.serving.schemas import Assessment, Decision, PhoneFeedback, SentenceScores, Timings, WordFeedback
 
 SENTENCE_RANGE = (0.0, 10.0)
 WORD_RANGE = (0.0, 10.0)
@@ -64,12 +64,13 @@ def _phone_feedback(phone: dict, prediction: dict) -> PhoneFeedback:
 
 
 class AssessmentService:
-    def __init__(self, bank: PromptBank, audio: AudioPreparer, aligner: Aligner, scorer: Scorer, model_label: str, guard: SentenceFitGuard | None = None):
+    def __init__(self, bank: PromptBank, audio: AudioPreparer, aligner: Aligner, scorer: Scorer, model_label: str, guard: SentenceFitGuard | None = None, decision: Decision | None = None):
         self._bank = bank
         self._audio = audio
         self._aligner = aligner
         self._scorer = scorer
         self._guard = guard
+        self._decision = decision
         self._lock = threading.Lock()
         self.model_label = model_label
 
@@ -88,6 +89,7 @@ class AssessmentService:
         scored = time.perf_counter()
         timings = Timings(decode_s=round(decoded - started, 3), align_s=round(aligned - decoded, 3), score_s=round(scored - aligned, 3))
         assessment = build_assessment(prompt, audio, words, prediction, timings)
+        assessment.decision = self._decision
         if self._guard:
             assessment.warnings.extend(self._guard.warnings(words, audio.duration_s))
         return assessment

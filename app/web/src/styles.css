@@ -368,3 +368,13 @@ button.recording::before {
     animation: none;
   }
 }
+
+.sensitivity {
+  display: grid;
+  gap: 0.25rem;
+  margin: 1rem 0;
+}
+
+.sensitivity input[type="range"] {
+  width: 100%;
+}

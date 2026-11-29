@@ -45,7 +45,7 @@ def test_assess_returns_feedback_for_the_recording(client):
     body = response.json()
     assert response.status_code == 200
     assert body["prompt_id"] == "p01"
-    assert set(body) == {"prompt_id", "duration_s", "sentence", "words", "warnings", "timings"}
+    assert set(body) == {"prompt_id", "duration_s", "sentence", "words", "warnings", "timings", "decision"}
     assert body["words"][0]["phones"][1]["flagged"] is True
 
 

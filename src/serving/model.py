@@ -9,7 +9,7 @@ and maps (waveform, aligned words) -> scores, with the same pooling spans and si
     out["phones"]    -> [{"phone_score": float, "mispron_prob": float, "mispron": bool}, ...]   (rows ordered by word, then phone)
 
 Scores are in the label units of SpeechOcean762 (sentence 0-10, word accuracy 0-10, phone 0-2). No clipping is applied here.
-The classification flag is ``P(class 1) > 0.5`` (``stats.json`` ``decision``).
+The classification flag is ``P(class 1) > threshold``: 0.5 under the v1 rule, the US 11.2 threshold under s11 (``stats.json`` ``decision`` / ``decision_s11``).
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ from src.models import finetune as FT
 from src.models import multitask as MT
 from src.models.baselines import REPO
 from src.serving import side_features as SF
+from src.serving.decision import load_decision, phone_flag
 
 DEFAULT_CKPT = REPO / "results/models/multitask/mt63_gradnorm_a15/so762/fold0_seed0.pt"
 DEFAULT_STATS = REPO / "serving" / "stats.json"
@@ -31,10 +32,11 @@ SENT, WORD, PHONE = "so762_sentence", "so762_word", "so762_phone"
 
 
 class PronunciationModel:
-    def __init__(self, ckpt: Path | str = DEFAULT_CKPT, stats: Path | str = DEFAULT_STATS, device: str = "cpu"):
+    def __init__(self, ckpt: Path | str = DEFAULT_CKPT, stats: Path | str = DEFAULT_STATS, device: str = "cpu", decision: str = "s11"):
         import torch
         self.torch, self.device = torch, torch.device(device)
         self.stats = json.loads(Path(stats).read_text())
+        self.decision = load_decision(self.stats, decision)
         enc_s, mod_s = self.stats["encoder"], self.stats["model"]
         cfg = MT.load_config(self.stats["source"]["variant"])
         enc, _ = FT.load_encoder(enc_s["hf_id"], enc_s["revision"], cfg["model"])
@@ -75,11 +77,10 @@ class PronunciationModel:
                 res[n] = (o.squeeze(-1) * h["target_std"] + h["target_mean"]).numpy()
             else:
                 res[n] = torch.softmax(o, 1)[:, 1].numpy()                                   # P(class 1)
-        thr = self.stats["heads"]["phone_mispron_t1.0"]["decision"]["positive_threshold"]
         return {
             "sentence": {n: float(res[n][0]) for n in ("sent_accuracy", "sent_fluency", "sent_prosodic", "sent_total")},
             "words": [{"word_accuracy": float(v)} for v in res["word_accuracy"]],
-            "phones": [{"phone_score": float(s), "mispron_prob": float(p), "mispron": bool(p > thr)}
+            "phones": [{"phone_score": float(s), "mispron_prob": float(p), "mispron": phone_flag(float(p), self.decision)}
                        for s, p in zip(res["phone_score"], res["phone_mispron_t1.0"])],
             "raw": res,
         }

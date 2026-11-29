@@ -24,7 +24,7 @@ Sprint 10 froze the results (`results-freeze-v1`) and the demo (`demo-v1.0`). A 
 | Word / phone prediction slopes 0.258 / 0.319 on test | `us81_slices.csv` | Fixed band cut-offs (8 and 5 in `bands.ts`) almost never reach "needs practice" (US 11.2, 11.3) |
 | Serving checkpoints: `mt63_gradnorm_a15/so762/fold0_seed{0,1,2}.pt` exist locally | `results/models/multitask/` | Validation predictions can be regenerated on CPU, with no GPU needed for US 11.2 and 11.3 |
 | The 36 planted reads were at `~/planted_reads/r01.wav … r36.wav` (outside the repo) | user, 2026-11-28 | Copied on 2026-11-29 to `data/external/planted_reads/` (git-ignored by `data/external/*`, never zipped). Checksums, durations and format (all 16 kHz mono 16-bit, 2.3 to 6.2 s) are in the **tracked** `results/tables/serving/planted_reads_manifest.csv`; a manifest inside `data/external/` would have been ignored too |
-| Lab: one RTX 5090, Slurm, both GPUs free today; time per MT seed unknown | user, 2026-11-28 | US 11.0 measures it before any training story is scheduled |
+| Lab: two RTX 5090s under Slurm (max 1 GPU, 8 cores, 24 GB RAM, 2 days per job; 2 GPUs per person); on 2026-11-29 only `cbu-5090-right` was online | user, `cbu-lab-guide.md`; smoke job 486 | Measured: 37 s/epoch, about 10 min per seed; see the Compute log |
 
 ### Rules carried over from Sprints 3–10
 
@@ -58,8 +58,8 @@ Sprint 10 froze the results (`results-freeze-v1`) and the demo (`demo-v1.0`). A 
 
 **Status (Sun Nov 29, 2026).**
 - Done: branch `sprint11` created; 36 planted reads copied and manifest written (above); partial test baseline recorded (Compute log).
-- **Open, needs you:** the lab smoke job. I cannot reach the lab's Slurm from here. `scripts/lab/s11_smoke.sh` times the real MT-GN15 recipe for 3 epochs as one job and then as two at once; submit it from the repository root with `sbatch --gres=gpu:1 -c 8 --mem=24G -t 01:00:00 --output=logs/s11_smoke_%j.out --job-name=s11smoke scripts/lab/s11_smoke.sh` and paste the tail of `logs/s11_smoke_summary.txt` into the Compute log. Its estimate uses 15 epochs (`configs/finetune.yaml`) and slightly underestimates, because epoch 0 trains only the head.
-- **Open, needs you:** the full-suite baseline in the Mac conda environment (`pytest -q`). The cloud workspace has no `torch`, and the torch build for it does not fit on its disk, so 76 tests skip there and `test_baseline.py` cannot be collected.
+- **Done (Sun Nov 29, job 486, `cbu-5090-right`, commit e2aa7b9):** the lab smoke job ran the real MT-GN15 recipe for 3 epochs, once alone and once as two jobs at the same time. Timings and the schedule are in the Compute log below.
+- **Done (you):** the full-suite baseline in the Mac conda environment (`pytest -q`) passed. The cloud workspace has no `torch`, so 76 tests skip there and `test_baseline.py` cannot be collected.
 
 ---
 
@@ -106,6 +106,28 @@ The earlier planning note said we are "above GOPT on sentence fluency and prosod
   - Expose `mispron_prob` to the front end (already in the response) and add a **sensitivity slider** (default = the selected threshold; range 0.01–0.5) that re-flags phones on the client without re-running the model. Unit tests: slider re-flags correctly; default equals the stats value.
 - **Deliverable:** `results/tables/s11/us112_operating_points.csv`, updated `stats.json`, slider in the app, a casebook update for case 1 (operating point), and a before/after row for the held-out replay.
 
+**Rules made precise (Sun Nov 29, written before any US 11.2 number was computed; the choices below fill gaps in the bullets above and change none of them).**
+- *Which predictions.* The served model is the **seed-0 checkpoint** (`src/serving/model.py`), so every threshold is selected on, and evaluated for, the seed-0 outputs (`results/analysis/s11/MT-GN15__<head>__{val,test}_seed0.npz`). The 3-seed average (`__val.npz`) is reported as a sensitivity row and never selects anything. (Validation probabilities of the two differ by up to 0.57 on single phones, so the choice matters.) The US 11.3 selection ran on the 3-seed average; see its status block.
+- *Phone flag.* Positive = expert phone score below 1. Flag = probability above t, t on the grid 0.005 to 0.5 in steps of 0.005; the maximum F2 wins, ties go to the larger t. Current rule: t = 0.5.
+- *Word band.* Low word = expert word accuracy below 7. "Needs practice" = predicted accuracy below c1, c1 on a 0.05 grid from 3 to 9.95; maximum validation F2, ties to the lower c1. "Clear" = predicted accuracy at or above c2, the smallest value on the same grid for which at least 95 % of the validation words predicted at or above it have expert accuracy of 8 or more, counting only values that leave at least 100 validation words in the clear band; if none exists, c2 stays 8. c2 must exceed c1. Current rule: c1 = 5, c2 = 8 (`bands.ts`). The 11.3 map is not applied (it was not adopted), so selection uses the served scores.
+- *Test, once.* On the 125 test speakers: precision, recall, F1, F2, flagged share and false alarms per 100 phones (words: the same for the practice flag, plus the share of clear words that are expert 8 or more). Family **H4** = the paired 500-sample speaker bootstrap (seed 0) of F2(new) minus F2(current), for the phone flag and for the word practice flag; Holm over these 2. The clear-band check is reported, not tested.
+- *Replay and planted reads.* The existing held-out replay CSV (12 clips, 13 expert-marked error phones, 9 expert-low words) and the 36 planted reads are re-scored at the new rule. Descriptive only; n is too small to select on.
+
+**Status (Sun Nov 29, 2026): analysis, backend and front end written; casebook case 1 and figure still open.** Selection ran on validation with the rules above, on the served seed-0 checkpoint (the 3-seed average is not what the demo serves), and the test split was touched once (`s11_operating_points.py test` refuses a second run without `--force`). Files: `src/evaluation/s11_val_predictions.py`, `s11_operating_points.py`, `src/serving/decision.py`, `tests/test_s11_operating_points.py`, `tests/test_serving_decision.py`, `results/tables/s11/us112_*`.
+
+| Level (test, 125 speakers) | Rule | Precision | Recall | F2 | False alarms / 100 |
+| --- | --- | --- | --- | --- | --- |
+| Phone flag | current, > 0.5 | 0.434 | 0.322 | 0.339 | 1.75 |
+| Phone flag | selected, > 0.075 | 0.329 | 0.513 | 0.461 | 4.38 |
+| Word "needs practice" | current, < 5 | 0.680 | 0.077 | 0.094 | 0.29 |
+| Word "needs practice" | selected, < 9.6 | 0.284 | 0.675 | 0.529 | 13.8 |
+
+- F2 gains: phone +0.122 (bootstrap CI 0.094 to 0.146), word +0.436 (0.384 to 0.480). H4, Holm: both significant; the bootstrap p is below 1/500 (the resolution of 500 resamples), so it is reported as "< 0.002", not 0.
+- **What this does not fix.** Precision falls: the new phone rule is right on about 33 % of its flags, and flags 6.5 % of phones. Held-out replay (12 clips): the phone rule goes from 2 to 5 of 13 expert-marked errors, with 12 false alarms instead of 3; the word rule goes from 0 to 6 of 9, with 10 false alarms. The planted reads are **still not flagged**: the target-phone probability is at most 0.0065 on all 18 planted reads, and one normal read is flagged at 0.086. The operating point cannot help an error the model scores as correct.
+- **Product decision for you.** The word bands selected by the rule are degenerate: "needs practice" below 9.6 and "clear" from 9.65 leave a "mostly clear" band 0.05 wide, and 19 % of words are flagged with 28 % precision. The phone threshold and the slider are a clear gain for recall. The word bands are a trade-off, not a free improvement. Options: ship s11 bands as selected; or keep the v1 bands (5 and 8) and ship only the phone threshold and slider. The old behaviour is reproducible with `ESL_DECISION=v1`.
+- Serving: `ESL_DECISION` (default `s11`) picks the rule; the response carries a `decision` object; `stats.json` holds `decision_s11` next to the old key. The front end reads thresholds from the response and falls back to the Sprint 9 values when it is absent. The slider (0.01 to 0.5, default = the server's threshold) re-flags sounds on the client and resets for each new assessment.
+- Not run on this machine: the front-end tests and type check (the device has Mac `node_modules`). Run `cd app/web && npm test && npx tsc --noEmit` and the Playwright smoke test.
+
 ---
 
 ## Sprint 11.3 — Post-hoc De-compression of Low Scores (Mon Nov 30 – Tue Dec 1)
@@ -118,6 +140,8 @@ The earlier planning note said we are "above GOPT on sentence fluency and prosod
   - If adopted, apply it in `src/serving/model.py` behind a setting, add a parity test (calibrated serving output = offline calibrated bundle), and update `bands.ts` cut-offs only if US 11.2 selected them on calibrated scores. **Order matters:** run 11.3 selection first, then the 11.2 word-band selection on whichever scores will be served. Log the order in this file.
   - State the limitation explicitly: a monotone map changes the scale, not the ranking; it cannot make the model notice errors it ranks as correct.
 - **Deliverable:** `results/tables/s11/us113_calibration.csv`, figure F9 (predicted vs expert for word accuracy, before/after, with the identity line), casebook case 7 rewritten with an outcome.
+
+**Status (Sun Nov 29, 2026): negative result; no map adopted, test not touched.** Run first, as required, so US 11.2 selected on the unmodified served scores (order logged here). On validation, neither the isotonic nor the variance-matching map met the rule (30 % less absolute bias in the lowest bin with at most 5 % more RMSE) for `word_accuracy` or `phone_score`; `us113_calibration.csv` says "none" for both heads. Leave-one-speaker-out columns are in `us113_loso.csv`. Reading: the compression is regression to the mean for a rare class, which a map fitted on 19 validation speakers cannot undo without raising error elsewhere. Casebook case 7 stays "open", now with a measured attempt behind it. Files: `s11_calibration.py`, `tests/test_s11_calibration.py` (10 tests). Figure F9 is not made, because no map was adopted; a before/after plot would show an identity-line comparison of a map that was rejected, so it is dropped unless you want it as a negative-result figure.
 
 ---
 
@@ -274,16 +298,18 @@ The earlier planning note said we are "above GOPT on sentence fluency and prosod
 
 ## Compute log
 
-*(US 11.0. The smoke rows are filled in from `logs/s11_smoke_summary.txt` after the lab run.)*
+*(US 11.0. Smoke rows from `logs/s11_smoke_summary.txt`, run Sun Nov 29, 2026, torch 2.14.0+cu130, transformers 5.17.0. Only `cbu-5090-right` was online; `cbu-5090-left` was offline, so the second job shared the same card.)*
 
 | job | GPU | s/epoch | epochs | peak memory | wall time | notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| smoke MT-GN15, one job, 3 epochs (`scripts/lab/s11_smoke.sh`) | RTX 5090 | | 3 | | | **not run yet** |
-| smoke MT-GN15, two jobs at once, 3 epochs | RTX 5090 | | 3 | | | **not run yet** |
+| smoke MT-GN15, one job, 3 epochs (`scripts/lab/s11_smoke.sh`, job 486) | RTX 5090 (right) | 37 | 3 | 8.0 GB (card 9.6 GB) | 117 s | exit 0; best epoch 2 of 3 |
+| smoke MT-GN15, two jobs at once (seeds 0 and 1), 3 epochs | RTX 5090 (right), both on one card | 52 each | 3 | 8.0 and 7.7 GB (card 19.4 GB of 32.6 GB) | 165 s | exit 0/0; 0.71 x the sequential time, so two at once is faster than one after another |
 
 Test baseline, Sun Nov 29, branch `sprint11`, taken after US 11.1 (the only Sprint 11 code so far):
 
 | environment | result |
 | --- | --- |
 | cloud workspace (Python 3.10, numpy 2.2.6, pandas 2.3.3, scipy 1.15.3, scikit-learn 1.7.2, pytest 9.1.1, fastapi, soundfile; **no torch, no librosa**) | 314 passed, 76 skipped (tests that need torch, the aligner or the weights), 1 collection error: `tests/test_baseline.py` imports `librosa`. This run already includes the 12 new US 11.1 tests and the extended audit test, which all pass; the 76 skips and the one error are environment limits, not failures |
-| Mac conda environment (`pytest -q`, the full suite) | **not run yet** (you) |
+| Mac conda environment (`pytest -q`, the full suite) | **passed** (you, Sun Nov 29, after US 11.1 and the US 11.0 scripts). Re-run after the US 11.2 and 11.3 changes below |
+
+**Estimate and schedule (US 11.0 rule applied).** At 37 s/epoch one seed with the full 15 epochs takes about 9 to 10 minutes (the smoke figure includes the cheaper head-only epoch 0, so the real number is a little higher), and 3 seeds one after another about 30 minutes. Two jobs at once run at 52 s/epoch each, about 26 s/epoch effective, and fit in memory (19.4 of 32.6 GB). Even with an assumed 2x slowdown for the context head, the 3 or 4 planned variants (`ctx`, `ctx+gop`, `ctx+ccc`, and `base+ccc` if needed) x 3 seeds come to about 2 hours on one card (12 jobs x 10 minutes), or about 4 hours at the assumed slowdown, so **all variants run with 3 seeds** (no seed-0 screening). Caveats: the context head's speed is not measured yet; `ctx+gop` waits for the US 11.4 GOP precompute; early stopping may shorten runs. Re-check after the first `ctx` job and fall back to seed-0 screening only if one seed takes more than 30 minutes.

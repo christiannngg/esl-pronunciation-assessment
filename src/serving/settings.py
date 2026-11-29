@@ -25,6 +25,7 @@ class Settings:
     max_duration_s: float = 20.0
     max_upload_bytes: int = 8 * 1024 * 1024
     cors_origins: tuple[str, ...] = ("http://localhost:5173", "http://127.0.0.1:5173")
+    decision: str = "s11"          # "s11" = US 11.2 operating points, "v1" = the Sprint 9 rule (flag above 0.5, bands at 5 and 8); see src/serving/decision.py
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -36,6 +37,10 @@ class Settings:
             overrides["checkpoint"] = Path(os.environ["ESL_CHECKPOINT"])
         if "ESL_WORK_DIR" in os.environ:
             overrides["work_dir"] = Path(os.environ["ESL_WORK_DIR"])
+        if "ESL_DECISION" in os.environ:
+            if os.environ["ESL_DECISION"] not in ("v1", "s11"):
+                raise ValueError("ESL_DECISION must be v1 or s11")
+            overrides["decision"] = os.environ["ESL_DECISION"]
         if "ESL_CORS_ORIGINS" in os.environ:
             overrides["cors_origins"] = tuple(o.strip() for o in os.environ["ESL_CORS_ORIGINS"].split(",") if o.strip())
         return replace(settings, **overrides)
