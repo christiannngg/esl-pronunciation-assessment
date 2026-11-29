@@ -1,0 +1,19 @@
+{
+ "per": {
+  "catch": 0.9455782312925171,
+  "false_alarm": 0.08163265306122448,
+  "adopt": false
+ },
+ "either": {
+  "catch": 1.0,
+  "false_alarm": 0.1836734693877551,
+  "adopt": false
+ },
+ "guard": {
+  "catch": 0.9455782312925171,
+  "false_alarm": 0.12244897959183673
+ },
+ "threshold": 0.8081818181818181,
+ "tuning_matched_per_median": 0.29923273657289007,
+ "tuning_mismatched_per_median": 0.9523809523809523
+}

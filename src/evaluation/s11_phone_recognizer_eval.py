@@ -98,6 +98,12 @@ class Fusion:
         return self.score(df) > self.threshold
 
 
+def fusion_dict(fu: "Fusion") -> dict:
+    """The fitted fusion as plain numbers (what `us114_A_decision.json` stores and `phone_recognizer.fusion_from_decision` applies)."""
+    return {"features": ["logit(prob)", "gop_mean", "mismatch"], "coef": fu.lr.coef_[0].tolist(), "intercept": float(fu.lr.intercept_[0]),
+            "scaler_mean": fu.scaler.mean_.tolist(), "scaler_scale": fu.scaler.scale_.tolist(), "gop_fill": fu.fill, "threshold": fu.threshold}
+
+
 def single_scores(df: pd.DataFrame) -> dict:
     """The score each thresholded single system uses (higher = more likely an error)."""
     return {"mt": df["prob"].to_numpy(float), "gop": -np.nan_to_num(df["gop_mean"].to_numpy(float), nan=float(np.nanmedian(df["gop_mean"]))),
@@ -176,8 +182,7 @@ def cmd_select(model: str, out: Path = OUT, an: Path = AN, run: Path = RUN) -> d
     S = single_scores(d)
     dec = {"model": model, "n_phones": int(len(d)), "n_errors": int(y.sum()), "n_speakers": int(d["speaker"].nunique()),
            "fusion_gain_loso_macro_f1": gain, "margin": MARGIN, "adopt_fusion": bool(gain >= MARGIN - 1e-9),
-           "fusion": {"features": ["logit(prob)", "gop_mean", "mismatch"], "coef": fu.lr.coef_[0].tolist(), "intercept": float(fu.lr.intercept_[0]),
-                      "scaler_mean": fu.scaler.mean_.tolist(), "scaler_scale": fu.scaler.scale_.tolist(), "gop_fill": fu.fill, "threshold": fu.threshold},
+           "fusion": fusion_dict(fu),
            "thresholds": {k: best_threshold(y, S[k]) for k in ("mt", "gop", "gop_max")},
            "gop_missing": int(d["gop_mean"].isna().sum())}
     (out / "us114_A_decision.json").write_text(json.dumps(dec, indent=1))

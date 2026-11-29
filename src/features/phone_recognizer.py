@@ -187,3 +187,21 @@ _STRESS = re.compile(r"\d")
 def canon_base(symbol: str) -> str:
     """'IH1' -> 'IH' (the recognizer has no stress)."""
     return _STRESS.sub("", symbol).upper()
+
+
+def logit(p, eps: float = 1e-4):
+    p = np.clip(np.asarray(p, float), eps, 1 - eps)
+    return np.log(p / (1 - p))
+
+
+def fusion_from_decision(fusion: dict, prob, gop_mean, mismatch) -> tuple[np.ndarray, np.ndarray]:
+    """Apply the fitted fusion of `us114_A_decision.json` (`fusion` entry) with numpy only: (probability of error, flag at the stored threshold).
+
+    Features: [logit(MT-GN15 probability), gop_mean, mismatch]; a missing GOP is replaced by the stored training median.
+    """
+    g = np.asarray(gop_mean, float)
+    g = np.where(np.isnan(g), fusion["gop_fill"], g)
+    x = np.column_stack([logit(prob), g, np.asarray(mismatch, float)])
+    z = (x - np.asarray(fusion["scaler_mean"])) / np.asarray(fusion["scaler_scale"])
+    score = 1.0 / (1.0 + np.exp(-(z @ np.asarray(fusion["coef"]) + fusion["intercept"])))
+    return score, score > fusion["threshold"]

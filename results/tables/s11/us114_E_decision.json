@@ -1,0 +1,9 @@
+{
+ "threshold_s": 0.3,
+ "clips": 30,
+ "known_bad_flagged": true,
+ "false_alarms": 4,
+ "flagged_total": 5,
+ "adopt_warning": false,
+ "spearman_with_sprint9_boundary_diff": 0.6038704861235248
+}
