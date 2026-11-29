@@ -1,6 +1,6 @@
 # Independent numbers audit
 
-Registry entries re-read from source: 629. Checks run: 1728. Failures: 0.
+Registry entries re-read from source: 629. Checks run: 1729. Failures: 0.
 
 ## Checks by kind
 
@@ -25,6 +25,7 @@ Registry entries re-read from source: 629. Checks run: 1728. Failures: 0.
 - `planted.all_http_200`: 1
 - `planted.flag_counts`: 12
 - `planted.n_reads`: 1
+- `planted.no_guard_warning`: 1
 - `planted.totals`: 2
 - `registry.groups_complete`: 6
 - `registry.prose_evidence_present`: 43

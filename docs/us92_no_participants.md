@@ -103,7 +103,7 @@ Run 2026-11-27, reported separately and never in the table above. The app return
 
 ### 3.3 Check 2: planted errors (36 reads, scored 2026-11-27, re-scored after the lookup fix in section 4)
 
-Files: `results/tables/serving/planted_sheet.csv`, `planted_results.csv`, `planted_summary.csv`. All 36 reads were recorded in the sheet order with no redo, and all 36 were scored with no app error and no warning. Every read is listed, not averaged away. The author judged the planted sound clearly audible on all six substitutions (a listening check done after the scores were known, one listener, the speaker).
+Files: `results/tables/serving/planted_sheet.csv`, `planted_results.csv`, `planted_summary.csv`. All 36 reads were recorded in the sheet order with no redo, and all 36 were scored with no app error and no warning (also after the sentence-fit guard was added, section 3.4). Every read is listed, not averaged away. The author judged the planted sound clearly audible on all six substitutions (a listening check done after the scores were known, one listener, the speaker).
 
 Target word accuracy (0 to 10), three normal reads and three planted reads, in the order they were recorded:
 
@@ -136,16 +136,18 @@ Added 2026-11-28 after the upload button made it easy to try a recording against
 
 **On the 12 held-out replay clips (Check 1).** The guard flagged 2 of 12, `h11` and `h12`, the two weakest speakers (expert totals 5 and 3); none of the 10 clips with expert total 6 or more was flagged. Scores are unchanged by the guard; only the warning was added. With 12 clips this is an observation, not a rate.
 
+**On the 36 planted-error reads (Check 2).** Re-scored on 2026-11-28 with the guard on, from the same recordings: none of the 36 reads, normal or planted, got `poor_sentence_fit`, and no score changed. So the author's own correct reads of the right sentences produced no false alarm (0 of 18 normal reads), and a single replaced sound in an otherwise correct sentence is invisible to the guard (0 of 18 planted reads). One speaker, so this says little about the false-alarm rate on other voices.
+
 **What it does and does not do.**
 - It catches most clips of a different sentence, with a false-alarm rate of roughly 1 in 10 on real learner speech (10 of 101 matched alignments across both sets), concentrated on weaker speakers. The wording of the notice says the recording may not match or was hard to line up, and that the scores may be less reliable.
 - It does **not** catch the failure clip `096490020` (section 3.2): that clip was read correctly but aligned a fraction of a second late, and the guard returned no warning for it. Shifted alignments remain a silent failure.
-- It does not check what was said. A learner who reads most of the sentence correctly and misreads a word will not trigger it, and the planted-error reads of Check 2 were scored before the guard existed (it was not applied to them).
+- It does not check what was said. A learner who reads most of the sentence correctly and misreads a word will not trigger it, and a planted substitution of one sound does not trigger it either (next paragraph).
 - It is a heuristic with a measured false-alarm rate, calibrated and validated on SpeechOcean762 clips only. It has not been tested on browser-microphone audio from other speakers.
 
 ## 4. Deviations log
 
 - **2026-11-27, first run of Check 1.** All 12 recordings and the failure example returned `alignment_failed` ("word_count n != m"), so no model score was produced and none was seen. This was an environment fault, not a result. Diagnosis: MFA caches a dictionary by its file stem; the app's bank writes `prompts.dict`, and the replay bank's different `prompts.dict` reused the cached one, so every token was unknown. Fix: the replay writes its dictionary under a name derived from its content. The re-run confirmed it: all 12 aligned. The selection list and rules above were not changed.
-- **2026-11-28, sentence-fit guard.** Added after the main checks (section 3.4). Check 1 was re-run with the guard on; every model score was identical and only the `warnings` column (and timing columns) changed. The guard rule was chosen on one set of clips and checked once, unchanged, on a second set.
+- **2026-11-28, sentence-fit guard.** Added after the main checks (section 3.4). Check 1 was re-run with the guard on; every model score was identical and only the `warnings` column (and timing columns) changed. The guard rule was chosen on one set of clips and checked once, unchanged, on a second set. Check 2 was re-scored with the guard on; the tables did not change.
 - **Consequence for the app:** editing the app's prompt bank can trigger the same cache clash until the MFA cache is cleared or the dictionary is renamed. To be written into `docs/REPRODUCE.md`.
 - **2026-11-27, Check 2, scoring script.** The first scoring run returned no target-phone score for s5 "little": the bank labels that phone `IH1` and the response labels it `IH`, so the lookup missed it. This is an extraction bug, not a recording problem; the recordings are not touched and the 36 files are scored again with the fixed lookup (word accuracy and controls do not depend on it). Seen before the fix: the target-word accuracies of all 36 reads and the flag counts (0 of 18 planted, 0 of 18 normal).
 - **2026-11-27, Check 2, reading of the pass rule.** Section 2.2 says a substitution passes if the planted reads score lower than the normal reads "in all three pairs". The pairing was not defined. It is applied here as: every planted read has a lower target-word accuracy than every normal read of the same substitution (the strict reading; any pairing of the reads gives the same verdict for these data). This was fixed after the word accuracies had been printed, and is recorded for that reason.

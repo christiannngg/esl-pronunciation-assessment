@@ -190,6 +190,7 @@ def audit_planted():
     rd = rows("results/tables/serving/planted_results.csv")
     summ = {d["sub"]: d for d in rows("results/tables/serving/planted_summary.csv")}
     check("planted.n_reads", len(rd) == 36 and sum(d["condition"] == "planted" for d in rd) == 18, f"{len(rd)} reads")
+    check("planted.no_guard_warning", not any("poor_sentence_fit" in d.get("warnings", "") for d in rd), "a planted-check read carries poor_sentence_fit")
     check("planted.all_http_200", all(d["http_status"] == "200" for d in rd), "non-200 read")
     for sub in sorted(s for s in summ if s != "all"):
         for cond in ("normal", "planted"):
