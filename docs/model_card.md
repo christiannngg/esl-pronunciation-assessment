@@ -6,6 +6,7 @@
 - **Architecture:** one fine-tuned WavLM Base+ encoder (`microsoft/wavlm-base-plus`, 12 transformer layers) shared by seven heads. Each head reads its own softmax-weighted sum of the 13 hidden-state layers, pools over the utterance or over an aligned word or phone span, adds a few side features (durations, phone identity, position) and applies an MLP.
 - **Outputs:** four sentence scores (accuracy, fluency, prosody, total; 0 to 10), a word accuracy score (0 to 10), a phone score (0 to 2) and a mispronounced-phone flag (probability above 0.5).
 - **Input:** one recording (16 kHz mono after conversion, 0.8 to 20 seconds) and its known text. Word and phone spans come from forced alignment with the Montreal Forced Aligner (`english_us_arpa`). The model does not transcribe speech: it scores a known sentence.
+- **Weights:** `fold0_seed0.pt` on Google Drive, <https://drive.google.com/file/d/1gYxIzkYkNfnWxdVL_UGfzVXHzJejg5Zt/view?usp=sharing> (SHA-256 in `docs/REPRODUCE.md`).
 - **Size and cost:** about 190 MB checkpoint; CPU inference takes a fraction of a second, but alignment dominates the roughly four seconds per recording.
 
 ## Intended use

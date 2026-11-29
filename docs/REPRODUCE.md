@@ -46,7 +46,7 @@ The checkpoint is not in git. Get `fold0_seed0.pt` from the weights link in the 
 results/models/multitask/mt63_gradnorm_a15/so762/fold0_seed0.pt
 ```
 
-or set `ESL_CHECKPOINT=/path/to/fold0_seed0.pt`. `serving/stats.json` (committed) holds the normalisation constants the checkpoint does not store. Without the checkpoint the model cannot load. `python -m src.serving.inspect_checkpoint` checks a downloaded checkpoint against `serving/stats.json` (layout only).
+or set `ESL_CHECKPOINT=/path/to/fold0_seed0.pt`. The file is 193,244,363 bytes with SHA-256 `991b76a8700bf1779aa0618b70bc01716695f45233eed875d0ff6cebb438e3c2` (`shasum -a 256 fold0_seed0.pt` on macOS, `sha256sum` on Linux). `serving/stats.json` (committed) holds the normalisation constants the checkpoint does not store. Without the checkpoint the model cannot load. `python -m src.serving.inspect_checkpoint` checks a downloaded checkpoint against `serving/stats.json` (layout only).
 
 ### One-time downloads
 

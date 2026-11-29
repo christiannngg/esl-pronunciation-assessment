@@ -62,8 +62,8 @@ cd app/web && npm install && npm run dev        # http://127.0.0.1:5173, use Chr
 
 ## Model weights
 
-The served checkpoint (`mt63_gradnorm_a15`, seed 0, about 190 MB) is not in the repository. Weights link: **WEIGHTS_URL (to be added before submission)**. Download it to
-`results/models/multitask/mt63_gradnorm_a15/so762/fold0_seed0.pt`, or point `ESL_CHECKPOINT` at it. The pretrained WavLM encoder (`microsoft/wavlm-base-plus`) downloads from the Hugging Face hub on first use.
+The served checkpoint (`mt63_gradnorm_a15`, seed 0, about 190 MB) is not in the repository. Weights link: <https://drive.google.com/file/d/1gYxIzkYkNfnWxdVL_UGfzVXHzJejg5Zt/view?usp=sharing>. Download it from Google Drive (open the link in a browser and use Download; Drive may show a virus-scan notice for large files, which is normal) to
+`results/models/multitask/mt63_gradnorm_a15/so762/fold0_seed0.pt`, or point `ESL_CHECKPOINT` at it. Size 193,244,363 bytes; check it with `shasum -a 256 fold0_seed0.pt`, which should print `991b76a8700bf1779aa0618b70bc01716695f45233eed875d0ff6cebb438e3c2`. The pretrained WavLM encoder (`microsoft/wavlm-base-plus`) downloads from the Hugging Face hub on first use.
 
 ## Data
 
