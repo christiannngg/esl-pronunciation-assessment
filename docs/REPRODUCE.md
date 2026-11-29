@@ -98,7 +98,18 @@ Scripts live in the repository root; each has a header listing its commands. The
 
 Training is not bit-for-bit reproducible across GPUs and bf16 autocast; expect differences of the size of the seed-to-seed spread (validation RMSE differs by about 0.01 to 0.02 between seeds). The reported numbers are the committed ones.
 
-## What I could not verify
+## Fresh-clone check (2026-11-28) and what is still unverified
 
-- A clean-clone run of this guide on a second machine. The commands above come from the repository's own script headers and docstrings, and from a run on the author's Mac.
+Done on the author's Mac, in a second folder cloned from the repository, following only the README and this guide. It found four problems, all fixed:
+
+1. `environment.yml` did not install `python-multipart` and `httpx`, so ten API tests failed in a conda-only environment.
+2. The committed number registry lacked the four Check 2 entries (613 instead of 617); the independent audit passed anyway, so it now also checks that every group of entries is complete.
+3. The macOS OpenMP step was only at the bottom of the README; it is now in the quick start.
+4. A missing serving checkpoint produced a bare traceback; it now names the path and the fix.
+
+After the fixes the clone passed `pytest` (only the skipped tests, which need the weights, MFA or the datasets), regenerated the final tables and the casebook, passed the audit (617 entries, 0 failures), started the backend, answered `/health` and recorded a clip in the front end in Chrome.
+
+Not verified:
+
+- A run on a different machine. The clone shared the author's home folder, so the MFA acoustic model and the Hugging Face cache were already present; downloading them from scratch (the two commands under "One-time downloads") was not tested.
 - Retraining from scratch: the lab account ends on Dec 12, so the checkpoints, prediction bundles and tables were copied off it instead. The Sprint 8 jobs ran on the lab only.
