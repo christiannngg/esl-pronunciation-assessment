@@ -13,6 +13,7 @@ def test_audit_has_no_failures(monkeypatch):
     A.audit_consistency()
     A.audit_heldout()
     A.audit_planted()
+    A.audit_external()
     assert n > 600
     assert A.FAILS == []
     assert sum(A.COUNTS.values()) > 1000

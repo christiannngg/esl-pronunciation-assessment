@@ -1,0 +1,31 @@
+task,level,metric,system,value,lo,hi,spread,n_items
+sent_accuracy,utterance,pcc,B,0.6167527411945315,0.5240476646228779,0.6895795934609756,95% speaker bootstrap on the test speakers,2500
+sent_accuracy,utterance,pcc,F,0.6908197076032038,0.6114344907163889,0.7447446702563687,95% speaker bootstrap on the test speakers,2500
+sent_accuracy,utterance,pcc,FT-base,0.7254540263848039,0.6584702775914533,0.7722468322777497,95% speaker bootstrap on the test speakers,2500
+sent_accuracy,utterance,pcc,MT-GN15,0.728958458093089,0.6635254842950838,0.7729675507062226,95% speaker bootstrap on the test speakers,2500
+sent_accuracy,utterance,pcc,GOPT (Librispeech),0.714,0.71,0.718,"mean +/- 1 SD over 5 seeds (published, Table 1)",2500
+sent_fluency,utterance,pcc,B,0.746907379179745,0.6792542342915661,0.8021854566516533,95% speaker bootstrap on the test speakers,2500
+sent_fluency,utterance,pcc,F,0.7668520934413112,0.6857336344516883,0.8250456104530112,95% speaker bootstrap on the test speakers,2500
+sent_fluency,utterance,pcc,FT-base,0.7944855962152129,0.7219265784995138,0.8486274382850578,95% speaker bootstrap on the test speakers,2500
+sent_fluency,utterance,pcc,MT-GN15,0.7880648315916463,0.7122289189721865,0.8448991133459037,95% speaker bootstrap on the test speakers,2500
+sent_fluency,utterance,pcc,GOPT (Librispeech),0.753,0.745,0.761,"mean +/- 1 SD over 5 seeds (published, Table 1)",2500
+sent_prosodic,utterance,pcc,B,0.7279782425066919,0.6570302414428447,0.7880110340275185,95% speaker bootstrap on the test speakers,2500
+sent_prosodic,utterance,pcc,F,0.7800399850520101,0.7082275810533324,0.8345848738916317,95% speaker bootstrap on the test speakers,2500
+sent_prosodic,utterance,pcc,FT-base,0.7908462377416704,0.7228895556010126,0.8441194090186018,95% speaker bootstrap on the test speakers,2500
+sent_prosodic,utterance,pcc,MT-GN15,0.7775169868545545,0.7036070335869469,0.8359275313039674,95% speaker bootstrap on the test speakers,2500
+sent_prosodic,utterance,pcc,GOPT (Librispeech),0.76,0.754,0.766,"mean +/- 1 SD over 5 seeds (published, Table 1)",2500
+sent_total,utterance,pcc,B,0.6510551709127882,0.5722637963137854,0.7179652064782517,95% speaker bootstrap on the test speakers,2500
+sent_total,utterance,pcc,F,0.6962051931722874,0.6128644409900855,0.764746205057314,95% speaker bootstrap on the test speakers,2500
+sent_total,utterance,pcc,FT-base,0.7315080424433389,0.6621696206593926,0.788131603568258,95% speaker bootstrap on the test speakers,2500
+sent_total,utterance,pcc,MT-GN15,0.7394574750949207,0.6720356610989406,0.7915196115095945,95% speaker bootstrap on the test speakers,2500
+sent_total,utterance,pcc,GOPT (Librispeech),0.742,0.737,0.747,"mean +/- 1 SD over 5 seeds (published, Table 1)",2500
+word_accuracy,word,pcc,B,0.3425458168883003,0.2783091877818732,0.3915292764316625,95% speaker bootstrap on the test speakers,15967
+word_accuracy,word,pcc,F,0.4152597824297383,0.3469637203351079,0.4633131412004746,95% speaker bootstrap on the test speakers,15967
+word_accuracy,word,pcc,FT-base,0.4769544355984179,0.4085301821847898,0.5284604627281363,95% speaker bootstrap on the test speakers,15967
+word_accuracy,word,pcc,MT-GN15,0.4615046625154058,0.3898164328623098,0.5132461721443103,95% speaker bootstrap on the test speakers,15967
+word_accuracy,word,pcc,GOPT (Librispeech),0.533,0.529,0.537,"mean +/- 1 SD over 5 seeds (published, Table 1)",15967
+phone_score,phone,pcc,B,0.3066205212186673,0.2641483556851699,0.3435998773620891,95% speaker bootstrap on the test speakers,47369
+phone_score,phone,pcc,F,0.5328305871853363,0.4827094267997288,0.572679108878103,95% speaker bootstrap on the test speakers,47369
+phone_score,phone,pcc,FT-base,0.5671452705491384,0.5200883101639024,0.6104342319908012,95% speaker bootstrap on the test speakers,47369
+phone_score,phone,pcc,MT-GN15,0.5628141580847077,0.5103805233048637,0.6072519117153291,95% speaker bootstrap on the test speakers,47369
+phone_score,phone,pcc,GOPT (Librispeech),0.612,0.609,0.615,"mean +/- 1 SD over 5 seeds (published, Table 1)",47369

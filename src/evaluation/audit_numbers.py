@@ -47,7 +47,7 @@ def audit_registry():
     keys = [r["key"] for r in reg]
     check("registry.unique_keys", len(keys) == len(set(keys)), "duplicate keys")
     # completeness: the registry must contain every group the documents quote (a stale registry would otherwise audit cleanly)
-    for prefix, n_expected in (("planted.", 4), ("guard.", 12), ("heldout.", 24), ("parity.", 21), ("align.", 7), ("case.", 34)):
+    for prefix, n_expected in (("planted.", 4), ("guard.", 12), ("heldout.", 24), ("parity.", 21), ("align.", 7), ("case.", 34), ("ext.", 132)):
         n_found = sum(k.startswith(prefix) for k in keys)
         check("registry.groups_complete", n_found == n_expected, f"{prefix}* has {n_found} entries, expected {n_expected}")
     cache = {}
@@ -242,6 +242,62 @@ def audit_guard():
     NOTES.append("Guard on the 12 held-out clips: " + ", ".join(f"{d['prompt_id']} ({d['expert_total']})" for d in hr if "poor_sentence_fit" in d["warnings"]) + " flagged (expert total in brackets).")
 
 
+# 6. external benchmark (US 11.1): provenance of the published values, and every comparison re-derived from raw rows -------
+def audit_external():
+    pub = rows("results/tables/external/gopt_published.csv")
+    cmp = rows("results/final/tables/t7_external_compare.csv")
+    ext = rows("results/final/tables/t7_external.csv")
+    slices = rows("results/tables/generalization/us81_slices.csv")
+    ladder = rows("results/final/tables/t1_ladder.csv")
+    for p in pub:
+        label = f'{p["label"]}/{p["metric"]}'
+        check("external.provenance", all(p[k].strip() for k in ("paper", "table", "verified_on", "verbatim_row")), f"{label}: missing provenance")
+        check("external.acoustic_model", p["acoustic_model"] == "Librispeech", f"{label}: only the public-acoustic-model row is comparable")
+        for col in ("mean", "sd"):  # the number must be one that is printed in the row it was transcribed from
+            check("external.value_in_verbatim_row", f"{fl(p[col]):.3f}" in p["verbatim_row"], f"{label}: {col} {p[col]} not in the verbatim row")
+
+    def ref_verdict(lo, hi, ref, higher):  # written independently of report_external.verdict
+        if ref < lo:
+            return "ours_better" if higher else "ref_better"
+        if ref > hi:
+            return "ref_better" if higher else "ours_better"
+        return "not_distinguishable"
+
+    for c in cmp:
+        t = c["task"]
+        higher = c["better"] == "higher"
+        g = [p for p in pub if p["compared_to"] == t.replace("_mse", "") and p["metric"] == c["metric"]]
+        check("external.one_published_row", len(g) == 1, f"{t}: {len(g)} published rows")
+        if len(g) != 1:
+            continue
+        g = g[0]
+        check("external.gopt_value", abs(fl(c["gopt"]) - fl(g["mean"])) < 1e-9 and abs(fl(c["gopt_sd"]) - fl(g["sd"])) < 1e-9, f"{t}: gopt differs from the published file")
+        if c["metric"] == "pcc":
+            s = [r for r in slices if r["task"] == t and r["system"] == "MT-GN15" and r["family"] == "all" and r["group"] == "all" and r["metric"] == "pcc"]
+            check("external.our_pcc_source_row", len(s) == 1, f"{t}: {len(s)} rows in us81_slices.csv")
+            if len(s) == 1:
+                s = s[0]
+                check("external.ours_matches_slices", all(abs(fl(c[a]) - fl(s[b])) < 1e-9 for a, b in (("ours", "value"), ("ours_lo", "lo"), ("ours_hi", "hi"))),
+                      f"{t}: ours differs from us81_slices.csv")
+                check("external.same_test_items", int(fl(c["n_items_ours"])) == int(fl(s["n_rows"])) == int(fl(g["test_items"])),
+                      f"{t}: our {s['n_rows']} items vs published {g['test_items']}")
+        else:  # phone-score MSE = RMSE squared, interval ends squared
+            r = [x for x in ladder if x["task"] == "phone_score" and x["system"] == "MT-GN15"]
+            check("external.mse_from_rmse", len(r) == 1 and all(abs(fl(c[a]) - fl(r[0][b]) ** 2) < 1e-9 for a, b in (("ours", "test"), ("ours_lo", "lo"), ("ours_hi", "hi"))),
+                  f"{t}: not the square of the RMSE row")
+        check("external.diff", abs(fl(c["diff"]) - (fl(c["ours"]) - fl(c["gopt"]))) < 1e-9, f"{t}: diff is not ours - gopt")
+        check("external.verdict", c["verdict"] == ref_verdict(fl(c["ours_lo"]), fl(c["ours_hi"]), fl(c["gopt"]), higher), f"{t}: verdict {c['verdict']} contradicts the rule")
+        check("external.same_test_set_flag", c["same_test_set"] == "True", f"{t}: tests differ")
+    for e in ext:  # the ladder rows are the stored PCCs; the GOPT rows are the published mean +/- 1 SD
+        if e["system"].startswith("GOPT"):
+            g = [p for p in pub if p["compared_to"] == e["task"] and p["metric"] == "pcc"][0]
+            check("external.gopt_interval", abs(fl(e["value"]) - fl(g["mean"])) < 1e-9 and abs(fl(e["hi"]) - fl(e["lo"]) - 2 * fl(g["sd"])) < 1e-9, f'{e["task"]}: GOPT interval')
+        else:
+            s = [r for r in slices if r["task"] == e["task"] and r["system"] == e["system"] and r["family"] == "all" and r["group"] == "all" and r["metric"] == "pcc"]
+            check("external.ladder_matches_slices", len(s) == 1 and all(abs(fl(e[a]) - fl(s[0][b])) < 1e-9 for a, b in (("value", "value"), ("lo", "lo"), ("hi", "hi"))),
+                  f'{e["task"]} {e["system"]}: differs from us81_slices.csv')
+
+
 # 5. numbers typed by hand in prose documents must be traceable -------------------------------
 DEC = re.compile(r"(?<![\w.])[-+−]?\d+\.\d+(?![\w.])")
 
@@ -271,6 +327,7 @@ def audit_docs(paths):
             NOTES.append(f"doc scan skipped (file not found): {rel}")
             continue
         text = re.sub(r"```.*?```", "", p.read_text(), flags=re.S)
+        text = re.sub(r"https?://\S+", "", text)                                     # URLs (arXiv ids look like decimals)
         text = re.sub(r"US\s+\d+\.\d+(?:(?:,|\s+and)\s*\d+\.\d+)*", "US", text)   # user-story ids, not results
         text = text.replace("wav2vec 2.0", "wav2vec")
         text = re.sub(r"(?im)^#+\s+\d+(?:\.\d+)*.*$", "", text)                       # numbered headings
@@ -299,6 +356,7 @@ def main():
     audit_heldout()
     audit_planted()
     audit_guard()
+    audit_external()
     audit_docs(a.docs)
     NOTES.append("Manual review of the 4 remaining us92 decimals (2026-11-27): 2.7 = model total 5.7135 minus expert 3 for h12 "
                  "(heldout_replay.csv); 6.1 = the 6.13 minimum above, rounded; 3.1 = a section cross-reference. "

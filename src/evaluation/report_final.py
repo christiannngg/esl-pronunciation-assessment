@@ -267,6 +267,8 @@ def main(argv=None) -> None:
     from src.evaluation import report_final_extra as EX
     extra_reg = EX.build_all(tdir, out, with_figures=not a.no_fig)
     reg += extra_reg
+    from src.evaluation import report_external as EXT                       # US 11.1: PCC against published GOPT (t7_external*.csv, figure F8)
+    reg += EXT.build_all(tdir, out, with_figures=not a.no_fig)
     if out == FINAL:
         bad = check_registry(reg)
         if bad:

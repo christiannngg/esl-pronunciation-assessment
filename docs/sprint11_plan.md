@@ -1,0 +1,289 @@
+# Sprint 11 — Closing the Word/Phone Gap, Benchmarking, and the Final Video
+
+**Status:** plan, written Sat 2026-11-28 before any Sprint 11 work. Context: `docs/sprint10_plan.md`, `docs/weakness_fix_casebook.md`, `docs/us92_no_participants.md`, the course submission rubric (100 points, video only, no written report).
+
+**Deadline:** Wed Dec 9, 11:59 pm. Internal target: **posted by Tue Dec 8, 6 pm**. Lab account ends Dec 12. Peer reviews due Sat Dec 12.
+
+## Why this sprint exists
+
+Sprint 10 froze the results (`results-freeze-v1`) and the demo (`demo-v1.0`). A review of the repo against the submission rubric found three gaps that cost points on **technical approach (30)**, **qualitative story (20)** and **demo (15)**:
+
+1. **No external benchmark.** Every comparison is against our own baseline. We keep the official SpeechOcean762 test split, so test PCCs are directly comparable to published systems. That comparison is not in the README or the slides yet.
+2. **Word- and phone-level feedback is the weakest part, and the demo shows it.** 0 of 18 planted target phones were flagged. 2 of 13 expert-marked errors in the held-out replay were flagged. 9 expert-low words all scored ≥ 6.1.
+3. **Three weaknesses are disclosed but not attacked:** low-score compression (casebook case 7, *open*), alignment failures that return normal-looking scores (case 8), and wrong-sentence recordings, where the current guard catches about 9 in 10.
+
+### Facts this plan starts from (checked on 2026-11-28)
+
+| fact | source | consequence |
+| --- | --- | --- |
+| MT-GN15 test PCC: sentence accuracy 0.729, fluency 0.788, prosody 0.778, total 0.739, word accuracy 0.462, phone score 0.563 | `results/tables/generalization/us81_slices.csv` | Parity with GOPT at sentence level (its values lie inside our 95% intervals), GOPT clearly ahead at word and phone level (US 11.1, result below) |
+| Published GOPT (Librispeech acoustic model), mean ± SD over 5 seeds: sentence accuracy 0.714, fluency 0.753, prosody 0.760, total 0.742, word accuracy 0.533, phone PCC 0.612 (phone MSE 0.085) | Gong et al. 2022, Table 1; transcribed with the verbatim row into `results/tables/external/gopt_published.csv` on 2026-11-29 (two independent reads of the PDF agree) | **All values verified.** Their test set (2,500 utterances, 15,967 words, 47,369 phones) is exactly the set we score |
+| Planted reads: target-phone mispronunciation probability is ≤ 0.0065 on all 18 planted reads | `results/tables/serving/planted_results.csv` | **Lowering the threshold cannot fix the planted case.** The model does not rank those phones as errors at all. Only a new signal (US 11.4) or a new head (US 11.5) can |
+| Held-out replay: of 13 expert-marked errors, a threshold of 0.5 flags 2 (3 false alarms of 227 correct phones); 0.1 flags 4 (11 FA); 0.05 flags 7 (13 FA) | `results/tables/serving/heldout_replay_words.csv` | The operating point matters for real learner errors (US 11.2). n = 12 clips, so this is a motivation, **not** the selection evidence; selection is on validation |
+| Each phone head scores one phone from its mean-pooled frames + a canonical-phone one-hot; no context across phones | `src/models/multitask.py` (`pool_units`, `make_head`) | The architectural difference from GOPT (a transformer over the phone sequence) is the main candidate explanation for the word/phone gap (US 11.5) |
+| Word / phone prediction slopes 0.258 / 0.319 on test | `us81_slices.csv` | Fixed band cut-offs (8 and 5 in `bands.ts`) almost never reach "needs practice" (US 11.2, 11.3) |
+| Serving checkpoints: `mt63_gradnorm_a15/so762/fold0_seed{0,1,2}.pt` exist locally | `results/models/multitask/` | Validation predictions can be regenerated on CPU, with no GPU needed for US 11.2 and 11.3 |
+| The 36 planted reads were at `~/planted_reads/r01.wav … r36.wav` (outside the repo) | user, 2026-11-28 | Copied on 2026-11-29 to `data/external/planted_reads/` (git-ignored by `data/external/*`, never zipped). Checksums, durations and format (all 16 kHz mono 16-bit, 2.3 to 6.2 s) are in the **tracked** `results/tables/serving/planted_reads_manifest.csv`; a manifest inside `data/external/` would have been ignored too |
+| Lab: one RTX 5090, Slurm, both GPUs free today; time per MT seed unknown | user, 2026-11-28 | US 11.0 measures it before any training story is scheduled |
+
+### Rules carried over from Sprints 3–10
+
+- Every selection is made on **validation** (19 speakers) by a rule written in this file **before** the run. Test is touched **once per new system**.
+- Uncertainty = 500-sample speaker-level paired bootstrap on the 125 test speakers. Each new comparison family is declared here and Holm-corrected.
+- `results-freeze-v1` stays reproducible. New numbers enter `results/final/numbers.json` under new keys. `audit_numbers` must pass before the video is recorded.
+- A fix that fails its rule is reported as a negative result, not dropped (the casebook pattern).
+- The served model changes only if a new system passes its rule **and** the serving parity check.
+
+### Priority and cut line
+
+| priority | stories | if time runs out |
+| --- | --- | --- |
+| **Must** (no GPU) | 11.0, 11.1, 11.2, 11.3, 11.9, 11.10, 11.11 | none can be dropped |
+| **Should** (inference only) | 11.4, 11.7 | 11.7 can shrink to the sensitivity slider only |
+| **Could** (training) | 11.5, 11.6, 11.8 | **Hard stop Fri Dec 4, 6 pm.** Whatever has not reached its test evaluation by then is reported as "designed, not run" in the casebook and dropped from the video |
+
+---
+
+## Sprint 11.0 — Setup and Compute Budget (Sun Nov 29)
+
+**US 11.0** — As the researcher, I want a measured compute budget and all inputs in place before any new work, so that the plan's GPU stories are scheduled on facts rather than guesses.
+- Tasks:
+  - Create branch `sprint11` from the `results-freeze-v1` / `demo-v1.0` commit. Keep `main` at the frozen state until US 11.9.
+  - Copy `~/planted_reads/r01–r36.wav` to `data/external/planted_reads/`. Confirm `.gitignore` and `scripts/make_submission_zip.sh` exclude the folder, and record file sizes, format and sha256 in `results/tables/serving/planted_reads_manifest.csv` (tracked, no audio; `data/external/*` is git-ignored, so the manifest cannot live there).
+  - On the lab: submit a 2-epoch MT-GN15 smoke job (`sbatch --gres=gpu:1`, same recipe as `run_63_local.sh`). Log s/epoch, peak GPU memory, and whether two jobs fit on the card at once.
+  - Compute the full-run estimate: epochs × s/epoch × seeds × variants. Write it into section "Compute log" at the bottom of this file.
+  - Apply the scheduling rule (fixed now): if all US 11.5/11.6 variants × 3 seeds finish by **Thu Dec 3, 6 pm** across both GPUs, run them all. Otherwise screen every variant with **seed 0 only on validation**, then run seeds 1–2 for the single selected variant.
+  - Run `pytest -q` on the branch and record the result as the Sprint 11 baseline.
+- **Deliverable:** compute log with measured timings and the chosen schedule; planted reads in place; green test baseline.
+
+**Status (Sun Nov 29, 2026).**
+- Done: branch `sprint11` created; 36 planted reads copied and manifest written (above); partial test baseline recorded (Compute log).
+- **Open, needs you:** the lab smoke job. I cannot reach the lab's Slurm from here. `scripts/lab/s11_smoke.sh` times the real MT-GN15 recipe for 3 epochs as one job and then as two at once; submit it from the repository root with `sbatch --gres=gpu:1 -c 8 --mem=24G -t 01:00:00 --output=logs/s11_smoke_%j.out --job-name=s11smoke scripts/lab/s11_smoke.sh` and paste the tail of `logs/s11_smoke_summary.txt` into the Compute log. Its estimate uses 15 epochs (`configs/finetune.yaml`) and slightly underestimates, because epoch 0 trains only the head.
+- **Open, needs you:** the full-suite baseline in the Mac conda environment (`pytest -q`). The cloud workspace has no `torch`, and the torch build for it does not fit on its disk, so 76 tests skip there and `test_baseline.py` cannot be collected.
+
+---
+
+## Sprint 11.1 — External Benchmark (Sun Nov 29)
+
+**US 11.1** — As a reviewer, I want the model compared with published SpeechOcean762 results on the same official test split, so that I can judge whether the numbers are competitive and not just better than the project's own baseline.
+- Tasks:
+  - Re-read GOPT (Gong et al., ICASSP 2022, arXiv 2205.03432) Table 1. Transcribe the Librispeech-acoustic-model row (phone PCC, word accuracy PCC, utterance accuracy / fluency / prosody / total PCC) into `results/final/tables/t7_external.csv`, with the paper, table number and a `verified_on` date per value. No value is entered from memory.
+  - Optionally add at most two more systems reported on the official test split (e.g. one self-supervised-encoder system), only if their paper's table is read directly. Add each to the citation list in the README.
+  - Build the PCC ladder (B, F, FT-base, MT-GN15) on the same tasks from `us81_slices.csv`, or recompute from the `results/analysis/us71` bundles where a system is missing. Use the existing `metrics.py` PCC.
+  - Write `report_final_extra` (or extend it) to produce figure **F8 external benchmark**: grouped bars, ours vs GOPT per task, our 95 % speaker-bootstrap interval shown, published values as points (no interval available).
+  - Register every number in `numbers.json`; extend `audit_numbers` to check `t7_external.csv`.
+  - Write the comparison caveats next to the table: our predictions are a 3-seed average while GOPT reports a mean over runs; GOPT is GOP-feature-based on an ASR acoustic model, ours is a fine-tuned self-supervised encoder; the test speakers and labels are the same.
+- **Deliverable:** `t7_external.csv`, figure F8, README "Comparison with published results" section, and one slide.
+
+**Status (Sun Nov 29, 2026): done, except the slide (US 11.10) and the optional extra published systems.** Files: `src/evaluation/report_external.py`, `tests/test_report_external.py` (12 tests), `results/tables/external/gopt_published.csv`, `results/final/tables/t7_external.csv` and `t7_external_compare.csv`, `results/final/figures/f8_external.{png,pdf}`, 132 new `numbers.json` entries (the 629 old ones are unchanged), `audit_external()` in `audit_numbers.py` (it catches a doctored value and a doctored verdict; the audit passes with 0 failures), and a README section. The `report_final` tables for earlier sprints regenerate byte-identically.
+
+**Result, and a correction to the planning note.** The comparison rule (written in `report_external.py` before the table existed) gives:
+
+| task | MT-GN15 PCC [95% interval] | GOPT | verdict |
+| --- | --- | --- | --- |
+| sentence accuracy | 0.729 [0.664, 0.773] | 0.714 | not distinguishable |
+| sentence fluency | 0.788 [0.712, 0.845] | 0.753 | not distinguishable |
+| sentence prosody | 0.778 [0.704, 0.836] | 0.760 | not distinguishable |
+| sentence total | 0.739 [0.672, 0.792] | 0.742 | not distinguishable |
+| word accuracy | 0.462 [0.390, 0.513] | 0.533 | **GOPT better** |
+| phone score | 0.563 [0.510, 0.607] | 0.612 | **GOPT better** |
+| phone score MSE | 0.093 [0.064, 0.122] | 0.085 | not distinguishable |
+
+The earlier planning note said we are "above GOPT on sentence fluency and prosody". The point estimates are higher, but GOPT's value lies inside our interval, so the supportable claim is **parity at sentence level, GOPT ahead at word and phone level**. Two further facts for the talk: the MFCC baseline already reaches 0.747 PCC on sentence fluency (GOPT 0.753), so sentence scores are not where models differ most; and on phone score the gap is clear in correlation but not clearly in squared error. Both support US 11.5 (context-aware word and phone heads) as the first training story.
+
+---
+
+## Sprint 11.2 — Feedback Operating Points (Mon Nov 30)
+
+**US 11.2** — As an ESL learner, I want the "might need practice" flags and word bands to fire on my real errors, so that the feedback points at sounds I actually got wrong instead of almost always saying "clear".
+- Tasks:
+  - Regenerate **validation** predictions (19 speakers, stored batch alignments) for MT-GN15 seeds 0–2 on CPU and save them as `results/analysis/s11/MT-GN15__<task>__val.npz` (same `y / pred / speaker` keys as the us71 bundles, plus `prob` for the mispronunciation head).
+  - **Phone flag, rule fixed now:** choose the threshold on validation that maximises **F2** (recall-weighted, β = 2) of `phone_mispron_t1.0`, searched over a grid of 0.005–0.5. Rationale: in a practice tool a missed error costs more than a false "might need practice". Report precision, recall, F1, F2 and the false-alarm rate per 100 phones on test, against the current 0.5.
+  - **Word band, rule fixed now:** define a low word as one with an expert word accuracy below 7. Choose the "needs practice" cut-off on predicted word accuracy that maximises F2 for detecting low words on validation, and the "clear" cut-off as the value above which ≥ 95 % of validation words are expert ≥ 8. Report on test.
+  - Evaluate both on test once with a paired speaker bootstrap against the current rule (family **H4**, 2 comparisons, Holm).
+  - Re-score the existing held-out replay CSVs (no new inference needed, probabilities are saved) and the planted reads at the new threshold. **Expected and to be stated:** the planted reads will still not be flagged (max probability 0.0065).
+  - Write the new thresholds into `serving/stats.json` under a new key (`decision_s11`), keep the old one, and make the backend read the active rule from settings so the old behaviour stays reproducible.
+  - Expose `mispron_prob` to the front end (already in the response) and add a **sensitivity slider** (default = the selected threshold; range 0.01–0.5) that re-flags phones on the client without re-running the model. Unit tests: slider re-flags correctly; default equals the stats value.
+- **Deliverable:** `results/tables/s11/us112_operating_points.csv`, updated `stats.json`, slider in the app, a casebook update for case 1 (operating point), and a before/after row for the held-out replay.
+
+---
+
+## Sprint 11.3 — Post-hoc De-compression of Low Scores (Mon Nov 30 – Tue Dec 1)
+
+**US 11.3** — As the researcher, I want to test a calibration fix for low-score compression without retraining, so that casebook case 7 moves from "open" to a measured result.
+- Tasks:
+  - On the US 11.2 validation predictions, fit two candidate maps per head (`word_accuracy`, `phone_score`): (a) **isotonic regression** of truth on prediction; (b) **variance matching**: an affine map that sets the prediction mean and SD equal to the truth's on validation.
+  - **Rule fixed now:** a map is adopted for a head if, on validation, it reduces the absolute bias in the lowest truth bin (word < 5, phone < 1) by at least 30 % **and** raises RMSE by no more than 5 % relative. If both maps qualify, pick the lower validation RMSE.
+  - Evaluate the adopted map on test once: slope, lowest-bin bias, RMSE, PCC (unchanged by an affine map; say so) and recall of expert-low words at the US 11.2 band. Paired speaker bootstrap against the uncalibrated model; family **H5** (2 heads, Holm).
+  - If adopted, apply it in `src/serving/model.py` behind a setting, add a parity test (calibrated serving output = offline calibrated bundle), and update `bands.ts` cut-offs only if US 11.2 selected them on calibrated scores. **Order matters:** run 11.3 selection first, then the 11.2 word-band selection on whichever scores will be served. Log the order in this file.
+  - State the limitation explicitly: a monotone map changes the scale, not the ranking; it cannot make the model notice errors it ranks as correct.
+- **Deliverable:** `results/tables/s11/us113_calibration.csv`, figure F9 (predicted vs expert for word accuracy, before/after, with the identity line), casebook case 7 rewritten with an outcome.
+
+---
+
+## Sprint 11.4 — Phoneme-Recognizer Channel (Mon Nov 30 – Thu Dec 3)
+
+**US 11.4** — As an ESL learner, I want to see which sound I actually produced ("expected /ð/, heard /d/"), and as the researcher I want an independent check of what was said and where, so that the app can give substitution / deletion / insertion feedback and catch wrong-sentence and badly aligned recordings.
+- Tasks:
+  - **Model choice:** a pretrained CTC phoneme recognizer from the Hugging Face hub (candidates: `facebook/wav2vec2-lv-60-espeak-cv-ft`, `facebook/wav2vec2-xlsr-53-espeak-cv-ft`). Read each model card for licence and training data before use and record both in `docs/model_card.md`. Inference only; no training in this story.
+  - Write `src/features/phone_recognizer.py`:
+    - greedy CTC decoding to a phone string;
+    - an **IPA → ARPAbet (39-phone) map** matching SpeechOcean762 / L2-ARCTIC phone sets, with unit tests over every canonical phone and a list of the IPA symbols that have no ARPAbet target (mapped to `<unk>`, counted);
+    - Levenshtein alignment of recognized vs canonical phones → per canonical phone: `match / substitution(heard X) / deletion`, plus insertions between phones;
+    - a **GOP-style score** per canonical phone: mean log-posterior of the canonical phone over its MFA frames from the CTC model's frame posteriors.
+  - **Evaluation A: mispronunciation detection, SpeechOcean762 test** (all 47,369 phones). AUROC and macro-F1 of (i) recognizer mismatch, (ii) GOP score, (iii) MT-GN15 probability, (iv) a **late-fusion** logistic regression of (ii) + (iii) fitted on validation only. Family **H6**: fusion vs MT-GN15 macro-F1, paired speaker bootstrap. Adoption rule (fixed now): fusion is served if validation macro-F1 improves by ≥ 0.01 and the test interval is reported whatever it shows.
+  - **Evaluation B: error types, L2-ARCTIC test folds.** Map recognizer outcomes to {correct, substitution, deletion, insertion} and score macro-F1 against the annotations on the test speakers of each existing fold. This is a zero-shot row on the existing L2-ARCTIC ladder (B 0.403 → MT-full 0.577). No selection on test.
+  - **Evaluation C: planted reads.** Run all 36 reads. Report, per substitution, how often the recognizer hears the planted phone (e.g. D for DH) on planted vs normal reads, and whether fusion flags the target. This is the direct test of the demo's worst result.
+  - **Evaluation D: wrong-sentence guard.** Phone error rate (PER) of recognized vs canonical. Choose a PER threshold on the existing tuning set (`mismatch_selection.csv`), report on the untouched validation set (`mismatch_validate_*`) against the current guard: catch rate and false-alarm rate. Adoption rule: replace or combine with the current guard only if the catch rate is higher at a false-alarm rate no worse.
+  - **Evaluation E: alignment check.** Use CTC forced alignment (`torchaudio.functional.forced_align`) of the canonical phones and measure the largest boundary disagreement with MFA per clip. Report on the 30 `align_sensitivity` clips plus failure clip `096490020`. Descriptive only (n = 31); adopt a warning only if it catches the known bad clips with at most 2 false alarms, and say how small the check is.
+  - Known risk to state: a recognizer trained on mostly native speech tends to "hear" the intended phone, so it under-reports errors. If Evaluation C shows this, it is a finding, not a failure to hide.
+- **Deliverable:** `phone_recognizer.py` with tests, `results/tables/s11/us114_*.csv` (A–E), a new casebook case 9 ("substitutions the model cannot hear"), and updates to cases 8 and the wrong-sentence section of `us92_no_participants.md`.
+
+---
+
+## Sprint 11.5 — Context-Aware Word and Phone Heads (Tue Dec 1 – Fri Dec 4, GPU)
+
+**US 11.5** — As the researcher, I want word and phone heads that see the whole phone sequence, so that I can test whether lack of context explains the gap to GOPT at word and phone level.
+- Tasks:
+  - Implement `ContextPhoneHead` in `src/models/multitask.py`: phone tokens = pooled phone vector (existing layer-weighted sum) + canonical phone embedding + position embedding, passed through a 2-layer, 4-head transformer encoder (d = 256, dropout 0.1). The phone heads read the token outputs; word heads read the mean of their phones' token outputs concatenated with the existing word pooling. Sentence heads and everything else are unchanged.
+  - Optional input (variant `ctx+gop`): the US 11.4 GOP score and recognizer outcome per phone as extra token features. Precompute for train/val/test once (GPU inference, under 1 h expected; measure).
+  - Unit tests: shapes for utterances of 1 and many words; padding mask; a phone's output changes when a neighbour changes (context works) and does not change when padding changes.
+  - Variants (same recipe as MT-GN15: GradNorm α 1.5, same epochs, LR, early stopping, seeds): `ctx`, `ctx+gop`. Scheduling follows the US 11.0 rule.
+  - **Selection rule (fixed now):** a variant is eligible if, on validation (seed 0, or the 3-seed mean if all seeds ran), it improves **word_accuracy PCC or phone_score PCC by ≥ 0.01** over MT-GN15 and no head's validation metric is worse by more than 2 % relative. If both are eligible, pick the larger summed gain on the two target heads. If none is eligible, no test run is made, and the validation table is the result.
+  - The selected variant gets 3 seeds and **one** test evaluation: paired speaker bootstrap vs MT-GN15 on all 7 heads, family **H7** (7 tasks, Holm). Also add it to the external benchmark (US 11.1).
+  - If it is selected and the parity check passes, it becomes the served model. Otherwise MT-GN15 stays served.
+- **Deliverable:** `results/tables/s11/us115_val_screen.csv`, `us115_test.csv` (if run), figure F10 (per-head change vs MT-GN15 with intervals), new casebook case or case 7/9 update.
+
+---
+
+## Sprint 11.6 — Correlation Loss Against Compression (runs with 11.5, GPU)
+
+**US 11.6** — As the researcher, I want to test a training-time fix for low-score compression, so that case 7 has both a post-hoc and a training-time answer.
+- Tasks:
+  - Add a **concordance correlation coefficient (CCC) loss** term to the `word_accuracy` and `phone_score` regression losses: L = MSE + λ(1 − CCC), λ ∈ {0.5} (one value only, stated as a limitation). CCC penalises both low correlation and shrunken variance.
+  - Variant `ctx+ccc` (or `base+ccc` if US 11.5 is not eligible on validation), trained inside the same job set and schedule as US 11.5.
+  - **Selection rule (fixed now):** eligible if validation slope on both target heads rises by ≥ 0.05 and validation RMSE on each rises by no more than 3 % relative. Test once if eligible, reported in family H7 alongside US 11.5 (Holm over the tested variants × heads).
+  - Compare with US 11.3 on the same test measures (slope, low-bin bias, RMSE, low-word recall) in one table.
+- **Deliverable:** `results/tables/s11/us116_*.csv`, a combined post-hoc vs training-time row in the casebook for case 7.
+
+---
+
+## Sprint 11.7 — Demo Upgrades (Wed Dec 2 – Thu Dec 3)
+
+**US 11.7** — As a viewer of the final video, I want to see the model beat the baseline and name the wrong sound on a live recording, so that the main findings are visible in the system itself, not only in a table.
+- Tasks:
+  - **Baseline side by side:** serve the B system (MFCC + prosody + pause features, already computed in `src/serving/side_features.py`) behind `POST /assess?compare=baseline`. Show both sets of sentence scores in two columns, with a short label: "traditional features" vs "pretrained model".
+  - **"Heard as" detail:** in `WordDetail.tsx`, show the US 11.4 recognizer outcome per phone ("expected TH, heard S"), only when US 11.4 was evaluated. Wording follows the existing hedged style ("may have sounded like").
+  - **Sensitivity slider** from US 11.2 (if not already done there).
+  - **Alignment / wrong-sentence warnings** from US 11.4 D–E, only if adopted by their rules.
+  - Tests: API test for `compare=baseline` with fakes; front-end tests for the new components; extend the Playwright smoke test.
+  - Tag `demo-v1.1` once green.
+- **Deliverable:** updated app, `docs/us91_frontend.md` and `us91_backend.md` sections for the new features, tag `demo-v1.1`.
+
+---
+
+## Sprint 11.8 — Test-Time Speaker Normalisation for Child/Teen Speech (could; Thu Dec 3)
+
+**US 11.8** — As the researcher, I want to try the inverse of the failed Sprint 8 augmentation (normalise child speech at test time instead of making adult speech child-like), so that the child/teen negative result is tested from one more direction.
+- Tasks:
+  - Implement a frequency-warping (VTLN-style) or formant-shift transform applied to child/teen recordings before the encoder, using the Sprint 8 augmentation code in reverse.
+  - **Rule fixed now:** choose the warp factor from {0.85, 0.90, 0.95} on validation child/teen speakers only, by `phone_mispron_t1.0` macro-F1; adopt only if the validation gap shrinks by ≥ 0.02 with no adult change. One test run if adopted.
+  - Constraint to state: it needs the speaker's age group at inference, which the app does not ask for. This is an analysis, not a served feature.
+- **Deliverable:** `results/tables/s11/us118_*.csv`, a casebook case 6 addendum (outcome either way).
+
+---
+
+## Sprint 11.9 — Freeze v2, Documentation and Submission Package (Sat Dec 5)
+
+**US 11.9** — As a grader, I want one consistent, reproducible repository with the new results, so that every number in the video traces back to code and a source table.
+- Tasks:
+  - Extend `report_final` / `report_final_extra` for tables T7–T10 and figures F8–F10. Register every new number in `numbers.json`; `python -m src.evaluation.audit_numbers` must exit 0.
+  - Update `docs/weakness_fix_casebook.tmpl.md` (cases 1, 6, 7, 8, new 9) and re-render it. Update the README headline findings, results table (add PCC column and the GOPT row), "The demo" section and the status line. Update `docs/methodology.md` (families H4–H7, new rules), `docs/REPRODUCE.md` (claim → command rows for every Sprint 11 claim), and `docs/model_card.md` (recognizer licence, new limits, served-model change if any).
+  - Repo tidy: move `run_*.sh` from the root to `scripts/lab/` and fix references, and make sure `s8_*.out`, `.DS_Store`, `wandb/` and `dist/` are untracked or excluded.
+  - Full `pytest -q` and the Playwright smoke test green. Tag `results-freeze-v2`, merge `sprint11` into `main`.
+  - Build the zip with `bash scripts/make_submission_zip.sh --verify`. Confirm it has no audio (including the planted reads), no weights, is under the size limit and that the audit passes inside the unzipped copy. If the served checkpoint changed, upload it to Drive and update the link and sha256 in the README, REPRODUCE and the model card.
+- **Deliverable:** tag `results-freeze-v2`, verified zip, updated docs.
+
+---
+
+## Sprint 11.10 — Final Video (Sun Dec 6 – Tue Dec 8)
+
+**US 11.10** — As a classmate watching the video, I want a 10–15 minute talk with a live demo that shows the findings, including where the system breaks, so that I understand the problem, the result and its limits.
+- Tasks:
+  - Revise `presentation_script.txt` and the slides, keeping the existing 16-slide arc and the 1/3–1/2 qualitative split:
+    - slide 3 (Demo A): planted read with the "heard as" display and the slider;
+    - slide 4 (real learners): held-out replay at the new operating point, before/after;
+    - slide 5–6 (failures): add the recognizer's alignment / wrong-sentence check result, whatever it was;
+    - slide 9 (method): context head and recognizer channel in the diagram;
+    - slide 12: add F8 (external benchmark);
+    - new slide after 13: word/phone fixes (F9/F10), including any negative results;
+    - slide 15: update what worked / what did not / what is next.
+  - Every on-screen number from `numbers.json`; re-time the script to 13–14 min.
+  - Record the demo segments first (Mon Dec 7 morning), with the live app, real microphone, at least one input made up on the spot, and the baseline side by side. Keep a pre-recorded fallback take for each segment.
+  - Record narration, edit, upload to YouTube (unlisted), and check the link in a private window.
+  - Post by **Tue Dec 8, 6 pm**: link, slides (PDF + PPTX), zip, and a 2–3 sentence summary.
+- **Deliverable:** posted submission. Dec 9 is buffer only.
+
+---
+
+## Sprint 11.11 — Peer Reviews (Wed Dec 10 – Sat Dec 12)
+
+**US 11.11** — As a classmate, I want three specific, kind reviews, so that the 10 peer-review points are earned and the feedback is useful.
+- Tasks: watch each assigned video in full; reply with one thing done well, one technical question or suggestion, one clarity suggestion; about 45 minutes each; done by Sat Dec 12, 11:59 pm.
+- **Deliverable:** three posted reviews.
+
+---
+
+## Calendar
+
+| day | work | gate |
+| --- | --- | --- |
+| Sun Nov 29 | US 11.0 (smoke job on the lab, planted reads copied), US 11.1 | Compute log filled; T7 verified against the paper |
+| Mon Nov 30 | Validation predictions; US 11.3 selection, then US 11.2; start US 11.4 code | Operating points selected on validation |
+| Tue Dec 1 | US 11.2 slider; US 11.4 A–C; US 11.5/11.6 code + unit tests; GOP precompute | **G1:** training jobs submitted by 11 pm |
+| Wed Dec 2 | US 11.4 D–E; US 11.7 baseline compare; jobs running | — |
+| Thu Dec 3 | US 11.7 finished; US 11.8 if time; validation screen of 11.5/11.6 | **G2:** selection made by 6 pm; seeds 1–2 started if needed |
+| Fri Dec 4 | Test evaluation of the selected variant(s); parity check | **Hard stop 6 pm** for anything not tested |
+| Sat Dec 5 | US 11.9 | **G3:** audit passes, `results-freeze-v2` tagged |
+| Sun Dec 6 | Slides and script | Script timed at 13–14 min |
+| Mon Dec 7 | Record demo + narration | All segments recorded with fallbacks |
+| Tue Dec 8 | Edit, upload, post by 6 pm | Link opens in a private window |
+| Wed Dec 9 | Buffer | Deadline 11:59 pm |
+| Dec 10–12 | US 11.11 | Reviews posted |
+
+## Risks
+
+| risk | mitigation |
+| --- | --- |
+| Training slower than expected on the 5090 | US 11.0 measures first; the seed-0 screening rule; the Fri Dec 4 hard stop |
+| IPA → ARPAbet mapping loses phones | Unit-tested map; unmapped symbols counted and reported |
+| Recognizer under-reports accented errors | Reported as a finding (Evaluation C); the fusion rule decides serving, not hope |
+| New served model breaks the demo | Serving parity check; `demo-v1.0` stays tagged as a fallback; record fallback takes |
+| Validation (19 speakers) cannot rank variants (as in case 4) | Rules require margins (≥ 0.01 PCC, ≥ 0.05 slope); a failed rule is a reported result |
+| Multiple new families inflate false positives | Each family declared here and Holm-corrected; exploratory results labelled as such |
+| Late changes break the numbers audit | No new number enters slides unless it is in `numbers.json`; G3 before recording |
+
+## Comparison families declared in this sprint
+
+| family | comparison | size | story |
+| --- | --- | --- | --- |
+| H4 | new vs current operating point (phone flag, word band) | 2 | 11.2 |
+| H5 | calibrated vs uncalibrated (word, phone) | 2 | 11.3 |
+| H6 | late fusion vs MT-GN15, `phone_mispron_t1.0` | 1 | 11.4 |
+| H7 | selected context / CCC variant(s) vs MT-GN15 on 7 heads | 7 × variants tested | 11.5, 11.6 |
+
+## Compute log
+
+*(US 11.0. The smoke rows are filled in from `logs/s11_smoke_summary.txt` after the lab run.)*
+
+| job | GPU | s/epoch | epochs | peak memory | wall time | notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| smoke MT-GN15, one job, 3 epochs (`scripts/lab/s11_smoke.sh`) | RTX 5090 | | 3 | | | **not run yet** |
+| smoke MT-GN15, two jobs at once, 3 epochs | RTX 5090 | | 3 | | | **not run yet** |
+
+Test baseline, Sun Nov 29, branch `sprint11`, taken after US 11.1 (the only Sprint 11 code so far):
+
+| environment | result |
+| --- | --- |
+| cloud workspace (Python 3.10, numpy 2.2.6, pandas 2.3.3, scipy 1.15.3, scikit-learn 1.7.2, pytest 9.1.1, fastapi, soundfile; **no torch, no librosa**) | 314 passed, 76 skipped (tests that need torch, the aligner or the weights), 1 collection error: `tests/test_baseline.py` imports `librosa`. This run already includes the 12 new US 11.1 tests and the extended audit test, which all pass; the 76 skips and the one error are environment limits, not failures |
+| Mac conda environment (`pytest -q`, the full suite) | **not run yet** (you) |

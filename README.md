@@ -29,6 +29,24 @@ Test-set values for the best model at each stage. B = MFCC baseline, F = frozen 
 
 Every number in this table, the casebook and the evaluation documents is read from a source table by `results/final/numbers.json` and re-checked by an independent script (`docs/numbers_audit.md`).
 
+### Comparison with published results
+
+The closest published system is GOPT (Gong et al., ICASSP 2022, [paper](https://arxiv.org/abs/2205.03432)), a transformer over alignment-based pronunciation features that also scores several aspects at several levels at once. Both are evaluated on the official SpeechOcean762 test split: the paper's 2,500 utterances, 15,967 words and 47,369 phones are the same items this project scores (checked in `results/final/tables/t7_external_compare.csv`). Only the paper's Librispeech row is used; its other rows use a proprietary acoustic model that the paper says cannot be compared directly. The published values were read from the paper's Table 1 on 2026-11-29, and `results/tables/external/gopt_published.csv` keeps the verbatim row.
+
+| Task | Metric | This model (MT-GN15), 95% interval | GOPT, mean ± SD over 5 seeds | Verdict |
+| --- | --- | --- | --- | --- |
+| Sentence accuracy | PCC | 0.729 [0.664, 0.773] | 0.714 ± 0.004 | not distinguishable |
+| Sentence fluency | PCC | 0.788 [0.712, 0.845] | 0.753 ± 0.008 | not distinguishable |
+| Sentence prosody | PCC | 0.778 [0.704, 0.836] | 0.760 ± 0.006 | not distinguishable |
+| Sentence total | PCC | 0.739 [0.672, 0.792] | 0.742 ± 0.005 | not distinguishable |
+| Word accuracy | PCC | 0.462 [0.390, 0.513] | 0.533 ± 0.004 | GOPT better |
+| Phone score | PCC | 0.563 [0.510, 0.607] | 0.612 ± 0.003 | GOPT better |
+| Phone score | MSE (lower is better) | 0.093 [0.064, 0.122] | 0.085 ± 0.001 | not distinguishable |
+
+- **Sentence level:** not distinguishable from GOPT. The point estimates are higher on accuracy, fluency and prosody and slightly lower on the total, all inside our interval. The MFCC baseline already reaches 0.747 on sentence fluency, close to GOPT's 0.753, so the sentence scores are not where the systems differ most.
+- **Word and phone level:** GOPT is clearly ahead (word accuracy 0.462 against 0.533, phone score 0.563 against 0.612). On phone-score MSE the two are not distinguishable, so the phone-level gap shows up in correlation, not clearly in squared error.
+- **How to read it:** the comparison is conservative and unpaired. GOPT's predictions are not available, so no paired test is possible; our interval reflects the finite set of test speakers, GOPT's spread reflects five training seeds, and our predictions are a 3-seed average. A verdict of "not distinguishable" is not a claim of equal performance. The rule is in `src/evaluation/report_external.py`; the figure is `results/final/figures/f8_external.png`.
+
 ## The demo
 
 A FastAPI backend and a React front end. You pick one of 16 fixed sentences, record yourself, and get sentence scores, a word timeline and phone-level flags. Word and phone feedback needs a live forced alignment (Montreal Forced Aligner), so recordings that do not match the sentence are rejected instead of scored. Scores are estimates, not a grade, and the interface says so.

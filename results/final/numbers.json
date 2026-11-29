@@ -6711,6 +6711,1416 @@
    "evidence": "| per-group thresholds | 0.310 | 0.442 | +0.012 [-0.000, +0.022] | 0.132 |",
    "precision": 3,
    "kind": "prose (not recomputed)"
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.B.value",
+   "value": 0.617,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "B"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.B.lo",
+   "value": 0.524,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "B"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.B.hi",
+   "value": 0.69,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "B"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.F.value",
+   "value": 0.691,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "F"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.F.lo",
+   "value": 0.611,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "F"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.F.hi",
+   "value": 0.745,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "F"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.FT-base.value",
+   "value": 0.725,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "FT-base"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.FT-base.lo",
+   "value": 0.658,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "FT-base"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.FT-base.hi",
+   "value": 0.772,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "FT-base"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.MT-GN15.value",
+   "value": 0.729,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "MT-GN15"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.MT-GN15.lo",
+   "value": 0.664,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "MT-GN15"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.MT-GN15.hi",
+   "value": 0.773,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "MT-GN15"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.GOPT (Librispeech).value",
+   "value": 0.714,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.GOPT (Librispeech).lo",
+   "value": 0.71,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_accuracy.GOPT (Librispeech).hi",
+   "value": 0.718,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_accuracy",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.B.value",
+   "value": 0.747,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "B"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.B.lo",
+   "value": 0.679,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "B"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.B.hi",
+   "value": 0.802,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "B"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.F.value",
+   "value": 0.767,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "F"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.F.lo",
+   "value": 0.686,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "F"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.F.hi",
+   "value": 0.825,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "F"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.FT-base.value",
+   "value": 0.794,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "FT-base"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.FT-base.lo",
+   "value": 0.722,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "FT-base"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.FT-base.hi",
+   "value": 0.849,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "FT-base"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.MT-GN15.value",
+   "value": 0.788,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "MT-GN15"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.MT-GN15.lo",
+   "value": 0.712,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "MT-GN15"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.MT-GN15.hi",
+   "value": 0.845,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "MT-GN15"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.GOPT (Librispeech).value",
+   "value": 0.753,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.GOPT (Librispeech).lo",
+   "value": 0.745,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_fluency.GOPT (Librispeech).hi",
+   "value": 0.761,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_fluency",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.B.value",
+   "value": 0.728,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "B"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.B.lo",
+   "value": 0.657,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "B"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.B.hi",
+   "value": 0.788,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "B"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.F.value",
+   "value": 0.78,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "F"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.F.lo",
+   "value": 0.708,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "F"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.F.hi",
+   "value": 0.835,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "F"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.FT-base.value",
+   "value": 0.791,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "FT-base"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.FT-base.lo",
+   "value": 0.723,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "FT-base"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.FT-base.hi",
+   "value": 0.844,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "FT-base"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.MT-GN15.value",
+   "value": 0.778,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "MT-GN15"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.MT-GN15.lo",
+   "value": 0.704,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "MT-GN15"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.MT-GN15.hi",
+   "value": 0.836,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "MT-GN15"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.GOPT (Librispeech).value",
+   "value": 0.76,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.GOPT (Librispeech).lo",
+   "value": 0.754,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_prosodic.GOPT (Librispeech).hi",
+   "value": 0.766,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_prosodic",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.B.value",
+   "value": 0.651,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "B"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.B.lo",
+   "value": 0.572,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "B"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.B.hi",
+   "value": 0.718,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "B"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.F.value",
+   "value": 0.696,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "F"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.F.lo",
+   "value": 0.613,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "F"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.F.hi",
+   "value": 0.765,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "F"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.FT-base.value",
+   "value": 0.732,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "FT-base"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.FT-base.lo",
+   "value": 0.662,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "FT-base"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.FT-base.hi",
+   "value": 0.788,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "FT-base"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.MT-GN15.value",
+   "value": 0.739,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "MT-GN15"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.MT-GN15.lo",
+   "value": 0.672,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "MT-GN15"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.MT-GN15.hi",
+   "value": 0.792,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "MT-GN15"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.GOPT (Librispeech).value",
+   "value": 0.742,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.GOPT (Librispeech).lo",
+   "value": 0.737,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.sent_total.GOPT (Librispeech).hi",
+   "value": 0.747,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "sent_total",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.B.value",
+   "value": 0.343,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "B"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.B.lo",
+   "value": 0.278,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "B"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.B.hi",
+   "value": 0.392,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "B"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.F.value",
+   "value": 0.415,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "F"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.F.lo",
+   "value": 0.347,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "F"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.F.hi",
+   "value": 0.463,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "F"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.FT-base.value",
+   "value": 0.477,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "FT-base"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.FT-base.lo",
+   "value": 0.409,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "FT-base"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.FT-base.hi",
+   "value": 0.528,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "FT-base"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.MT-GN15.value",
+   "value": 0.462,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "MT-GN15"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.MT-GN15.lo",
+   "value": 0.39,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "MT-GN15"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.MT-GN15.hi",
+   "value": 0.513,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "MT-GN15"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.GOPT (Librispeech).value",
+   "value": 0.533,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.GOPT (Librispeech).lo",
+   "value": 0.529,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.word_accuracy.GOPT (Librispeech).hi",
+   "value": 0.537,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "word_accuracy",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.B.value",
+   "value": 0.307,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "B"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.B.lo",
+   "value": 0.264,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "B"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.B.hi",
+   "value": 0.344,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "B"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.F.value",
+   "value": 0.533,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "F"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.F.lo",
+   "value": 0.483,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "F"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.F.hi",
+   "value": 0.573,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "F"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.FT-base.value",
+   "value": 0.567,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "FT-base"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.FT-base.lo",
+   "value": 0.52,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "FT-base"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.FT-base.hi",
+   "value": 0.61,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "FT-base"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.MT-GN15.value",
+   "value": 0.563,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "MT-GN15"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.MT-GN15.lo",
+   "value": 0.51,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "MT-GN15"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.MT-GN15.hi",
+   "value": 0.607,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "MT-GN15"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.GOPT (Librispeech).value",
+   "value": 0.612,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "value",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.GOPT (Librispeech).lo",
+   "value": 0.609,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.pcc.phone_score.GOPT (Librispeech).hi",
+   "value": 0.615,
+   "source": "results/final/tables/t7_external.csv",
+   "where": {
+    "task": "phone_score",
+    "system": "GOPT (Librispeech)"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_accuracy.ours",
+   "value": 0.729,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_accuracy"
+   },
+   "column": "ours",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_accuracy.ours_lo",
+   "value": 0.664,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_accuracy"
+   },
+   "column": "ours_lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_accuracy.ours_hi",
+   "value": 0.773,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_accuracy"
+   },
+   "column": "ours_hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_accuracy.gopt",
+   "value": 0.714,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_accuracy"
+   },
+   "column": "gopt",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_accuracy.gopt_sd",
+   "value": 0.004,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_accuracy"
+   },
+   "column": "gopt_sd",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_accuracy.diff",
+   "value": 0.015,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_accuracy"
+   },
+   "column": "diff",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_fluency.ours",
+   "value": 0.788,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_fluency"
+   },
+   "column": "ours",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_fluency.ours_lo",
+   "value": 0.712,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_fluency"
+   },
+   "column": "ours_lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_fluency.ours_hi",
+   "value": 0.845,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_fluency"
+   },
+   "column": "ours_hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_fluency.gopt",
+   "value": 0.753,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_fluency"
+   },
+   "column": "gopt",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_fluency.gopt_sd",
+   "value": 0.008,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_fluency"
+   },
+   "column": "gopt_sd",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_fluency.diff",
+   "value": 0.035,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_fluency"
+   },
+   "column": "diff",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_prosodic.ours",
+   "value": 0.778,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_prosodic"
+   },
+   "column": "ours",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_prosodic.ours_lo",
+   "value": 0.704,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_prosodic"
+   },
+   "column": "ours_lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_prosodic.ours_hi",
+   "value": 0.836,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_prosodic"
+   },
+   "column": "ours_hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_prosodic.gopt",
+   "value": 0.76,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_prosodic"
+   },
+   "column": "gopt",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_prosodic.gopt_sd",
+   "value": 0.006,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_prosodic"
+   },
+   "column": "gopt_sd",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_prosodic.diff",
+   "value": 0.018,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_prosodic"
+   },
+   "column": "diff",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_total.ours",
+   "value": 0.739,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_total"
+   },
+   "column": "ours",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_total.ours_lo",
+   "value": 0.672,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_total"
+   },
+   "column": "ours_lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_total.ours_hi",
+   "value": 0.792,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_total"
+   },
+   "column": "ours_hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_total.gopt",
+   "value": 0.742,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_total"
+   },
+   "column": "gopt",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_total.gopt_sd",
+   "value": 0.005,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_total"
+   },
+   "column": "gopt_sd",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.sent_total.diff",
+   "value": -0.003,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "sent_total"
+   },
+   "column": "diff",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.word_accuracy.ours",
+   "value": 0.462,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "word_accuracy"
+   },
+   "column": "ours",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.word_accuracy.ours_lo",
+   "value": 0.39,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "word_accuracy"
+   },
+   "column": "ours_lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.word_accuracy.ours_hi",
+   "value": 0.513,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "word_accuracy"
+   },
+   "column": "ours_hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.word_accuracy.gopt",
+   "value": 0.533,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "word_accuracy"
+   },
+   "column": "gopt",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.word_accuracy.gopt_sd",
+   "value": 0.004,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "word_accuracy"
+   },
+   "column": "gopt_sd",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.word_accuracy.diff",
+   "value": -0.071,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "word_accuracy"
+   },
+   "column": "diff",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.phone_score.ours",
+   "value": 0.563,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "phone_score"
+   },
+   "column": "ours",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.phone_score.ours_lo",
+   "value": 0.51,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "phone_score"
+   },
+   "column": "ours_lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.phone_score.ours_hi",
+   "value": 0.607,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "phone_score"
+   },
+   "column": "ours_hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.phone_score.gopt",
+   "value": 0.612,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "phone_score"
+   },
+   "column": "gopt",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.phone_score.gopt_sd",
+   "value": 0.003,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "phone_score"
+   },
+   "column": "gopt_sd",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.phone_score.diff",
+   "value": -0.049,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "phone_score"
+   },
+   "column": "diff",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.phone_score_mse.ours",
+   "value": 0.093,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "phone_score_mse"
+   },
+   "column": "ours",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.phone_score_mse.ours_lo",
+   "value": 0.064,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "phone_score_mse"
+   },
+   "column": "ours_lo",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.phone_score_mse.ours_hi",
+   "value": 0.122,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "phone_score_mse"
+   },
+   "column": "ours_hi",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.phone_score_mse.gopt",
+   "value": 0.085,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "phone_score_mse"
+   },
+   "column": "gopt",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.phone_score_mse.gopt_sd",
+   "value": 0.001,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "phone_score_mse"
+   },
+   "column": "gopt_sd",
+   "precision": 3
+  },
+  {
+   "key": "ext.cmp.phone_score_mse.diff",
+   "value": 0.008,
+   "source": "results/final/tables/t7_external_compare.csv",
+   "where": {
+    "task": "phone_score_mse"
+   },
+   "column": "diff",
+   "precision": 3
   }
  ]
 }
