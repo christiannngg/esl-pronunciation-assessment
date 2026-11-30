@@ -1,0 +1,38 @@
+{
+  "rule": {
+    "pcc_gain": 0.01,
+    "max_rel_worse": 0.02
+  },
+  "variants": {
+    "ctxgop_wp": {
+      "eligible": true,
+      "pcc_gain": {
+        "word_accuracy": 0.07835498800191493,
+        "phone_score": 0.005758405820816326
+      },
+      "summed_gain": 0.08411339382273125,
+      "heads_that_pass_gain": [
+        "word_accuracy"
+      ],
+      "heads_worse_than_2pct": {},
+      "n_seeds": 3
+    },
+    "wp": {
+      "eligible": false,
+      "pcc_gain": {
+        "word_accuracy": 0.012695335626471571,
+        "phone_score": -0.007548207717308464
+      },
+      "summed_gain": 0.005147127909163107,
+      "heads_that_pass_gain": [
+        "word_accuracy"
+      ],
+      "heads_worse_than_2pct": {
+        "phone_mispron_t1.0": 0.031741902793928745
+      },
+      "n_seeds": 3
+    }
+  },
+  "selected": "ctxgop_wp",
+  "test_run": true
+}

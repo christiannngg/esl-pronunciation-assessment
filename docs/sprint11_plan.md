@@ -237,6 +237,21 @@ Fusion adopted by the rule (leave-one-speaker-out validation macro-F1 +0.0316 ov
 - *Rule (same thresholds as above, fixed now):* `ctxgop_wp` is eligible if `word_accuracy` or `phone_score` validation PCC rises by at least 0.01 over MT-GN15 (same seeds) and none of the three heads has more than 2 % higher validation error. The sentence heads are MT-GN15's, so they cannot get worse. If not eligible: no test run, reported as a second negative result.
 - *If eligible:* one test evaluation of the composite (3 seeds, paired speaker bootstrap against MT-GN15 on the three heads, family H7 with Holm over the heads tested in US 11.5 and 11.6), then a serving decision that weighs the second encoder's latency and memory (US 11.7). The 0.01 and 2 % thresholds and the single test look are unchanged; what is new is that the winning candidate was proposed after the first screen, so its validation gain is reported with that caveat.
 
+**US 11.5 post-hoc screen result (Sun Nov 29, job on `cbu-5090-right`; `results/tables/s11/us115_wp_val_screen.csv`, `us115_wp_decision.json`).** Validation, 3 seeds, against MT-GN15:
+
+| variant | word PCC (0.496) | phone PCC (0.563) | head errors | eligible |
+| --- | --- | --- | --- | --- |
+| `ctxgop_wp` | 0.574 (+0.078) | 0.569 (+0.006) | word RMSE -6.1 %, phone RMSE -0.3 %, mispronunciation 1 - F1 -2.1 % | **yes** |
+| `wp` (ablation, no context, no GOP) | 0.508 (+0.013) | 0.556 (-0.008) | mispronunciation 1 - F1 **+3.2 %** | no |
+
+`ctxgop_wp` passes by the word head alone (phone PCC +0.006 is below the 0.01 bar). The ablation shows that dropping the sentence heads on its own gives little (+0.013 word PCC) and costs the mispronunciation head; nearly all of the gain needs the context head with the recognizer features.
+
+**US 11.5 test rules (Sun Nov 29, written before the test predictions of `ctxgop_wp` were read).** One test evaluation, `src/evaluation/s11_ctx_test.py`, refuses to run twice (`--force` is a deliberate second look and would be reported as such). The test predictions already sit in the job files (every job writes them); this is the first time they are read.
+- *System compared:* the composite (word / phone heads of `s11_ctxgop_wp`, sentence heads of MT-GN15 unchanged, so those four are identical to MT-GN15 by construction and are not tested) against MT-GN15, seeds 0 to 2 averaged per row as in every earlier table, the same validation-chosen decision rule for the classifier (`build_system`), the same rows and speakers.
+- *Primary metric of H7:* PCC for the regression heads (the metric of the GOPT comparison and of the eligibility rule), macro-F1 for `phone_mispron_t1.0`; RMSE is reported with its own paired interval as secondary. Paired speaker bootstrap, 2,000 resamples, the project bootstrap seed, 95 % percentile interval and two-sided p.
+- *Family:* H7 has 7 tests per variant tested; the four sentence heads are identical, so only three tests are run, and Holm is applied with the registered family size of 7 (the four untested heads count as p = 1), which is conservative. A variant tested in US 11.6 enlarges the family to 7 per variant.
+- *Reading rule:* a head improves if its interval excludes 0 in the good direction and Holm-adjusted p < 0.05; "no significant change" otherwise. Nothing selects on test: the composite is **served only if** word PCC improves by that criterion, no tested head is significantly worse, the parity check passes and the latency and memory of the second encoder are acceptable (US 11.7).
+
 ---
 
 ## Sprint 11.6 — Correlation Loss Against Compression (runs with 11.5, GPU)
