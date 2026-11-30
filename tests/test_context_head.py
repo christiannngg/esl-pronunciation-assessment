@@ -325,3 +325,12 @@ def _gop_with_ids(meta, tables, fill_rows, ids):
 
 
 _REAL_GOP = CH.gop_extras
+
+
+def test_word_phone_only_group_with_context_runs_and_screen_reads_it(world_w):
+    pytest.importorskip("torch")
+    md = mt.MTData([_task(n) for n in ("word_accuracy", "phone_score", "phone_mispron_t1.0")], False, split_csv=world_w / "speakers.csv")
+    cfg = _cfg(world_w, False)
+    mt.run_group("so762", md, {"load": lambda m: (_tiny_encoder(0), False)}, cfg, "wp", 0, 0, "cpu", log=lambda *a: None)
+    from src.evaluation import s11_ctx_screen as S
+    assert S.seeds_of(mt.job_file(cfg, "wp", "word_accuracy", 0, 0).parents[3], "wp", S.WP_HEADS) == {0}

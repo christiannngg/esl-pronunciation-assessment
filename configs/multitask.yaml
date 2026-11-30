@@ -156,6 +156,14 @@ variants:
     train: {loss: {weights: {phone_mispron_t1.0: 3.0}}}
   word_phone:                                                                 # the word / phone block only (no sentence heads); added after the first diagnosis
     groups: {so762: {tasks: [word_accuracy, phone_score, phone_mispron_t1.0]}}
+  # ---- US 11.5 post-hoc candidate (decided after the validation screen of `ctx` / `ctxgop`; docs/sprint11_plan.md): word / phone block only, the sentence heads stay MT-GN15 ----
+  wp:                                                                         # ablation: the word / phone block with GradNorm alpha 1.5 and NO context head (separates "no sentence heads" from "context + GOP")
+    groups: {so762: {tasks: [word_accuracy, phone_score, phone_mispron_t1.0]}}
+    train: {loss: {scheme: gradnorm, alpha: 1.5}}
+  ctxgop_wp:                                                                  # the candidate: `ctxgop` on the three word / phone heads only
+    groups: {so762: {tasks: [word_accuracy, phone_score, phone_mispron_t1.0]}}
+    train: {loss: {scheme: gradnorm, alpha: 1.5}}
+    model: {ctx: {d: 256, layers: 2, heads: 4, dropout: 0.1, max_len: 160, gop: true}}
   # ---- US 8.3 fix candidates (see the s8 block above) ----
   s8_f0:     {train: {loss: {scheme: gradnorm, alpha: 1.5}}}
   s8_f1_s05: {train: {loss: {scheme: gradnorm, alpha: 1.5}, fix: {weights: {strength: 0.5}}}}

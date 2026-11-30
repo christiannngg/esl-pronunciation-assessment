@@ -6,6 +6,7 @@
 Rule (validation only; the test split is never read here):
   * metric per head = the job's own validation error (RMSE for the six regression heads, 1 - macro-F1 for phone_mispron_t1.0); target heads also get validation PCC;
   * seeds: the seeds that exist for BOTH the variant and MT-GN15 (the 3-seed mean when all three ran); per-seed rows are written too;
+  * ``--heads wp`` (post-hoc candidate `ctxgop_wp`, trained without the sentence heads that are served from MT-GN15 unchanged): the same rule over the three word / phone heads only;
   * a variant is ELIGIBLE if word_accuracy PCC or phone_score PCC rises by >= 0.01 over MT-GN15 AND no head's error is more than 2 % (relative) above MT-GN15's;
   * among eligible variants the larger summed PCC gain on the two target heads wins; if none is eligible there is no test run.
 Tags: reference `mt63_gradnorm_a15` (MT-GN15, US 6.3); variants `s11_<variant>`.
@@ -26,6 +27,7 @@ OUT = REPO / "results" / "tables" / "s11"
 REF_TAG = "mt63_gradnorm_a15"
 HEADS = ["sent_accuracy", "sent_fluency", "sent_prosodic", "sent_total", "word_accuracy", "phone_score", "phone_mispron_t1.0"]
 TARGETS = {"word_accuracy": ("so762_word", "y_word_accuracy"), "phone_score": ("so762_phone", "y_phone_score")}
+WP_HEADS = ["word_accuracy", "phone_score", "phone_mispron_t1.0"]         # the post-hoc word / phone-only candidate (sentence heads stay MT-GN15)
 PCC_GAIN, MAX_REL_WORSE = 0.01, 0.02
 
 
@@ -44,9 +46,9 @@ def load_seed(root: Path, tag: str, head: str, seed: int):
     return np.load(f, allow_pickle=True) if f.exists() else None
 
 
-def seeds_of(root: Path, tag: str) -> set[int]:
+def seeds_of(root: Path, tag: str, heads: list[str] | None = None) -> set[int]:
     out = None
-    for h in HEADS:
+    for h in heads or HEADS:
         s = {int(p.stem[4:]) for p in (root / tag / h / "fold0").glob("seed*.npz")}
         out = s if out is None else out & s
     return out or set()
@@ -65,13 +67,14 @@ def head_metrics(root: Path, tag: str, head: str, seed: int, y_all: dict) -> dic
     return m
 
 
-def screen(root: Path, ref_tag: str, variants: list[str], y_all: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
+def screen(root: Path, ref_tag: str, variants: list[str], y_all: dict, heads: list[str] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """-> (per-seed table, per variant x head table of means over the common seeds)."""
     per_seed, summ = [], []
     for v in variants:
         tag = f"s11_{v}"
-        seeds = sorted(seeds_of(root, ref_tag) & seeds_of(root, tag))
-        for h in HEADS:
+        hs = heads or HEADS
+        seeds = sorted(seeds_of(root, ref_tag, hs) & seeds_of(root, tag, hs))
+        for h in hs:
             ref = [head_metrics(root, ref_tag, h, s, y_all) for s in seeds]
             var = [head_metrics(root, tag, h, s, y_all) for s in seeds]
             for s, r, x in zip(seeds, ref, var):
@@ -116,9 +119,10 @@ def main(argv=None) -> None:
     ap.add_argument("--ref-tag", default=REF_TAG)
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--stem", default="us115")
+    ap.add_argument("--heads", choices=["all", "wp"], default="all", help="wp = only the word / phone heads (post-hoc candidate trained without sentence heads)")
     a = ap.parse_args(argv)
     y_all = {h: labels(*TARGETS[h]) for h in TARGETS}
-    per_seed, summ = screen(Path(a.root), a.ref_tag, a.variants, y_all)
+    per_seed, summ = screen(Path(a.root), a.ref_tag, a.variants, y_all, WP_HEADS if a.heads == "wp" else None)
     dec = decide(summ, a.variants)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

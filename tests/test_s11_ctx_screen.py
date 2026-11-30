@@ -93,3 +93,14 @@ def test_two_eligible_variants_pick_the_larger_summed_gain(tmp_path):
             _write(tmp_path, "s11_ctxgop", h, s, float(ref["val_score"]), pred=noisy)
     d = S.decide(S.screen(tmp_path, S.REF_TAG, ["ctx", "ctxgop"], y)[1], ["ctx", "ctxgop"])
     assert d["variants"]["ctx"]["eligible"] and d["variants"]["ctxgop"]["eligible"] and d["selected"] == "ctx"
+
+
+def test_wp_mode_screens_only_the_three_word_phone_heads(tmp_path):
+    y = _world(tmp_path, BASE, BASE, np.array([0., 1, 2, 3, 4]), np.array([4., 3, 2, 1, 0]))
+    import shutil
+    for h in S.HEADS:                                                                 # a variant that only has the word / phone heads
+        if h not in S.WP_HEADS:
+            shutil.rmtree(tmp_path / "s11_ctx" / h)
+    assert S.seeds_of(tmp_path, "s11_ctx") == set() and S.seeds_of(tmp_path, "s11_ctx", S.WP_HEADS) == {0, 1}
+    _, summ = S.screen(tmp_path, S.REF_TAG, ["ctx"], y, S.WP_HEADS)
+    assert set(summ["head"]) == set(S.WP_HEADS) and S.decide(summ, ["ctx"])["selected"] == "ctx"
