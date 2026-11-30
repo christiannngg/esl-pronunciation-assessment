@@ -252,6 +252,21 @@ Fusion adopted by the rule (leave-one-speaker-out validation macro-F1 +0.0316 ov
 - *Family:* H7 has 7 tests per variant tested; the four sentence heads are identical, so only three tests are run, and Holm is applied with the registered family size of 7 (the four untested heads count as p = 1), which is conservative. A variant tested in US 11.6 enlarges the family to 7 per variant.
 - *Reading rule:* a head improves if its interval excludes 0 in the good direction and Holm-adjusted p < 0.05; "no significant change" otherwise. Nothing selects on test: the composite is **served only if** word PCC improves by that criterion, no tested head is significantly worse, the parity check passes and the latency and memory of the second encoder are acceptable (US 11.7).
 
+**US 11.5 test result (Sun Nov 29, run once on the Mac, `results/tables/s11/us115_test.csv`, `us115_test.json`, 2,000 paired speaker resamples, 3 seeds averaged; composite = `ctxgop_wp` word / phone heads + MT-GN15 sentence heads).**
+
+| head | metric | MT-GN15 | composite | delta [95 % interval] | p (Holm over 7) | reading |
+| --- | --- | --- | --- | --- | --- | --- |
+| word_accuracy | PCC | 0.4615 | 0.5750 | **+0.1135 [+0.0863, +0.1412]** | < 1/2000 (< 0.004) | better |
+| phone_score | PCC | 0.5628 | 0.5832 | +0.0204 [-0.0003, +0.0404] | 0.275 | no significant change |
+| phone_mispron_t1.0 | macro-F1 | 0.6807 | 0.7169 | **+0.0362 [+0.0168, +0.0567]** | < 1/2000 (< 0.004) | better |
+
+Word RMSE 1.607 to 1.476 (delta -0.131 [-0.172, -0.090]); phone RMSE 0.305 to 0.299 (-0.006 [-0.011, -0.0004], raw p 0.035, not significant after Holm). The four sentence heads are MT-GN15's own. Reading: the word-level gain is large and clear; its point estimate (0.575) is above GOPT's published 0.533, but the composite's own interval is not yet in the benchmark table, so "above GOPT" is not claimed until it is (US 11.1 update). The phone-score gain is small and its interval touches 0. The mispronunciation macro-F1 here (0.681 to 0.717) is the 3-seed average with the validation-chosen decision rule, so it is not comparable with the seed-0 numbers of US 11.4 (0.654 to 0.666). The gain uses the recognizer features, so it is not independent of the US 11.4 fusion: the two are alternative ways of using the same recognizer. Whether this is served depends on US 11.7: the composite needs the second encoder and the recognizer (about 1.2 GB) at inference, so latency and memory are measured first.
+
+**US 11.6 design and rules (Sun Nov 29, written before any variant was trained).** Code: `ccc_loss` and the `train.ccc` hook in `src/models/multitask.py` (L = MSE + 0.5 (1 - CCC) on `word_accuracy` and `phone_score`, CCC on the train-standardised scale over each batch's rows; one lambda only, stated as a limitation), variants `ccc` (MT-GN15 recipe, seven heads; the plan's `base+ccc`, since plain `ctx` was not eligible) and `ctxgop_wp_ccc` (the post-hoc composite recipe plus CCC), `src/evaluation/s11_ccc_screen.py`, `scripts/lab/s11_us116.sh`, 3 + 4 tests (run here with torch).
+- *Matched references* (same architecture and seeds, only the CCC term differs): `ccc` against `mt63_gradnorm_a15`; `ctxgop_wp_ccc` against `s11_ctxgop_wp`.
+- *Rule (as planned, made executable):* eligible if the validation slope (cov(y, p) / var(y)) rises by at least 0.05 on **both** target heads and each head's validation RMSE rises by no more than 3 % (relative). Both candidates eligible: the larger summed slope gain wins. PCC and the other heads are reported, not used. Not eligible: no test run, a reported negative result.
+- *Test (if eligible):* once, against the matched reference and against the served MT-GN15, slope, lowest-bin bias, RMSE, PCC, low-word recall at the US 11.2 band, paired speaker bootstrap, Holm over the registered H7 family (7 tests per variant tested), side by side with the US 11.3 post-hoc map in one table.
+
 ---
 
 ## Sprint 11.6 — Correlation Loss Against Compression (runs with 11.5, GPU)

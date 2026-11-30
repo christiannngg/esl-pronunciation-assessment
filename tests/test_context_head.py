@@ -334,3 +334,41 @@ def test_word_phone_only_group_with_context_runs_and_screen_reads_it(world_w):
     mt.run_group("so762", md, {"load": lambda m: (_tiny_encoder(0), False)}, cfg, "wp", 0, 0, "cpu", log=lambda *a: None)
     from src.evaluation import s11_ctx_screen as S
     assert S.seeds_of(mt.job_file(cfg, "wp", "word_accuracy", 0, 0).parents[3], "wp", S.WP_HEADS) == {0}
+
+
+# ---- US 11.6: CCC loss -------------------------------------------------------- #
+def test_ccc_loss_matches_the_numpy_definition_and_penalises_compression():
+    torch = pytest.importorskip("torch")
+    rng = np.random.default_rng(0)
+    y = rng.standard_normal(500)
+    p = 0.3 * y + 0.2 * rng.standard_normal(500) + 0.1
+    ccc = 2 * np.cov(y, p, bias=True)[0, 1] / (y.var() + p.var() + (y.mean() - p.mean()) ** 2)
+    assert float(mt.ccc_loss(torch.tensor(p), torch.tensor(y))) == pytest.approx(1 - ccc, abs=1e-6)
+    assert float(mt.ccc_loss(torch.tensor(y), torch.tensor(y))) == pytest.approx(0.0, abs=1e-6)
+    # same PCC, same direction: the compressed predictor has the larger loss
+    wide, narrow = y + 0.3 * rng.standard_normal(500), 0.3 * (y + 0.3 * rng.standard_normal(500))
+    assert float(mt.ccc_loss(torch.tensor(narrow), torch.tensor(y))) > float(mt.ccc_loss(torch.tensor(wide), torch.tensor(y)))
+
+
+def test_ccc_variants_resolve_and_keep_the_recipe():
+    c = mt.load_config("ccc")
+    assert c["train"]["ccc"] == {"heads": ["word_accuracy", "phone_score"], "lam": 0.5} and c["train"]["loss"]["alpha"] == 1.5 and CH.ctx_settings(c["model"]) is None
+    d = mt.load_config("ctxgop_wp_ccc")
+    assert d["groups"]["so762"]["tasks"] == ["word_accuracy", "phone_score", "phone_mispron_t1.0"] and CH.ctx_settings(d["model"])["gop"] is True and d["train"]["ccc"]["lam"] == 0.5
+    assert "ccc" not in mt.load_config("gradnorm_a15")["train"]
+
+
+def test_run_group_with_ccc_changes_the_training_signal_and_writes_files(world_w):
+    pytest.importorskip("torch")
+    md = _md(world_w)
+    base = _cfg(world_w, False)
+    base["model"].pop("ctx")
+    cc = {**base, "train": {**base["train"], "ccc": {"heads": ["word_accuracy", "phone_score"], "lam": 0.5}}}
+    cache = {"load": lambda m: (_tiny_encoder(0), False)}
+    mt.run_group("so762", md, cache, base, "c0", 0, 0, "cpu", log=lambda *a: None)
+    mt.run_group("so762", md, cache, cc, "c1", 0, 0, "cpu", log=lambda *a: None)
+    a = np.load(mt.job_file(base, "c0", "word_accuracy", 0, 0), allow_pickle=True)
+    b = np.load(mt.job_file(cc, "c1", "word_accuracy", 0, 0), allow_pickle=True)
+    assert np.isfinite(b["hist_val_primary"]).all() and not np.allclose(a["val_pred"], b["val_pred"])      # the extra term changed the fit
+    sent = np.load(mt.job_file(cc, "c1", "sent_accuracy", 0, 0), allow_pickle=True)
+    assert np.isfinite(sent["val_score"])

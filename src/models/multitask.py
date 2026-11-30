@@ -404,6 +404,14 @@ def pool_units(H, lens, spans, kind: str):
     return torch.cat(out, 0)
 
 
+def ccc_loss(o, y, eps: float = 1e-8):
+    """1 - concordance correlation coefficient (Lin 1989) of predictions ``o`` and targets ``y`` (both on the train-standardised scale):
+    2 cov / (var_o + var_y + (mean_o - mean_y)^2). Unlike MSE or PCC it falls when the predictions are shrunk towards the mean (compression)."""
+    mo, my = o.mean(), y.mean()
+    cov = ((o - mo) * (y - my)).mean()
+    return 1.0 - 2.0 * cov / (o.var(unbiased=False) + y.var(unbiased=False) + (mo - my) ** 2 + eps)
+
+
 def build_mt_model_class():
     torch = FT._torch()
     nn, F = torch.nn, torch.nn.functional
@@ -630,10 +638,17 @@ def run_group(group: str, md: MTData, enc_cache: dict, cfg: dict, tag: str, fold
     def decode(n, out):
         return (out.squeeze(-1) * st[n]["sd"] + st[n]["mu"]) if st[n]["reg"] else torch.softmax(out, 1)
 
+    ccc_cfg = tcfg.get("ccc") or {}                                                  # US 11.6: L = MSE + lam * (1 - CCC) on the listed regression heads
+    ccc_heads = {h for h in ccc_cfg.get("heads", []) if h in names}
+    ccc_lam = float(ccc_cfg.get("lam", 0.0))
+    if ccc_heads and (wrow or any(not st[h]["reg"] for h in ccc_heads)):
+        raise ValueError("train.ccc applies to regression heads and cannot be combined with the US 8.3 loss weights")
+
     def lossf(n, out, y, w=None):
         o = out.squeeze(-1) if st[n]["reg"] else out
         if w is None:
-            return st[n]["loss_fn"](o, y)
+            base = st[n]["loss_fn"](o, y)
+            return base + ccc_lam * ccc_loss(o, y) if n in ccc_heads and ccc_lam > 0 else base
         if st[n]["reg"]:                                                            # weighted MSE
             return (w * (o - y) ** 2).sum() / w.sum()
         l = torch.nn.functional.cross_entropy(o, y, weight=st[n]["cw_t"], reduction="none")     # includes the class weight of the control

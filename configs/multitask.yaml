@@ -164,6 +164,13 @@ variants:
     groups: {so762: {tasks: [word_accuracy, phone_score, phone_mispron_t1.0]}}
     train: {loss: {scheme: gradnorm, alpha: 1.5}}
     model: {ctx: {d: 256, layers: 2, heads: 4, dropout: 0.1, max_len: 160, gop: true}}
+  # ---- US 11.6: concordance-correlation loss against low-score compression (docs/sprint11_plan.md). L = MSE + 0.5 (1 - CCC) on word_accuracy and phone_score. ----
+  ccc:                                                                        # MT-GN15 recipe, all seven heads (the plan's `base+ccc`)
+    train: {loss: {scheme: gradnorm, alpha: 1.5}, ccc: {heads: [word_accuracy, phone_score], lam: 0.5}}
+  ctxgop_wp_ccc:                                                              # post-hoc composite recipe `ctxgop_wp` plus the CCC term
+    groups: {so762: {tasks: [word_accuracy, phone_score, phone_mispron_t1.0]}}
+    train: {loss: {scheme: gradnorm, alpha: 1.5}, ccc: {heads: [word_accuracy, phone_score], lam: 0.5}}
+    model: {ctx: {d: 256, layers: 2, heads: 4, dropout: 0.1, max_len: 160, gop: true}}
   # ---- US 8.3 fix candidates (see the s8 block above) ----
   s8_f0:     {train: {loss: {scheme: gradnorm, alpha: 1.5}}}
   s8_f1_s05: {train: {loss: {scheme: gradnorm, alpha: 1.5}, fix: {weights: {strength: 0.5}}}}
