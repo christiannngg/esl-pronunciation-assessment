@@ -224,6 +224,15 @@ Fusion adopted by the rule (leave-one-speaker-out validation macro-F1 +0.0316 ov
 - *Screen (the rule above, made executable and unchanged).* Per head, validation error = RMSE (regression heads) or 1 - macro-F1 (`phone_mispron_t1.0`, as the job's own validation score); target heads also validation PCC. Seeds compared = seeds that exist for both the variant and MT-GN15 (3-seed mean if all ran). Eligible if `word_accuracy` or `phone_score` PCC rises by at least 0.01 and no head's error is more than 2 % (relative) above MT-GN15's; larger summed PCC gain on the two targets wins; none eligible means no test run. Output: `results/tables/s11/us115_val_screen.csv` (+ `_per_seed.csv`, `us115_decision.json`). Test numbers are not read by the screen.
 - *Not changed by this implementation:* family H7 and the single test look for the selected variant (3 seeds, paired speaker bootstrap vs MT-GN15 on all 7 heads, Holm); parity check before serving.
 
+**US 11.5 validation result (Sun Nov 29, job 507, `cbu-5090-right`, 35 min for 6 jobs, 53 s/epoch with two lanes, peak 8.5 GB; `results/tables/s11/us115_val_screen.csv`, `us115_decision.json`).** Three seeds each, compared with the three MT-GN15 seeds. Validation PCC and error (RMSE; 1 - macro-F1 for the mispronunciation head):
+
+| variant | word_accuracy PCC (MT-GN15 0.496) | phone_score PCC (0.563) | heads more than 2 % worse | eligible |
+| --- | --- | --- | --- | --- |
+| `ctx` | 0.524 (+0.028) | 0.543 (-0.021) | `phone_score` RMSE +2.7 % | no |
+| `ctxgop` | 0.574 (+0.079) | 0.577 (+0.013) | `sent_fluency` +4.5 %, `sent_prosodic` +3.6 %, `sent_total` +3.8 % | no |
+
+**By the rule fixed before training, no variant is eligible, so there is no test run and MT-GN15 stays served.** Reading (not part of the rule): the recognizer features carry the gain (word PCC +0.079, mispronunciation macro-F1 0.689 to 0.714 on validation), the context head alone helps words and hurts phones, and with `ctxgop` the sentence heads lose 3.6 to 4.5 % RMSE: the same sharing cost found in US 6.2/6.3, now caused by giving the shared encoder a word/phone path that pulls harder. Validation is 19 speakers, so the +0.079 is an upper-bound-ish estimate until tested.
+
 ---
 
 ## Sprint 11.6 — Correlation Loss Against Compression (runs with 11.5, GPU)
