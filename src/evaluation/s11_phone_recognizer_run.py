@@ -108,7 +108,11 @@ def run_so762(name: str, split: str, limit: int | None = None, out: Path = OUT, 
         g = by_utt.get(u.key)
         if g is None:
             continue
-        wav, sr = sf.read(u.wav_path, dtype="float32")
+        wp = Path(u.wav_path)
+        if not wp.exists():                                    # the lab scratch copy holds only data/processed/audio (the same 16 kHz files, 9-digit names)
+            from src.features import ssl_embeddings as se
+            wp = se.audio_path("so762", str(u.utt_id))
+        wav, sr = sf.read(wp, dtype="float32")
         assert sr == 16000, f"{u.key}: {sr} Hz"
         if wav.ndim > 1:
             wav = wav.mean(axis=1)
