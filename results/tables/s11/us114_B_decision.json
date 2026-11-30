@@ -1,0 +1,56 @@
+{
+ "macro_f1_pooled": 0.5057948349963969,
+ "lo": 0.48066325525270387,
+ "hi": 0.5228995675474322,
+ "macro_f1_fold_mean": 0.5055692823381481,
+ "macro_f1_by_fold": [
+  0.5130632161117867,
+  0.5006931887083398,
+  0.48927311849915833,
+  0.5192476060333073
+ ],
+ "units": 120243,
+ "speakers": 24,
+ "unscored_recognizer_insertions": 2191,
+ "true_sub_predicted_sub": 3362,
+ "heard_equals_perceived_share": 0.5642474717430102,
+ "ladder": {
+  "B": 0.403,
+  "F": 0.523,
+  "FT-base": 0.559,
+  "FT-stab": 0.576,
+  "MT-full": 0.577
+ },
+ "confusion_rows_true_cols_pred": [
+  [
+   91831,
+   7861,
+   1941,
+   0
+  ],
+  [
+   10227,
+   3362,
+   509,
+   0
+  ],
+  [
+   1730,
+   663,
+   1027,
+   0
+  ],
+  [
+   651,
+   0,
+   0,
+   441
+  ]
+ ],
+ "classes": [
+  "correct",
+  "substitution",
+  "deletion",
+  "addition"
+ ]
+}
