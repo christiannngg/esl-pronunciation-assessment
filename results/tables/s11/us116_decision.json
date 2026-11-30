@@ -1,0 +1,32 @@
+{
+  "rule": {
+    "slope_gain": 0.05,
+    "max_rmse_rel": 0.03
+  },
+  "variants": {
+    "ccc": {
+      "eligible": false,
+      "slope_gain": {
+        "word_accuracy": 0.024760397528932665,
+        "phone_score": 0.02786647544738685
+      },
+      "summed_gain": 0.052626872976319516,
+      "heads_rmse_worse_than_3pct": {},
+      "n_seeds": 3
+    },
+    "ctxgop_wp_ccc": {
+      "eligible": false,
+      "slope_gain": {
+        "word_accuracy": 0.03906036222594994,
+        "phone_score": 0.04998584059573613
+      },
+      "summed_gain": 0.08904620282168607,
+      "heads_rmse_worse_than_3pct": {
+        "word_accuracy": 0.03132301385477776
+      },
+      "n_seeds": 3
+    }
+  },
+  "selected": null,
+  "test_run": false
+}

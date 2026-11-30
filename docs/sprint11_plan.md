@@ -267,6 +267,15 @@ Word RMSE 1.607 to 1.476 (delta -0.131 [-0.172, -0.090]); phone RMSE 0.305 to 0.
 - *Rule (as planned, made executable):* eligible if the validation slope (cov(y, p) / var(y)) rises by at least 0.05 on **both** target heads and each head's validation RMSE rises by no more than 3 % (relative). Both candidates eligible: the larger summed slope gain wins. PCC and the other heads are reported, not used. Not eligible: no test run, a reported negative result.
 - *Test (if eligible):* once, against the matched reference and against the served MT-GN15, slope, lowest-bin bias, RMSE, PCC, low-word recall at the US 11.2 band, paired speaker bootstrap, Holm over the registered H7 family (7 tests per variant tested), side by side with the US 11.3 post-hoc map in one table.
 
+**US 11.6 validation result (Sun Nov 29, lab job, 3 seeds each; `results/tables/s11/us116_val_screen.csv`, `us116_decision.json`).** Validation slope of the prediction on the expert score (1 = no compression) and RMSE, against the matched reference:
+
+| variant (reference) | word slope | phone slope | word RMSE | phone RMSE | eligible |
+| --- | --- | --- | --- | --- | --- |
+| `ccc` (MT-GN15) | 0.382 to 0.407 (+0.025) | 0.451 to 0.478 (+0.028) | +1.3 % | +0.7 % | no: slope gain below 0.05 on both heads |
+| `ctxgop_wp_ccc` (`ctxgop_wp`) | 0.456 to 0.496 (+0.039) | 0.460 to 0.510 (+0.04999) | **+3.13 %** | +1.8 % | no: word slope gain 0.039 < 0.05 and word RMSE above 3 % |
+
+**By the rule fixed before training, no CCC variant is eligible: no test run, and the training-time fix is a negative result.** Reading: a single lambda of 0.5 moves the validation slope by 0.025 to 0.05, far less than the compression itself (slopes 0.38 to 0.46 on validation, 0.26 to 0.32 on test for MT-GN15), and PCC does not move (+0.003 to +0.007, word PCC -0.009 for `ctxgop_wp_ccc`). The phone slope of `ctxgop_wp_ccc` misses the bar by 0.00001 and its word RMSE misses by 0.13 points of a percent; the rule is not bent for near misses. Only one lambda was tried (stated limitation), so this says CCC at 0.5 is too weak to matter, not that no larger weight could help. The post-hoc affine map of US 11.3 is therefore the answer to case 7 that stands; the casebook row reads "post-hoc map: adopted; training-time CCC loss at lambda 0.5: tried, not eligible".
+
 ---
 
 ## Sprint 11.6 — Correlation Loss Against Compression (runs with 11.5, GPU)
