@@ -42,6 +42,7 @@ import pandas as pd
 import yaml
 
 from src.features import ssl_embeddings as se
+from src.models import context_head as CH
 from src.models import finetune as FT
 from src.models import fix_s8 as FS
 from src.models import frozen_heads as FH
@@ -351,8 +352,11 @@ class MTData:
         return self._splits[fold]
 
 
-def collate_mt(md: MTData, utts, device, side_t: dict, yt: dict | None, aug=None, aug_rng=None, bank=None):
-    """-> x, lens, spans_by_table, rows{head}, side{head}, y{head}. Pooled units of a table come out of the model in the order of ``rows``."""
+def collate_mt(md: MTData, utts, device, side_t: dict, yt: dict | None, aug=None, aug_rng=None, bank=None, ctx=None):
+    """-> x, lens, spans_by_table, rows{head}, side{head}, y{head}. Pooled units of a table come out of the model in the order of ``rows``.
+
+    ctx (US 11.5, None = off): {'phone_table', 'word_table', 'word_idx' (np, over the rows of the phone table), 'extra_t' (optional tensor over those rows)}.
+    Adds ``spans['_ctx']`` (phones per utterance, word of every phone, number of words) and, with extras, ``side['_ctx_extra']`` (n_phones, d_extra)."""
     torch = FT._torch()
     wavs = [md.wav(int(u)) for u in utts]
     if aug and float(aug.get("noise_prob", 0.0)) > 0 and aug_rng is not None:          # training batches only
@@ -372,6 +376,13 @@ def collate_mt(md: MTData, utts, device, side_t: dict, yt: dict | None, aug=None
     rows = {n: rows_tb[md.tasks[n].table] for n in md.names}
     side = {n: (None if side_t is None else side_t[n][rt[md.tasks[n].table]]) for n in md.names}
     ys = {n: (None if yt is None else yt[n][rt[md.tasks[n].table]]) for n in md.names}
+    if ctx is not None:
+        pt, wt = ctx["phone_table"], ctx["word_table"]
+        cp, cw = [len(s[pt][0]) for s in sp], [len(s[wt][0]) for s in sp]
+        wop, nw = CH.batch_context(ctx["word_idx"][rows_tb[pt]], cp, cw)
+        spans["_ctx"] = {"counts": cp, "word_of_phone": torch.as_tensor(wop, device=device), "n_words": nw}
+        if ctx.get("extra_t") is not None:
+            side["_ctx_extra"] = ctx["extra_t"][rt[pt]]
     return x.to(device), lens, spans, rows, side, ys
 
 
@@ -400,16 +411,26 @@ def build_mt_model_class():
     class MultiTaskModel(nn.Module):
         """One HF speech encoder shared by every head. Per head: [shared pooling of its table] -> LayerNorm -> learned layer-weighted sum -> [+ side] -> head."""
 
-        def __init__(self, encoder, layer_ids: list[int], specs: list[dict], head: str, hidden: int, dropout: float, alpha_mode: str = "per_head"):
+        def __init__(self, encoder, layer_ids: list[int], specs: list[dict], head: str, hidden: int, dropout: float, alpha_mode: str = "per_head", ctx: dict | None = None):
+            """ctx (US 11.5): {'phone_table', 'word_table', 'd', 'layers', 'heads', 'dropout', 'max_len', 'd_extra'} = a transformer over the phone tokens whose output is
+            appended to the input of every head on the phone table (per phone) and on the word table (mean of the word's phones)."""
             super().__init__()
             self.enc, self.layer_ids, self.specs = encoder, list(layer_ids), list(specs)
             self.alpha_mode = alpha_mode
             D = int(encoder.config.hidden_size)
             K = len(self.layer_ids)
             self.table_kind = {s["table"]: s["pool_kind"] for s in self.specs}
-            self.heads = nn.ModuleDict({head_key(s["name"]): FH.make_head((2 * D if s["pool_kind"] == "utt" else D) + s["d_side"], s["d_out"], head,
+            self.ctx_cfg = dict(ctx) if ctx else None
+            dc = int(ctx["d"]) if ctx else 0
+            extra_in = lambda s: dc if ctx and s["table"] in (ctx["phone_table"], ctx["word_table"]) else 0          # noqa: E731
+            self.heads = nn.ModuleDict({head_key(s["name"]): FH.make_head((2 * D if s["pool_kind"] == "utt" else D) + s["d_side"] + extra_in(s), s["d_out"], head,
                                                                            {"hidden": hidden, "dropout": dropout}) for s in self.specs})
             keys = [head_key(s["name"]) for s in self.specs] if alpha_mode == "per_head" else ["shared"]
+            if ctx:
+                self.ctx_head = next(s["name"] for s in self.specs if s["table"] == ctx["phone_table"])          # its side features feed the phone tokens
+                d_ph = D + next(s["d_side"] for s in self.specs if s["table"] == ctx["phone_table"]) + int(ctx.get("d_extra", 0))
+                self.ctx = CH.build_context_class()(d_ph, dc, int(ctx["layers"]), int(ctx["heads"]), float(ctx["dropout"]), int(ctx["max_len"]))
+                keys = keys + ["ctx"]
             self.alpha = nn.ParameterDict({k: nn.Parameter(torch.zeros(K), requires_grad=K > 1) for k in keys})
             self.train_encoder = True              # False during the head warm-up: encoder in eval mode, no graph through it (a real linear probe)
 
@@ -427,6 +448,18 @@ def build_mt_model_class():
             for tb, kind in self.table_kind.items():
                 P = pool_units(H, lens, spans.get(tb), kind)
                 pooled[tb] = F.layer_norm(P, (P.shape[-1],))
+            pc = wc = None
+            if self.ctx_cfg:
+                c = spans["_ctx"]
+                pt = self.ctx_cfg["phone_table"]
+                tok = (pooled[pt] * torch.softmax(self.alpha["ctx"], 0)[None, :, None]).sum(1)
+                parts = [tok]
+                sp_ = side.get(self.ctx_head) if side else None
+                if sp_ is not None and sp_.shape[1]:
+                    parts.append(sp_)
+                if side and side.get("_ctx_extra") is not None:
+                    parts.append(side["_ctx_extra"])
+                pc, wc = self.ctx(torch.cat(parts, 1), c["counts"], c["word_of_phone"], c["n_words"])
             out = {}
             for s in self.specs:
                 k = head_key(s["name"])
@@ -435,6 +468,10 @@ def build_mt_model_class():
                 sd = side.get(s["name"]) if side else None
                 if sd is not None and sd.shape[1]:
                     z = torch.cat([z, sd], 1)
+                if self.ctx_cfg and s["table"] == self.ctx_cfg["phone_table"]:
+                    z = torch.cat([z, pc], 1)
+                elif self.ctx_cfg and s["table"] == self.ctx_cfg["word_table"]:
+                    z = torch.cat([z, wc], 1)
                 out[s["name"]] = self.heads[k](z)
             return out
 
@@ -451,7 +488,7 @@ def param_groups_mt(model, tcfg: dict, extra=None) -> list[dict]:
     """AdamW groups with the same 'kind' keys as FT.param_groups ('head' | 'alpha' | 'enc'); ``extra`` = learnable loss-weight params (kind 'head')."""
     nl = int(model.enc.config.num_hidden_layers)
     dec = float(tcfg.get("layer_lr_decay", 1.0))
-    head = [p for n, p in model.named_parameters() if n.startswith("heads.") and p.requires_grad]
+    head = [p for n, p in model.named_parameters() if n.startswith(("heads.", "ctx.")) and p.requires_grad]
     groups = [{"params": head, "kind": "head", "base_lr": tcfg["lr_head"], "lr": tcfg["lr_head"], "weight_decay": tcfg["wd_head"]}]
     alphas = [p for p in model.alpha.values() if p.requires_grad]
     if alphas:
@@ -558,7 +595,23 @@ def run_group(group: str, md: MTData, enc_cache: dict, cfg: dict, tag: str, fold
     Model = enc_cache.setdefault("mt_cls", build_mt_model_class())
     specs = [{"name": n, "table": tasks[n].table, "pool_kind": md.td[n].pool_kind, "d_side": md.td[n].side.shape[1], "d_out": 1 if st[n]["reg"] else st[n]["K"]}
              for n in names]
-    model = Model(enc, layers, specs, mcfg["head"], int(mcfg["hidden"]), float(mcfg["head_dropout"]), mcfg.get("alpha_mode", "per_head")).to(dev)
+    ctx_s = CH.ctx_settings(mcfg)
+    ctx_model = ctx_data = None
+    if ctx_s:                                                                       # US 11.5: transformer over the phone tokens (needs the phone AND the word head)
+        if "phone_score" not in names or "word_accuracy" not in names:
+            raise ValueError("model.ctx needs the phone_score and word_accuracy heads in the group")
+        pt, wt = tasks["phone_score"].table, tasks["word_accuracy"].table
+        extra_t, d_extra = None, 0
+        if ctx_s["gop"]:                                                            # US 11.5 `ctx+gop`: recognizer GOP + mismatch of every phone, standardised on the training rows
+            pm = md.td["phone_score"].meta
+            ex = CH.gop_extras(pm, [pd.read_csv(Path(os.environ.get("S11_GOP_DIR", str(REPO / "results" / "analysis" / "s11" / "us114"))) / f"lv60__so762_{s}__phones.csv.gz")
+                                    for s in ("train", "val", "test")], fill_rows=tr_rows["phone_score"])
+            mu_e, sd_e = ex[tr_rows["phone_score"]].mean(0), ex[tr_rows["phone_score"]].std(0)
+            sd_e[sd_e < 1e-6] = 1.0
+            extra_t, d_extra = torch.as_tensor((ex - mu_e) / sd_e, dtype=torch.float32, device=dev), ex.shape[1]
+        ctx_model = {**ctx_s, "phone_table": pt, "word_table": wt, "d_extra": d_extra}
+        ctx_data = {"phone_table": pt, "word_table": wt, "word_idx": md.td["phone_score"].meta["word_idx"].to_numpy(np.int64), "extra_t": extra_t}
+    model = Model(enc, layers, specs, mcfg["head"], int(mcfg["hidden"]), float(mcfg["head_dropout"]), mcfg.get("alpha_mode", "per_head"), ctx_model).to(dev)
     weighter = make_weighter(tcfg.get("loss"), names, {n: tasks[n].kind for n in names}, device=dev)
     opt = torch.optim.AdamW(param_groups_mt(model, tcfg, weighter.parameters()))
     diag_on = (tcfg.get("diag") or {}).get("probe") == "top_layer"
@@ -595,7 +648,7 @@ def run_group(group: str, md: MTData, enc_cache: dict, cfg: dict, tag: str, fold
         rows_l = {n: [] for n in names}
         out_l = {n: [] for n in names}
         for bidx in batches:
-            x, lens, spans, rows, side, _ = collate_mt(md, utts[bidx], dev, side_t, None)
+            x, lens, spans, rows, side, _ = collate_mt(md, utts[bidx], dev, side_t, None, ctx=ctx_data)
             outs = model(x, lens, spans, side, amp)
             for n in names:
                 rows_l[n].append(rows[n])
@@ -631,7 +684,7 @@ def run_group(group: str, md: MTData, enc_cache: dict, cfg: dict, tag: str, fold
             model.enc.train(model.train_encoder)
             for g in opt.param_groups:
                 g["lr"] = g["base_lr"] * (e_s if g["kind"] == "enc" else h_s)
-            x, lens, spans, rows, side, ys = collate_mt(md, tr_u[bidx], dev, side_t, yt, aug, aug_rng, bank)
+            x, lens, spans, rows, side, ys = collate_mt(md, tr_u[bidx], dev, side_t, yt, aug, aug_rng, bank, ctx=ctx_data)
             outs = model(x, lens, spans, side, amp)
             losses = {n: lossf(n, outs[n], ys[n], wrow[n][torch.as_tensor(rows[n], device=dev)] if n in wrow else None) for n in names}
             weighter.observe(losses)

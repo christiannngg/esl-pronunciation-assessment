@@ -141,6 +141,13 @@ variants:
     train: {loss: {scheme: gradnorm, alpha: 0.5}}
   gradnorm_a15:                                                               # GradNorm, alpha 1.5 (stronger pull towards equal training rates)
     train: {loss: {scheme: gradnorm, alpha: 1.5}}
+  # ---- US 11.5: context-aware word / phone heads on top of MT-GN15 (docs/sprint11_plan.md US 11.5). Everything else is the MT-GN15 recipe. ----
+  ctx:                                                                        # transformer (2 layers, 4 heads, d 256) over the phone tokens; phone and word heads read its output
+    train: {loss: {scheme: gradnorm, alpha: 1.5}}
+    model: {ctx: {d: 256, layers: 2, heads: 4, dropout: 0.1, max_len: 160, gop: false}}
+  ctxgop:                                                                     # as `ctx`, plus the recognizer's per-phone GOP and mismatch (US 11.4) in every phone token
+    train: {loss: {scheme: gradnorm, alpha: 1.5}}
+    model: {ctx: {d: 256, layers: 2, heads: 4, dropout: 0.1, max_len: 160, gop: true}}
   sharedalpha: {model: {alpha_mode: shared}}                                  # ablation: one layer-weighted sum for all heads
   # ---- US 6.2 ablations (SO762 only; the group's head list or the fixed loss weights change, everything else is the `base` recipe) ----
   phone_pair:                                                                 # only the two phone heads share the encoder

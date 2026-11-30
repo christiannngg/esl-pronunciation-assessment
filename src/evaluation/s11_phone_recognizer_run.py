@@ -2,6 +2,7 @@
 
     python -m src.evaluation.s11_phone_recognizer_run so762 --split val  --model lv60     # 19 validation speakers
     python -m src.evaluation.s11_phone_recognizer_run so762 --split test --model lv60     # 125 test speakers (touched once per system, like every test evaluation)
+    python -m src.evaluation.s11_phone_recognizer_run so762 --split train --model lv60    # US 11.5 `ctxgop`: the same summaries for the training speakers (no labels are used)
     python -m src.evaluation.s11_phone_recognizer_run coverage --model lv60               # which recognizer tokens map to ARPAbet (no audio needed)
 
 Needs torch, transformers and soundfile (the Mac environment or the lab). Models (Apache-2.0, fine-tuned on multilingual Common Voice):
@@ -137,7 +138,7 @@ def run_so762(name: str, split: str, limit: int | None = None, out: Path = OUT, 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    a = sub.add_parser("so762"); a.add_argument("--split", choices=["val", "test"], required=True); a.add_argument("--model", choices=list(MODELS), default="lv60"); a.add_argument("--limit", type=int); a.add_argument("--force", action="store_true"); a.add_argument("--device", choices=["cpu", "cuda", "mps"])
+    a = sub.add_parser("so762"); a.add_argument("--split", choices=["train", "val", "test"], required=True); a.add_argument("--model", choices=list(MODELS), default="lv60"); a.add_argument("--limit", type=int); a.add_argument("--force", action="store_true"); a.add_argument("--device", choices=["cpu", "cuda", "mps"])
     c = sub.add_parser("coverage"); c.add_argument("--model", choices=list(MODELS), default="lv60")
     args = ap.parse_args(argv)
     if args.cmd == "coverage":
