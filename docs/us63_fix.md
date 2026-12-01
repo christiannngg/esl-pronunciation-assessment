@@ -39,12 +39,12 @@ Validation only. A candidate passes if (1) the target head's validation F1 is no
 ## 5. Order of use (lab GPU)
 
 ```bash
-bash run_63_local.sh test                 # 1. unit tests (CPU, seconds)  -- includes the torch tests that could not be run when the code was written
-bash run_63_local.sh status               # 2. mt_base (US 6.1), mt62_word_phone (US 6.2) and the baselines must be finished
-bash run_62_local.sh ablate word_phone    #    only if status shows mt62_word_phone missing
-bash run_63_local.sh smoke                # 3. 2-epoch jobs of uncertainty and gradnorm_a05: speed, memory, weights move (tags mt63_smoke_*, delete afterwards)
-bash run_63_local.sh --parallel 2 train all   # 4. sent4, uncertainty, gradnorm_a05, gradnorm_a15, 3 seeds each (12 jobs)
-bash run_63_local.sh report               # 5. results/tables/multitask/us63_report.md (+ us63_*.csv)
+bash scripts/lab/run_63_local.sh test                 # 1. unit tests (CPU, seconds)  -- includes the torch tests that could not be run when the code was written
+bash scripts/lab/run_63_local.sh status               # 2. mt_base (US 6.1), mt62_word_phone (US 6.2) and the baselines must be finished
+bash scripts/lab/run_62_local.sh ablate word_phone    #    only if status shows mt62_word_phone missing
+bash scripts/lab/run_63_local.sh smoke                # 3. 2-epoch jobs of uncertainty and gradnorm_a05: speed, memory, weights move (tags mt63_smoke_*, delete afterwards)
+bash scripts/lab/run_63_local.sh --parallel 2 train all   # 4. sent4, uncertainty, gradnorm_a05, gradnorm_a15, 3 seeds each (12 jobs)
+bash scripts/lab/run_63_local.sh report               # 5. results/tables/multitask/us63_report.md (+ us63_*.csv)
 ```
 
 GradNorm computes every head's gradient on the last layer at each step (plus the K partial backward passes), so its jobs are slower than the full model; if the smoke run shows it is too slow, raise `train.loss.update_every` in the config **before** training (it is part of the declared recipe, so do not change it afterwards).

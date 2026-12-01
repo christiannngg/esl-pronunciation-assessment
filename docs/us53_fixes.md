@@ -1,7 +1,7 @@
 # US 5.3 - weakness fixes for the fine-tuned encoder (Sprint 5)
 
 Code: `configs/finetune.yaml` (`variants`, `diagnose53`, `train.augment`), `src/models/finetune.py` (`add_noise`), `src/evaluation/report_us53.py`,
-`run_53_local.sh`, `tests/test_report_us53.py`. Plan and targets: `docs/weakness_memo_s5.md` section 6 (declared before any variant was run).
+`scripts/lab/run_53_local.sh`, `tests/test_report_us53.py`. Plan and targets: `docs/weakness_memo_s5.md` section 6 (declared before any variant was run).
 
 ## Variants (one knob group each, relative to the 5.1 recipe `base`)
 
@@ -21,9 +21,9 @@ if the variants above leave a confirmed gap.
 ```bash
 git pull
 python -m pytest tests/test_finetune.py tests/test_report_us53.py     # incl. the torch tests for masking / noise / freezing
-bash run_53_local.sh smoke        # 2 epochs per variant on 2 tasks
-bash run_53_local.sh train lr     # one variant (~1 h); or: train all  (resumable, several hours)
-bash run_53_local.sh report       # results/tables/finetune/us53_report.md
+bash scripts/lab/run_53_local.sh smoke        # 2 epochs per variant on 2 tasks
+bash scripts/lab/run_53_local.sh train lr     # one variant (~1 h); or: train all  (resumable, several hours)
+bash scripts/lab/run_53_local.sh report       # results/tables/finetune/us53_report.md
 ```
 
 Jobs of variant `v` land in `experiments/results/finetune/v/...` and checkpoints in `results/models/finetune/v/...` (git-ignored). The report can be run after any

@@ -7,7 +7,7 @@ US 6.1 - single-task vs multi-task comparison (and the multi-task recipe screen)
 Comparators (configs/multitask.yaml `compare61`), always the SAME encoder, the SAME rows, splits and seeds:
     base        the US 5.1 single-task fine-tuned models (tag `base`)
     stabilized  the US 5.3 per-task selected variants (results/tables/finetune/us53_selection.csv; `base` where 5.3 kept it)
-L2-ARCTIC single-task models have extra seeds under the tags `<tag>_l2x` (bash run_61_local.sh st-l2); both sides are restricted to the seeds they share.
+L2-ARCTIC single-task models have extra seeds under the tags `<tag>_l2x` (bash scripts/lab/run_61_local.sh st-l2); both sides are restricted to the seeds they share.
 
 For every head: test metric of both systems, paired speaker bootstrap of multi-task minus single-task (95 % CI, two-sided p) and a verdict;
 validation difference against the margin max(margin_floor, job-to-job sd of the single-task validation metric). Choices (recipe, classification decision rule)

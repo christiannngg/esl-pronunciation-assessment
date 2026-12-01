@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # US 5.1 (Sprint 5) on the lab GPU. Resumable: re-running skips finished jobs.
-#   bash run_51_local.sh verify   # fine-tuning pooling == cached frozen embeddings (needs the Sprint 4 cache); run this FIRST
-#   bash run_51_local.sh smoke    # 1 sentence + 1 phone job, 2 epochs, to check speed / memory before the real run
-#   bash run_51_local.sh train    # all 9 tasks, all folds, all seeds (tag base)
-#   bash run_51_local.sh report   # results/tables/finetune/us51_report.md
-cd "$(dirname "$0")"
+#   bash scripts/lab/run_51_local.sh verify   # fine-tuning pooling == cached frozen embeddings (needs the Sprint 4 cache); run this FIRST
+#   bash scripts/lab/run_51_local.sh smoke    # 1 sentence + 1 phone job, 2 epochs, to check speed / memory before the real run
+#   bash scripts/lab/run_51_local.sh train    # all 9 tasks, all folds, all seeds (tag base)
+#   bash scripts/lab/run_51_local.sh report   # results/tables/finetune/us51_report.md
+cd "$(dirname "$0")/../.."
 source .venv/bin/activate
 export SSL_CACHE="${SSL_CACHE:-$HOME/chrisg/ssl_cache}"
 TAG="${TAG:-base}"
@@ -30,5 +30,5 @@ case "${1:-}" in
     done ;;
   report)
     python -m src.evaluation.report_us51 --tag "$TAG" ;;
-  *) echo "usage: bash run_51_local.sh verify|smoke|train|report"; exit 1 ;;
+  *) echo "usage: bash scripts/lab/run_51_local.sh verify|smoke|train|report"; exit 1 ;;
 esac

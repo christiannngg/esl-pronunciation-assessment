@@ -1,16 +1,16 @@
 # US 5.1 - end-to-end fine-tuning (Sprint 5)
 
-Code: `src/models/finetune.py`, `configs/finetune.yaml`, `src/evaluation/report_us51.py`, `run_51_local.sh`, `tests/test_finetune.py`.
+Code: `src/models/finetune.py`, `configs/finetune.yaml`, `src/evaluation/report_us51.py`, `scripts/lab/run_51_local.sh`, `tests/test_finetune.py`.
 
 ## Run order (lab GPU)
 
 ```bash
 git pull
-bash run_51_local.sh verify     # pooling in the fine-tuning code == cached Sprint 4 embeddings (must print OK)
+bash scripts/lab/run_51_local.sh verify     # pooling in the fine-tuning code == cached Sprint 4 embeddings (must print OK)
 python -m pytest tests/test_finetune.py   # tiny-model tests (torch + transformers)
-bash run_51_local.sh smoke      # 2 epochs, 1 sentence + 1 phone job: check s/epoch and GPU memory
-bash run_51_local.sh train      # 9 tasks x folds x seeds, resumable (tag base)
-bash run_51_local.sh report     # results/tables/finetune/us51_report.md
+bash scripts/lab/run_51_local.sh smoke      # 2 epochs, 1 sentence + 1 phone job: check s/epoch and GPU memory
+bash scripts/lab/run_51_local.sh train      # 9 tasks x folds x seeds, resumable (tag base)
+bash scripts/lab/run_51_local.sh report     # results/tables/finetune/us51_report.md
 ```
 
 Jobs: SO762 tasks 1 fold x 3 seeds (7 tasks = 21 jobs); L2-ARCTIC tasks 4 folds x 1 seed (2 tasks = 8 jobs). Outputs land in

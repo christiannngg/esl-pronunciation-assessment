@@ -8121,6 +8121,626 @@
    },
    "column": "diff",
    "precision": 3
+  },
+  {
+   "key": "s11.heads.word_accuracy.ref",
+   "value": 0.462,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "word_accuracy"
+   },
+   "column": "ref",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.word_accuracy.ref_lo",
+   "value": 0.39,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "word_accuracy"
+   },
+   "column": "ref_lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.word_accuracy.ref_hi",
+   "value": 0.513,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "word_accuracy"
+   },
+   "column": "ref_hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.word_accuracy.cand",
+   "value": 0.575,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "word_accuracy"
+   },
+   "column": "cand",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.word_accuracy.cand_lo",
+   "value": 0.508,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "word_accuracy"
+   },
+   "column": "cand_lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.word_accuracy.cand_hi",
+   "value": 0.625,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "word_accuracy"
+   },
+   "column": "cand_hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.word_accuracy.delta",
+   "value": 0.113,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "word_accuracy"
+   },
+   "column": "delta",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.word_accuracy.lo",
+   "value": 0.086,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "word_accuracy"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.word_accuracy.hi",
+   "value": 0.141,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "word_accuracy"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.word_accuracy.p_holm",
+   "value": 0.0,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "word_accuracy"
+   },
+   "column": "p_holm",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.word_accuracy.gopt",
+   "value": 0.533,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "word_accuracy"
+   },
+   "column": "gopt",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.word_accuracy.gopt_sd",
+   "value": 0.004,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "word_accuracy"
+   },
+   "column": "gopt_sd",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_score.ref",
+   "value": 0.563,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_score"
+   },
+   "column": "ref",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_score.ref_lo",
+   "value": 0.51,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_score"
+   },
+   "column": "ref_lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_score.ref_hi",
+   "value": 0.607,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_score"
+   },
+   "column": "ref_hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_score.cand",
+   "value": 0.583,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_score"
+   },
+   "column": "cand",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_score.cand_lo",
+   "value": 0.528,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_score"
+   },
+   "column": "cand_lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_score.cand_hi",
+   "value": 0.627,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_score"
+   },
+   "column": "cand_hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_score.delta",
+   "value": 0.02,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_score"
+   },
+   "column": "delta",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_score.lo",
+   "value": -0.0,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_score"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_score.hi",
+   "value": 0.04,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_score"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_score.p_holm",
+   "value": 0.275,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_score"
+   },
+   "column": "p_holm",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_score.gopt",
+   "value": 0.612,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_score"
+   },
+   "column": "gopt",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_score.gopt_sd",
+   "value": 0.003,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_score"
+   },
+   "column": "gopt_sd",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_mispron_t1.0.ref",
+   "value": 0.681,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_mispron_t1.0"
+   },
+   "column": "ref",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_mispron_t1.0.ref_lo",
+   "value": 0.639,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_mispron_t1.0"
+   },
+   "column": "ref_lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_mispron_t1.0.ref_hi",
+   "value": 0.709,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_mispron_t1.0"
+   },
+   "column": "ref_hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_mispron_t1.0.cand",
+   "value": 0.717,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_mispron_t1.0"
+   },
+   "column": "cand",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_mispron_t1.0.cand_lo",
+   "value": 0.679,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_mispron_t1.0"
+   },
+   "column": "cand_lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_mispron_t1.0.cand_hi",
+   "value": 0.745,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_mispron_t1.0"
+   },
+   "column": "cand_hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_mispron_t1.0.delta",
+   "value": 0.036,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_mispron_t1.0"
+   },
+   "column": "delta",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_mispron_t1.0.lo",
+   "value": 0.017,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_mispron_t1.0"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_mispron_t1.0.hi",
+   "value": 0.057,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_mispron_t1.0"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.heads.phone_mispron_t1.0.p_holm",
+   "value": 0.0,
+   "source": "results/final/tables/t8_word_phone_heads.csv",
+   "where": {
+    "head": "phone_mispron_t1.0"
+   },
+   "column": "p_holm",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us112_phone_flag.before",
+   "value": 0.339,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us112_phone_flag"
+   },
+   "column": "before",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us112_phone_flag.after",
+   "value": 0.461,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us112_phone_flag"
+   },
+   "column": "after",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us112_phone_flag.delta",
+   "value": 0.122,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us112_phone_flag"
+   },
+   "column": "delta",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us112_phone_flag.lo",
+   "value": 0.094,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us112_phone_flag"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us112_phone_flag.hi",
+   "value": 0.146,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us112_phone_flag"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us112_phone_flag.p_holm",
+   "value": 0.0,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us112_phone_flag"
+   },
+   "column": "p_holm",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us112_word_practice.before",
+   "value": 0.094,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us112_word_practice"
+   },
+   "column": "before",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us112_word_practice.after",
+   "value": 0.529,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us112_word_practice"
+   },
+   "column": "after",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us112_word_practice.delta",
+   "value": 0.436,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us112_word_practice"
+   },
+   "column": "delta",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us112_word_practice.lo",
+   "value": 0.384,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us112_word_practice"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us112_word_practice.hi",
+   "value": 0.48,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us112_word_practice"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us112_word_practice.p_holm",
+   "value": 0.0,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us112_word_practice"
+   },
+   "column": "p_holm",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us113_word_map.before",
+   "value": 4.058,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us113_word_map"
+   },
+   "column": "before",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us113_word_map.after",
+   "value": 3.276,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us113_word_map"
+   },
+   "column": "after",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us113_word_map.delta",
+   "value": 0.193,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us113_word_map"
+   },
+   "column": "delta",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us114_fusion.before",
+   "value": 0.654,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us114_fusion"
+   },
+   "column": "before",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us114_fusion.after",
+   "value": 0.666,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us114_fusion"
+   },
+   "column": "after",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us114_fusion.delta",
+   "value": 0.012,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us114_fusion"
+   },
+   "column": "delta",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us114_fusion.lo",
+   "value": 0.005,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us114_fusion"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us114_fusion.hi",
+   "value": 0.02,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us114_fusion"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us114_fusion.p_holm",
+   "value": 0.0,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us114_fusion"
+   },
+   "column": "p_holm",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us115_composite_word.before",
+   "value": 0.462,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us115_composite_word"
+   },
+   "column": "before",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us115_composite_word.after",
+   "value": 0.575,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us115_composite_word"
+   },
+   "column": "after",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us115_composite_word.delta",
+   "value": 0.113,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us115_composite_word"
+   },
+   "column": "delta",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us115_composite_word.lo",
+   "value": 0.086,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us115_composite_word"
+   },
+   "column": "lo",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us115_composite_word.hi",
+   "value": 0.141,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us115_composite_word"
+   },
+   "column": "hi",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us115_composite_word.p_holm",
+   "value": 0.0,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us115_composite_word"
+   },
+   "column": "p_holm",
+   "precision": 3
+  },
+  {
+   "key": "s11.dec.us116_ccc.delta",
+   "value": 0.089,
+   "source": "results/final/tables/t9_sprint11_decisions.csv",
+   "where": {
+    "id": "us116_ccc"
+   },
+   "column": "delta",
+   "precision": 3
   }
  ]
 }

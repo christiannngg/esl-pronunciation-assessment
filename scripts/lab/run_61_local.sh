@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # US 6.1 (Sprint 6) on the lab GPU. Resumable: re-running skips finished jobs.
-#   bash run_61_local.sh [--parallel N] <command>
+#   bash scripts/lab/run_61_local.sh [--parallel N] <command>
 #
 #   test                     unit tests for the multi-task code (CPU, a few seconds)
 #   dry                      build both groups on the REAL tables: heads must agree on utterances and splits; prints sizes (no GPU)
@@ -16,7 +16,7 @@
 # `st-l2`; different jobs write different files, so results are identical to a sequential run (same seeds, same recipe, same batches). Pick N from the
 # `smoke --parallel` output: peak GPU GB x N must fit in the card's memory, and total time must drop (the GPU may already be near full use with one job).
 # Each job's output goes to logs/61_<...>.log when N > 1; progress lines are printed here.
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/../.."
 source .venv/bin/activate
 export SSL_CACHE="${SSL_CACHE:-$HOME/chrisg/ssl_cache}"
 PAR=1
@@ -107,7 +107,7 @@ case "${1:-}" in
     case "${2:-}" in
       base) mapfile -t units < <(mt_units mt_base ""); run_units "${units[@]}"; python -m src.models.multitask status --tag mt_base ;;
       lr)   mapfile -t units < <(mt_units mt_lr lr);   run_units "${units[@]}"; python -m src.models.multitask status --tag mt_lr --variant lr ;;
-      *) echo "usage: bash run_61_local.sh [--parallel N] train base|lr"; exit 1 ;;
+      *) echo "usage: bash scripts/lab/run_61_local.sh [--parallel N] train base|lr"; exit 1 ;;
     esac
     [ -s "$FAILED" ] && { echo "some jobs failed:"; cat "$FAILED"; } ;;
   screen)
@@ -116,5 +116,5 @@ case "${1:-}" in
     python -m src.evaluation.report_us61 --tag "${2:-mt_base}" ;;
   status)
     python -m src.models.multitask status --tag "${2:-mt_base}" ;;
-  *) echo "usage: bash run_61_local.sh [--parallel N] test|dry|smoke|st-l2|train base|train lr|screen|report [tag]|status [tag]"; exit 1 ;;
+  *) echo "usage: bash scripts/lab/run_61_local.sh [--parallel N] test|dry|smoke|st-l2|train base|train lr|screen|report [tag]|status [tag]"; exit 1 ;;
 esac

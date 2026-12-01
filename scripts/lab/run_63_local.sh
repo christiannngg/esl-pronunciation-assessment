@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # US 6.3 (Sprint 6) on the lab GPU: fixes for negative transfer / task imbalance in the SO762 multi-task model. Resumable: re-running skips finished jobs.
-#   bash run_63_local.sh [--parallel N] <command>
+#   bash scripts/lab/run_63_local.sh [--parallel N] <command>
 #
 #   test                    unit tests of the new code (loss weighters, report rules, config)   (CPU, seconds)
 #   smoke                   2-epoch jobs of uncertainty and gradnorm_a05 (speed / memory / the weights move)   -> tag mt63_smoke_<name>, safe to delete
@@ -9,9 +9,9 @@
 #   report                  -> results/tables/multitask/us63_report.md (+ us63_*.csv). NO GPU. Needs: mt_base (US 6.1), mt62_word_phone (US 6.2), base (US 5.1)
 #
 # Order: test -> smoke -> train all (or one name at a time) -> report.
-# The regroup candidate = sent4 (new) + word_phone (already trained in US 6.2, tag mt62_word_phone; `bash run_62_local.sh ablate word_phone` if missing).
+# The regroup candidate = sent4 (new) + word_phone (already trained in US 6.2, tag mt62_word_phone; `bash scripts/lab/run_62_local.sh ablate word_phone` if missing).
 # The adoption rule (configs/multitask.yaml compare63) was fixed before any of these jobs ran; do not edit it after looking at results.
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/../.."
 source .venv/bin/activate
 export SSL_CACHE="${SSL_CACHE:-$HOME/chrisg/ssl_cache}"
 PAR=1
@@ -64,7 +64,7 @@ case "${1:-}" in
   train)
     names="${*:2}"
     [ "$names" = "all" ] && names="$NAMES"
-    [ -z "$names" ] && { echo "usage: bash run_63_local.sh [--parallel N] train sent4|uncertainty|gradnorm_a05|gradnorm_a15|all  (several names allowed)"; exit 1; }
+    [ -z "$names" ] && { echo "usage: bash scripts/lab/run_63_local.sh [--parallel N] train sent4|uncertainty|gradnorm_a05|gradnorm_a15|all  (several names allowed)"; exit 1; }
     units=()
     for a in $names; do
       case " $NAMES " in *" $a "*) ;; *) echo "unknown candidate $a (choose from: $NAMES)"; exit 1 ;; esac
@@ -79,5 +79,5 @@ case "${1:-}" in
     for a in $NAMES; do echo "== $a"; python -m src.models.multitask status --tag "mt63_$a" --variant "$a" --groups so762; done ;;
   report)
     shift; python -m src.evaluation.report_us63 "$@" ;;
-  *) echo "usage: bash run_63_local.sh [--parallel N] test|smoke|train <name>|all|status|report"; exit 1 ;;
+  *) echo "usage: bash scripts/lab/run_63_local.sh [--parallel N] test|smoke|train <name>|all|status|report"; exit 1 ;;
 esac

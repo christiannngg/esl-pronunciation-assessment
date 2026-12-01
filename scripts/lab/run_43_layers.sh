@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd "$(dirname "$0")"; source .venv/bin/activate
+cd "$(dirname "$0")/../.."; source .venv/bin/activate
 export SSL_CACHE="${SSL_CACHE:-$HOME/chrisg/ssl_cache}"
 ENCODERS="wavlm_base_plus hubert_base wav2vec2_base"
 FAILED=logs/43_layers_failed.txt; : > "$FAILED"

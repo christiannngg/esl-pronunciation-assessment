@@ -52,7 +52,7 @@ The two corpora never share an encoder (different speakers, splits and label typ
 - **Metrics:** RMSE for regression heads; macro-F1 for classification heads.
 - **Uncertainty:** speaker-level paired bootstrap (500 resamples, seed 0, 95 % interval). Speakers, not utterances, are resampled, because utterances from one speaker are not independent. Paired comparisons use the same resampled speakers for both systems.
 - **p-values:** the bootstrap resolves p to 1/500, so p = 0 is reported as "< 0.002".
-- **Multiple comparisons:** two headline families are declared in advance and Holm-corrected: H1 (baseline B against FT-base, nine tasks) and H2 (FT-base against MT-GN15, seven tasks). All other contrasts are labelled exploratory and keep their unadjusted verdicts.
+- **Multiple comparisons:** headline families are declared in advance and Holm-corrected: H1 (baseline B against FT-base, nine tasks) and H2 (FT-base against MT-GN15, seven tasks). Sprint 11 adds H4 (the F2 operating points of US 11.2: phone flag and word band, two tests), H5 (US 11.3 calibration maps; screened on validation, no test look because none met the rule), H6 (US 11.4 fusion against MT-GN15 on mispronunciation macro-F1, one test) and H7 (US 11.5 composite against MT-GN15 on the three word and phone heads, size 7 including the sentence heads that are unchanged by construction and are not re-tested). The family size is fixed before the test is read. All other contrasts are labelled exploratory and keep their unadjusted verdicts.
 - **Subgroups:** child/teen against adult speakers and per first language, reported with intervals; gaps are tested on the speaker bootstrap and Holm-corrected across the seven heads.
 
 ## 6. Rules fixed before looking at results
@@ -67,9 +67,18 @@ Selection, adoption and acceptance rules were written into the configuration bef
 - Five loss-balancing candidates were screened on 19 validation speakers, so the winner's validation advantage is optimistic. Every candidate is reported, not only the adopted one.
 - The multi-task models were compared with single-task models trained with the same recipe.
 
+### Rules added in Sprint 11
+
+- **Operating points (US 11.2):** thresholds and bands are chosen by F2 (recall twice as important as precision, because the app words flags as "might need practice") on validation, then evaluated once on test with a paired speaker bootstrap. The default operating points are the reference.
+- **Eligibility by validation, one test look:** a candidate (maps in US 11.3, CCC loss in US 11.6, fusion in US 11.4, context heads in US 11.5) is tested on the test speakers only if it meets its rule on validation, and then once. A candidate that does not meet its rule is reported from validation and not tested.
+- **Post-hoc candidates are labelled:** the composite `ctxgop_wp` was chosen after other US 11.5 variants had been seen on validation; it is called post-hoc everywhere, its rule was written before its test predictions were read, and the other variants stay in the record.
+- **Own interval for every headline number:** a model that is compared with a published result gets its own bootstrap interval (`src/evaluation/s11_composite_own.py`), because a paired difference against our own earlier model does not say where we stand against an outside number. A verdict against a published value is "better" only if the value lies outside our interval, and otherwise "not distinguishable".
+- **Served is separate from adopted:** a result can be adopted by its rule and still not be served in the demo (US 11.4 fusion, US 11.5 composite). The model card says which is which.
+- **Informational outputs cannot move scores:** the recognizer's "heard as" display and the baseline comparison never change a score, probability or flag (tested).
+
 ## 7. Weakness diagnosis and fixes
 
-Each model sprint ended with a weakness memo (`docs/weakness_memo_s3.md` to `s8`) and a fix, tested against a rule written in advance. The eight cases, with symptom, measurement, diagnosis, fix, before/after and outcome, are in `docs/weakness_fix_casebook.md`. The pattern across them: fixes worked where the cause was a rule, a layer choice or a loss balance, and not where the cause is the data (child/teen speech, low scores).
+Each model sprint ended with a weakness memo (`docs/weakness_memo_s3.md` to `s8`) and a fix, tested against a rule written in advance. The nine cases, with symptom, measurement, diagnosis, fix, before/after and outcome, are in `docs/weakness_fix_casebook.md`. The pattern across them: fixes worked where the cause was a rule, a layer choice or a loss balance, and not where the cause is the data (child/teen speech, low scores).
 
 ## 8. Serving and the two real-input checks
 

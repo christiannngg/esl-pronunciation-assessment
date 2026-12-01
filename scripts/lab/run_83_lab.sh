@@ -1,7 +1,7 @@
 #!/bin/bash
 # US 8.3 (Sprint 8) on the lab GPU: the CV grid that selects the generalization fix. Resumable: finished jobs are skipped.
 # Submit (one GPU job; replace the stage):
-#   sbatch --gres=gpu:1 -c 8 --mem=32G -t 04:00:00 --output=s8_%x-%j.out --job-name=cv run_83_lab.sh cv all
+#   sbatch --gres=gpu:1 -c 8 --mem=32G -t 04:00:00 --output=s8_%x-%j.out --job-name=cv scripts/lab/run_83_lab.sh cv all
 # Stages:
 #   test                  unit tests of the US 8.3 code (CPU, seconds)
 #   aug [--limit N]       child-like copies of the adult training audio (CPU; 2 banks) -> $S8_AUG_ROOT
@@ -12,7 +12,7 @@
 #   reference             per-age-group threshold reference on F0 out-of-fold probabilities -> us83_threshold_reference*.csv (NO GPU)
 #   final                 the ONE test evaluation: trains s8final_f0 and s8final_<selected candidate>, 3 seeds each, official split, then exports their prediction bundles
 # The selection rule (docs/sprint8_plan.md section 5 + the two precisions logged in its section 9) was fixed before any of these jobs ran.
-cd "$(dirname "$0")" || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 source .venv/bin/activate
 export SSL_CACHE="${SSL_CACHE:-$HOME/chrisg/ssl_cache}"
 export S8_AUG_ROOT="${S8_AUG_ROOT:-/scratch/$USER/aug_s8}"
@@ -96,5 +96,5 @@ case "${1:-}" in
     done
     python -m src.evaluation.report_us71_pairs export --systems S8-F0 S8-FIX
     cat "$FAILED" ;;
-  *) echo "usage: bash run_83_lab.sh test|aug|smoke|cv <cand>...|all|status|select|reference|final"; exit 1 ;;
+  *) echo "usage: bash scripts/lab/run_83_lab.sh test|aug|smoke|cv <cand>...|all|status|select|reference|final"; exit 1 ;;
 esac

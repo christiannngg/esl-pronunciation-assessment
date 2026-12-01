@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # US 4.3 steps 16e-16g, local GPU. Resumable: re-running skips finished jobs.
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/../.."
 source .venv/bin/activate
 export SSL_CACHE="${SSL_CACHE:-$HOME/chrisg/ssl_cache}"
 ENCODERS="wavlm_base_plus hubert_base wav2vec2_base"

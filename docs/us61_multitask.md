@@ -27,7 +27,7 @@ Two groups, not one 9-head model: SO762 and L2-ARCTIC differ in speakers, record
 
 ## 3. Protocol (fixed before any multi-task job was run; `configs/multitask.yaml` `compare61`)
 
-1. **Seeds**: SO762 3 seeds (as 5.1); L2-ARCTIC 4 folds x **3 seeds** for both sides. Sprint 5 used one L2 seed per fold, so the single-task comparators get seeds 1, 2 under new tags (`base_l2x`, `<variant>_l2x`; `run_61_local.sh st-l2`); the Sprint 5 files are not touched. Both sides are always restricted to the seeds they share.
+1. **Seeds**: SO762 3 seeds (as 5.1); L2-ARCTIC 4 folds x **3 seeds** for both sides. Sprint 5 used one L2 seed per fold, so the single-task comparators get seeds 1, 2 under new tags (`base_l2x`, `<variant>_l2x`; `scripts/lab/run_61_local.sh st-l2`); the Sprint 5 files are not touched. Both sides are always restricted to the seeds they share.
 2. **Recipe screen**: the single-task models got a screen of six recipes in US 5.3; the multi-task model gets the same kind of small, declared screen, `base` and `lr` (tags `mt_base`, `mt_lr`). Rule: lowest mean over heads of (multi-task validation error / single-task `base` validation error); `lr` goes forward only if it wins by more than 0.01.
 3. **Comparison per head** (test, after all choices): paired speaker bootstrap of multi-task minus single-task (500 resamples, 95 % CI, two-sided p), verdict `better` / `worse` only when the interval excludes 0.
 4. **Validation side**: multi-task is flagged `worse` on validation when it is worse by more than `max(0.01, job-to-job sd of the single-task validation metric)` (the 5.3 margin). Validation has 19 SO762 speakers; differences below the margin are not credited.
@@ -37,17 +37,17 @@ Two groups, not one 9-head model: SO762 and L2-ARCTIC differ in speakers, record
 ## 4. Order of use
 
 ```bash
-bash run_61_local.sh test         # 1. unit tests (CPU)
-bash run_61_local.sh dry          # 2. real tables: heads agree on utterances and splits? (no GPU)
-bash run_61_local.sh smoke        # 3. 2-epoch jobs of both groups: speed and memory
-bash run_61_local.sh st-l2        # 4. extra single-task L2 seeds (comparators)
-bash run_61_local.sh train base   # 5. multi-task, recipe base
-bash run_61_local.sh train lr     # 6. multi-task, recipe lr
-bash run_61_local.sh screen       # 7. which recipe goes forward
-bash run_61_local.sh report mt_base   # 8. comparison table (use the tag the screen chose)
+bash scripts/lab/run_61_local.sh test         # 1. unit tests (CPU)
+bash scripts/lab/run_61_local.sh dry          # 2. real tables: heads agree on utterances and splits? (no GPU)
+bash scripts/lab/run_61_local.sh smoke        # 3. 2-epoch jobs of both groups: speed and memory
+bash scripts/lab/run_61_local.sh st-l2        # 4. extra single-task L2 seeds (comparators)
+bash scripts/lab/run_61_local.sh train base   # 5. multi-task, recipe base
+bash scripts/lab/run_61_local.sh train lr     # 6. multi-task, recipe lr
+bash scripts/lab/run_61_local.sh screen       # 7. which recipe goes forward
+bash scripts/lab/run_61_local.sh report mt_base   # 8. comparison table (use the tag the screen chose)
 ```
 
-Running several jobs on the GPU at once: `bash run_61_local.sh --parallel N <command>` (works with `smoke`, `st-l2`, `train base|lr`). One job = one (group, seed) for `train`, one (variant, task, seed) for `st-l2`; jobs write different files and are seeded, so results equal a sequential run. Choose N with `bash run_61_local.sh --parallel 3 smoke` (prints wall time, peak GPU memory and per-job s/epoch; compare with the single `smoke`): N x peak GPU GB must fit in the card, and the total time must drop. Logs: `logs/61_<job>.log`. Never start two processes on the same (tag, group, seed).
+Running several jobs on the GPU at once: `bash scripts/lab/run_61_local.sh --parallel N <command>` (works with `smoke`, `st-l2`, `train base|lr`). One job = one (group, seed) for `train`, one (variant, task, seed) for `st-l2`; jobs write different files and are seeded, so results equal a sequential run. Choose N with `bash scripts/lab/run_61_local.sh --parallel 3 smoke` (prints wall time, peak GPU memory and per-job s/epoch; compare with the single `smoke`): N x peak GPU GB must fit in the card, and the total time must drop. Logs: `logs/61_<job>.log`. Never start two processes on the same (tag, group, seed).
 
 `report` writes `results/tables/multitask/us61_report_<tag>.md` (+ `us61_headline_<tag>.csv`, `us61_jobs_<tag>.csv`, `us61_efficiency_<tag>.csv`).
 

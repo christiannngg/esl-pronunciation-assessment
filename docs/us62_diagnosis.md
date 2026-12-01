@@ -43,11 +43,11 @@ Reading rule (declared): an ablation **recovers** a negatively transferred head 
 ## 4. Order of use
 
 ```bash
-bash run_62_local.sh test                       # 1. unit tests (CPU)
+bash scripts/lab/run_62_local.sh test                       # 1. unit tests (CPU)
 python -m src.models.multitask dry-run --variant phone_pair   # 2. optional: the ablation groups build on the real tables (also word_phone)
-bash run_62_local.sh analyse                    # 3. diagnosis from existing results (no GPU); read results/tables/multitask/us62_report.md
-bash run_62_local.sh --parallel 2 ablate phone_pair word_phone w_mispron3    # 4. only after reading 3: the three ablations (9 jobs)
-bash run_62_local.sh analyse                    # 5. again: picks up every finished ablation
+bash scripts/lab/run_62_local.sh analyse                    # 3. diagnosis from existing results (no GPU); read results/tables/multitask/us62_report.md
+bash scripts/lab/run_62_local.sh --parallel 2 ablate phone_pair word_phone w_mispron3    # 4. only after reading 3: the three ablations (9 jobs)
+bash scripts/lab/run_62_local.sh analyse                    # 5. again: picks up every finished ablation
 ```
 
 Needs the US 6.1 headline csvs for the carried-forward recipes (`report_us61 --tag mt_base --groups so762`, `report_us61 --tag mt_lr --variant lr --groups l2`), which exist already.

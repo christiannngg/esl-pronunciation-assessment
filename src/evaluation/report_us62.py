@@ -8,7 +8,7 @@ US 6.2 - diagnosis of the multi-task models: where does sharing the encoder help
 Needs (all written earlier, nothing is trained here):
   * results/tables/multitask/us61_headline_<tag>.csv   (python -m src.evaluation.report_us61 --tag <tag> --groups <group>)
   * experiments/results/multitask/<tag>/_group_<group>/fold*/seed*.npz  (per-epoch gradient diagnostics written by the training jobs)
-  * optional: ablation jobs, tags ``mt62_<variant>`` (bash run_62_local.sh ablate <variant>)
+  * optional: ablation jobs, tags ``mt62_<variant>`` (bash scripts/lab/run_62_local.sh ablate <variant>)
 
 What it reports, per group (the recipe of each group is `compare62.group_tags` in configs/multitask.yaml, decided by the US 6.1 validation screen):
   1. Transfer: multi-task minus the single-task model trained with the SAME recipe, test, paired speaker bootstrap (the US 6.1 numbers, matched comparator).

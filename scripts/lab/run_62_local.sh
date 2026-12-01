@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # US 6.2 (Sprint 6) on the lab machine. Resumable: re-running skips finished jobs.
-#   bash run_62_local.sh [--parallel N] <command>
+#   bash scripts/lab/run_62_local.sh [--parallel N] <command>
 #
 #   test                 unit tests of the diagnosis code (CPU, seconds)
 #   analyse              the diagnosis from what already exists: transfer, gradient shares / conflict, stopping compromise, ablations that have been run
@@ -10,7 +10,7 @@
 #
 # Order: run `analyse` first (needs the US 6.1 headline csvs: report_us61 --tag mt_base --groups so762 ; report_us61 --tag mt_lr --variant lr --groups l2),
 # read it, then run the ablations, then `analyse` again (it picks up every finished ablation).
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/../.."
 source .venv/bin/activate
 export SSL_CACHE="${SSL_CACHE:-$HOME/chrisg/ssl_cache}"
 PAR=1
@@ -61,7 +61,7 @@ case "${1:-}" in
   ablate)
     names="${*:2}"
     [ "$names" = "all" ] && names="$ABLATIONS"
-    [ -z "$names" ] && { echo "usage: bash run_62_local.sh [--parallel N] ablate phone_pair|word_phone|w_mispron3|all  (several names allowed)"; exit 1; }
+    [ -z "$names" ] && { echo "usage: bash scripts/lab/run_62_local.sh [--parallel N] ablate phone_pair|word_phone|w_mispron3|all  (several names allowed)"; exit 1; }
     units=()
     for a in $names; do
       case " $ABLATIONS " in *" $a "*) ;; *) echo "unknown ablation $a (choose from: $ABLATIONS)"; exit 1 ;; esac
@@ -72,5 +72,5 @@ case "${1:-}" in
     [ -s "$FAILED" ] && { echo "some jobs failed:"; cat "$FAILED"; } ;;
   status)
     for a in $ABLATIONS; do echo "== $a"; python -m src.models.multitask status --tag "mt62_$a" --variant "$a" --groups so762; done ;;
-  *) echo "usage: bash run_62_local.sh [--parallel N] test|analyse|ablate <name>|all|status"; exit 1 ;;
+  *) echo "usage: bash scripts/lab/run_62_local.sh [--parallel N] test|analyse|ablate <name>|all|status"; exit 1 ;;
 esac

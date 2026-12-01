@@ -55,3 +55,9 @@ processed/
 # Serving scratch space
 serving/work/
 serving/work_*/mfa/
+
+# Slurm job logs
+s8_*.out
+slurm-*.out
+_sync/
+_to_delete/

@@ -16,7 +16,7 @@ groups:
 tasks: [sent_accuracy, sent_fluency, sent_prosodic, sent_total, word_accuracy, phone_score, phone_mispron_t1.0, l2_phone_error, l2_word_error]
 seeds: [0, 1, 2]                     # SO762 group: three seeds on its single fold (as US 5.1)
 l2_seeds: [0, 1, 2]                  # L2-ARCTIC group: 4 folds x 3 seeds (US 5.1 used one seed per fold; the single-task comparators are re-run for seeds 1, 2:
-                                     #   bash run_61_local.sh st-l2, tags `base_l2x` and `<variant>_l2x`)
+                                     #   bash scripts/lab/run_61_local.sh st-l2, tags `base_l2x` and `<variant>_l2x`)
 
 model:
   alpha_mode: per_head               # per_head = every head learns its own layer-weighted sum (tasks use different layers, US 4.2/4.3) | shared

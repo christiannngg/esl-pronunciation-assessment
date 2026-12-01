@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # US 5.3 (Sprint 5) on the lab GPU. Resumable: re-running skips finished jobs. Each variant is a tag of the same name (configs/finetune.yaml `variants`).
-#   bash run_53_local.sh smoke            # 2-epoch check that the masking / noise / freezing variants run (a few minutes)
-#   bash run_53_local.sh train lr         # one variant, all 9 tasks (about as long as US 5.1: ~1 h; freeze variants are faster)
-#   bash run_53_local.sh train all        # lr reg mask noise freeze6, then freeze9 on the W6 tasks only (several hours, resumable)
-#   bash run_53_local.sh report           # results/tables/finetune/us53_report.md (variants that have finished jobs)
-cd "$(dirname "$0")"
+#   bash scripts/lab/run_53_local.sh smoke            # 2-epoch check that the masking / noise / freezing variants run (a few minutes)
+#   bash scripts/lab/run_53_local.sh train lr         # one variant, all 9 tasks (about as long as US 5.1: ~1 h; freeze variants are faster)
+#   bash scripts/lab/run_53_local.sh train all        # lr reg mask noise freeze6, then freeze9 on the W6 tasks only (several hours, resumable)
+#   bash scripts/lab/run_53_local.sh report           # results/tables/finetune/us53_report.md (variants that have finished jobs)
+cd "$(dirname "$0")/../.."
 source .venv/bin/activate
 export SSL_CACHE="${SSL_CACHE:-$HOME/chrisg/ssl_cache}"
 ALL_TASKS="sent_accuracy sent_fluency sent_prosodic sent_total word_accuracy phone_score phone_mispron_t1.0 l2_phone_error l2_word_error"
@@ -36,9 +36,9 @@ case "${1:-}" in
            train_variant freeze9 $W6_TASKS ;;
       freeze9) train_variant freeze9 $W6_TASKS ;;
       lr|reg|mask|noise|freeze6) train_variant "$2" $ALL_TASKS ;;
-      *) echo "usage: bash run_53_local.sh train lr|reg|mask|noise|freeze6|freeze9|all"; exit 1 ;;
+      *) echo "usage: bash scripts/lab/run_53_local.sh train lr|reg|mask|noise|freeze6|freeze9|all"; exit 1 ;;
     esac ;;
   report)
     python -m src.evaluation.report_us53 ;;
-  *) echo "usage: bash run_53_local.sh smoke|train <variant|all>|report"; exit 1 ;;
+  *) echo "usage: bash scripts/lab/run_53_local.sh smoke|train <variant|all>|report"; exit 1 ;;
 esac

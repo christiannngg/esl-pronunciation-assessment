@@ -2,7 +2,7 @@
 
 **Outcome: negative result. The fix was not accepted. MT-GN15 stays the model of record and the demo model.** The weakness is real, it was diagnosed (US 8.1, 8.2), two kinds of fix were screened by cross-validation, the one eligible candidate was tested once on the held-out test speakers, and it made the target head worse.
 
-Status: complete. Pre-declared design and every choice made before a run: `docs/sprint8_plan.md` sections 5 and 9. Code: `src/models/fix_s8.py`, `src/evaluation/report_us83.py`, `run_83_lab.sh`. Tables: `results/tables/fix/`.
+Status: complete. Pre-declared design and every choice made before a run: `docs/sprint8_plan.md` sections 5 and 9. Code: `src/models/fix_s8.py`, `src/evaluation/report_us83.py`, `scripts/lab/run_83_lab.sh`. Tables: `results/tables/fix/`.
 
 ## 1. The weakness
 Subgroup SO762 child/teen speakers, target head `phone_mispron_t1.0` (the only Holm-significant adverse age gap in US 8.1). On the test speakers, the control model (MT-GN15 re-run, 3 seeds) scores macro-F1 0.717 for adult speakers and 0.597 for child/teen speakers (error 0.283 vs 0.403, gap 0.120). US 8.2 found: the compression of child/teen scores is real and not label noise; fine-tuning does not change the gap; multi-task sharing costs the child/teen group on this head (-0.024 F1); recall at the shared threshold is far lower for child/teen speakers, mostly through the calibration part of the recall gap.
@@ -67,4 +67,4 @@ Per-group thresholds do not reduce the macro-F1 gap, and the chosen child/teen t
 - F3 (age adversary) was not tried; the decision-layer threshold analysis is a reference only.
 
 ## 8. Reproduce
-Folds: the committed `data/splits/so762_cv_s8.csv` (= `fix_s8.make_folds()`); on the lab `bash run_83_lab.sh cv all`, `select`, `reference`, `final`; locally `python -m src.evaluation.report_us83 final` (needs the pushed `results/analysis/us71/S8-*.npz`).
+Folds: the committed `data/splits/so762_cv_s8.csv` (= `fix_s8.make_folds()`); on the lab `bash scripts/lab/run_83_lab.sh cv all`, `select`, `reference`, `final`; locally `python -m src.evaluation.report_us83 final` (needs the pushed `results/analysis/us71/S8-*.npz`).

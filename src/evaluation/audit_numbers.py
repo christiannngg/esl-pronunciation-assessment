@@ -47,7 +47,7 @@ def audit_registry():
     keys = [r["key"] for r in reg]
     check("registry.unique_keys", len(keys) == len(set(keys)), "duplicate keys")
     # completeness: the registry must contain every group the documents quote (a stale registry would otherwise audit cleanly)
-    for prefix, n_expected in (("planted.", 4), ("guard.", 12), ("heldout.", 24), ("parity.", 21), ("align.", 7), ("case.", 34), ("ext.", 132)):
+    for prefix, n_expected in (("planted.", 4), ("guard.", 12), ("heldout.", 24), ("parity.", 21), ("align.", 7), ("case.", 34), ("ext.", 132), ("s11.", 62)):
         n_found = sum(k.startswith(prefix) for k in keys)
         check("registry.groups_complete", n_found == n_expected, f"{prefix}* has {n_found} entries, expected {n_expected}")
     cache = {}

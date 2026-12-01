@@ -327,7 +327,7 @@ def write_report(path: Path, thr: dict, flags: pd.DataFrame, seen: pd.DataFrame,
         L += ["Curves: " + ", ".join(f"`{p.relative_to(FT.REPO)}`" for p in figs), ""]
     L += ["## 2. Seen vs held-out speakers", ""]
     if seen.empty:
-        L += ["Not available: run `bash run_52_local.sh seen` first.", ""]
+        L += ["Not available: run `bash scripts/lab/run_52_local.sh seen` first.", ""]
     else:
         L += ["Runs trained on 80 % of each training speaker's utterances. `seen` = the held-back 20 % (same speakers, unseen utterances), `val` / `test` = held-out speakers, "
               "`train` = a subsample of training utterances in eval mode. RMSE (regression) or macro-F1 with the class-weighted argmax (classification); 95 % speaker-bootstrap CIs.", ""]

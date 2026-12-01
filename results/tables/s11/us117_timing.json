@@ -1,0 +1,11 @@
+[
+ {
+  "component": "mt_gn15",
+  "load_s": 3.6,
+  "rss_mb_after_load_and_run": 1442,
+  "n_clips": 8,
+  "median_s": 0.087,
+  "max_s": 0.1,
+  "mean_clip_s": 3.04
+ }
+]

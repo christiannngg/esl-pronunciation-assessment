@@ -2,18 +2,19 @@
 
 # Weakness-to-fix casebook
 
-Eight weaknesses found while building the pronunciation assessor, what was tried, and what happened. Each case has the same fields: **symptom**, **how it was measured**, **diagnosis**, **fix and why**, **before and after**, **outcome**, **what remains**. All intervals are 95 % speaker-level bootstrap intervals on the held-out test speakers unless a case says otherwise. Every number is read from `results/final/numbers.json`, which `report_final` checks against the sprint tables (the few that exist only in a sprint document are checked as exact sentences).
+Nine weaknesses found while building the pronunciation assessor, what was tried, and what happened. Each case has the same fields: **symptom**, **how it was measured**, **diagnosis**, **fix and why**, **before and after**, **outcome**, **what remains**. All intervals are 95 % speaker-level bootstrap intervals on the held-out test speakers unless a case says otherwise. Every number is read from `results/final/numbers.json`, which `report_final` checks against the sprint tables (the few that exist only in a sprint document are checked as exact sentences).
 
 | #   | case                                                               | sprint | outcome                                      |
 | --- | ------------------------------------------------------------------ | ------ | -------------------------------------------- |
-| 1   | Class imbalance: the baseline predicts almost no mispronunciations | 3      | **fixed for detection**; precision stays low |
+| 1   | Class imbalance: the baseline predicts almost no mispronunciations | 3, 11  | **fixed for detection**; precision stays low |
 | 2   | Sentence scores missing pause, rate and pitch cues                 | 3      | **fixed**                                    |
 | 3   | wav2vec 2.0 last layer unusable                                    | 4      | **fixed**                                    |
 | 4   | Hidden overfitting, over-confident heads, one unstable seed        | 5      | **stability fixed; test did not improve**    |
 | 5   | Negative transfer onto mispronunciation detection                  | 6      | **fixed by GradNorm** (with disclosures)     |
 | 6   | Child/teen mispronunciation gap                                    | 8      | **negative result**                          |
-| 7   | Low-score compression (W8)                                         | 3-5    | **open**                                     |
-| 8   | Alignment sensitivity of word and phone feedback                   | 9      | **measured and disclosed**                   |
+| 7   | Low-score compression (W8)                                         | 3-5, 11 | **open** (maps and CCC loss tried, not adopted) |
+| 8   | Alignment sensitivity of word and phone feedback                   | 9, 11  | **measured and disclosed**                   |
+| 9   | Word and phone heads blind to context and to what was said         | 11     | **improved offline** (word PCC); not served  |
 
 The pattern across the cases: fixes worked where the cause was a decision rule (1), missing features (2), a layer choice (3) or a loss balance (5). They did not work where the cause is the data: scarce low scores and scarce child/teen mispronunciations (6, 7), or validation sets too small to rank variants (4).
 
@@ -28,6 +29,7 @@ The pattern across the cases: fixes worked where the cause was a decision rule (
 - **Before and after.** Macro-F1 {{us33.phone_mispron_t1.0.before_macro_f1}} to {{us33.phone_mispron_t1.0.after_macro_f1}}, change {{us33.phone_mispron_t1.0.delta_macro_f1|+}} [{{us33.phone_mispron_t1.0.delta_macro_f1_lo|+}}, {{us33.phone_mispron_t1.0.delta_macro_f1_hi|+}}]. Error-class F1 {{case.s3.mispron_f1_before}} to {{case.s3.mispron_f1_after}}. On L2-ARCTIC phone error type (4 classes) macro-F1 rose {{case.s3.l2_type_delta|+}} [{{case.s3.l2_type_lo|+}}, {{case.s3.l2_type_hi|+}}].
 - **Outcome.** Fixed for detection. The gain is a recall and precision trade, not new information.
 - **What remains.** Precision is still low. The app words word and phone feedback as "might need practice", not as errors.
+- **Sprint 11 update (US 11.2).** The remaining problem was the operating point of the model of record: at the old default phone-flag threshold it rarely fired on real errors. Choosing the threshold by F2 on validation (recall weighted over precision) and testing once moved test F2 from {{s11.dec.us112_phone_flag.before}} to {{s11.dec.us112_phone_flag.after}}, change {{s11.dec.us112_phone_flag.delta|+}} [{{s11.dec.us112_phone_flag.lo|+}}, {{s11.dec.us112_phone_flag.hi|+}}], Holm p {{s11.dec.us112_phone_flag.p_holm|p}}. This is adopted and served (the new threshold is in the model card). A live check showed the limit that remains: a speaker who said "dis" for "this" was not flagged on the DH, because the model's phone probability there stayed very low, so the flag is a better-tuned screen, not a detector of every substitution.
 
 ## 2. Missing prosody cues (Sprint 3, US 3.3)
 
@@ -79,6 +81,7 @@ The pattern across the cases: fixes worked where the cause was a decision rule (
 - **A corrected diagnosis.** Per-age-group thresholds, which the calibration reading predicted would help, did not: the gap went from {{case.s8.thr_gap_default}} to {{case.s8.thr_gap_per_group}}. Equalising recall is not the same as closing the F1 gap, because child/teen positives are rarer and ranked worse.
 - **Outcome.** Negative result. All three pre-declared acceptance rules failed, so the fix was not adopted and the delivered model keeps the gap.
 - **What remains.** The gap is documented as a limitation with its size and interval. What would plausibly help is more real child/teen speech with phone-level labels, which this project does not have. This is untested.
+- **Sprint 11.** A further attempt on this gap (US 11.8) was planned as optional and not run, to protect the freeze; the negative result above stands as the project's last word on it.
 
 ## 7. Low-score compression, W8 (Sprints 3 to 5)
 
@@ -87,6 +90,7 @@ The pattern across the cases: fixes worked where the cause was a decision rule (
 - **Diagnosis.** Few training items have low scores, and the model regresses to the mean where data is thinnest.
 - **Fix and why.** Sprint 3 tried oversampling low scores. It lowered the over-prediction of low items but shifted everything down: RMSE for the phone random forest went from {{case.s3.resample_phone_rf_before}} to {{case.s3.resample_phone_rf_after}} and for the word model from {{case.s3.resample_word_rf_before}} to {{case.s3.resample_word_rf_after}}, so it was not selected.
 - **Outcome.** Open. No variant in Sprint 5 targeted it either.
+- **Sprint 11 update.** Two further fixes were tried with the rules fixed in advance. Post-hoc calibration maps for word accuracy (isotonic, variance matching, US 11.3) did not meet the rule: the best one reduced validation low-bin bias from {{s11.dec.us113_word_map.before}} to {{s11.dec.us113_word_map.after}}, a reduction of {{s11.dec.us113_word_map.delta}} that is short of the rule, so none was adopted. A concordance (CCC) loss on the word and phone heads (US 11.6) was not eligible either (best summed slope gain {{s11.dec.us116_ccc.delta}} on validation). What did help is context: the composite of case 9 raised word-accuracy PCC, but compression of low scores was not the quantity it was tested on.
 - **What remains.** A loss that re-weights low scores is untested. The app presents estimates, not a grade, and labels words by rating rather than by score.
 
 ## 8. Alignment sensitivity of word and phone feedback (Sprint 9, US 9.1)
@@ -97,4 +101,15 @@ The pattern across the cases: fixes worked where the cause was a decision rule (
 - **Before and after.** Sentence scores do not depend on the alignment: the largest change in sentence total is {{align.max_abs_change_sentence_total|int}}. Word accuracy moves by {{align.mean_abs_change_word_accuracy}} on average, and phone flags change in {{align.clips_with_changed_flags|int}} clip (up to {{align.max_flags_changed_in_one_clip|int}} flags).
 - **Fix and why.** No detector was adopted: a simple one flagged two clips but missed the worst one. The interface states that word and phone feedback is approximate and uses "might need practice" wording; alignment failures return an error, never scores.
 - **Outcome.** Measured and disclosed, not removed. Word and phone feedback is dependable in 29 of 30 clips up to small shifts and unreliable in about 1 of 30.
+- **Sprint 11 update (US 11.4, evaluations D and E).** Two ideas for detecting bad alignment were tested and neither was adopted: a phone-error-rate guard from the recognizer, which caught most deliberately mismatched sentences but also flagged some matched ones, and a boundary-disagreement check, which flagged the known bad clip and also some good ones. The warning stays a documented limit, not a feature.
 - **What remains.** Alignment is about {{serving.latency.alignment_share_pct|int}} % of the roughly {{serving.latency.end_to_end_s|int}} seconds per recording. A confidence signal from the aligner's likelihood is a candidate and untested. The check covers 30 clips of one corpus; browser-microphone recordings may align differently.
+
+## 9. Word and phone heads blind to context and to what was said (Sprint 11, US 11.4 and 11.5)
+
+- **Symptom.** Against the published GOPT result, the project's word and phone scores trail, and in the live demo a substituted sound ("dis" for "this") was not flagged. The model of record scores each phone from its own acoustic pooling, with no view of the neighbouring phones and no record of what was actually heard.
+- **How it was measured.** Test PCC for word accuracy and phone score, macro-F1 for mispronunciation, paired speaker bootstrap against the three-seed MT-GN15, Holm correction over the seven Sprint 11 tests (H7). The composite's own interval is compared with GOPT's published value, with the rule that a published value inside our interval is "not distinguishable".
+- **Diagnosis.** Two missing inputs: phone context, and an independent recognizer's reading of the phones. The recognizer alone is a high-recall, low-precision detector; it responds to planted substitutions but its raw mismatch alone is not a good flag.
+- **Fix and why.** A two-layer transformer over the phone tokens (US 11.5) with recognizer outcome and GOP as extra token features, chosen after validation as the post-hoc candidate `ctxgop_wp`. A simpler fusion of recognizer features with the MT-GN15 flag (US 11.4) was adopted by its rule but not served.
+- **Before and after.** Word accuracy PCC {{s11.heads.word_accuracy.ref}} to {{s11.heads.word_accuracy.cand}}, change {{s11.heads.word_accuracy.delta|+}} [{{s11.heads.word_accuracy.lo|+}}, {{s11.heads.word_accuracy.hi|+}}], Holm p {{s11.heads.word_accuracy.p_holm|p}}. Phone score PCC {{s11.heads.phone_score.ref}} to {{s11.heads.phone_score.cand}}, change {{s11.heads.phone_score.delta|+}} [{{s11.heads.phone_score.lo|+}}, {{s11.heads.phone_score.hi|+}}]. Mispronunciation macro-F1 {{s11.heads.phone_mispron_t1.0.ref}} to {{s11.heads.phone_mispron_t1.0.cand}}, change {{s11.heads.phone_mispron_t1.0.delta|+}} [{{s11.heads.phone_mispron_t1.0.lo|+}}, {{s11.heads.phone_mispron_t1.0.hi|+}}]. The fusion alone: macro-F1 {{s11.dec.us114_fusion.before}} to {{s11.dec.us114_fusion.after}}, change {{s11.dec.us114_fusion.delta|+}} [{{s11.dec.us114_fusion.lo|+}}, {{s11.dec.us114_fusion.hi|+}}]. The published GOPT word PCC is {{s11.heads.word_accuracy.gopt}} and phone PCC {{s11.heads.phone_score.gopt}} (different corpus split, so a reference point, not a head-to-head).
+- **Outcome.** Improved offline. The composite is adopted by the pre-declared rule but not served: the demo keeps MT-GN15 with the recognizer's "heard as" shown as information only, because the serving path for the composite was judged a day of work against a six-day budget.
+- **What remains.** The composite was chosen after seeing other candidates, so it is labelled post-hoc. The adopted fusion never fires on planted substitutions because its threshold is set for precision, so the demo's worst case is not fixed by it. Any recall-oriented fusion would be a new system and a new test look.
