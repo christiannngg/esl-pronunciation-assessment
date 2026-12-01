@@ -16,6 +16,14 @@ def build_service(settings: Settings) -> AssessmentService:
 
     bank = PromptBank.from_file(settings.prompts)
     model = PronunciationModel(settings.checkpoint, settings.stats, settings.device, settings.decision)
+    baseline = None
+    if settings.baseline.is_file() and str(settings.baseline) != "off":
+        from src.serving.baseline import BaselineScorer
+        baseline = BaselineScorer(settings.baseline)
+    recognizer = None
+    if settings.heard:
+        from src.serving.heard import HeardRecognizer
+        recognizer = HeardRecognizer(settings.device)
     source = json.loads(settings.stats.read_text())["source"]
     return AssessmentService(
         bank=bank,
@@ -25,4 +33,6 @@ def build_service(settings: Settings) -> AssessmentService:
         model_label=f"{source['tag']} ({settings.checkpoint.stem})",
         guard=SentenceFitGuard(),
         decision=model.decision,
+        baseline=baseline,
+        recognizer=recognizer,
     )

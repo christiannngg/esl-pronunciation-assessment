@@ -4,7 +4,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Protocol
 
-from fastapi import Depends, FastAPI, File, Form, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -19,7 +19,7 @@ class Service(Protocol):
 
     def prompts(self) -> list[Prompt]: ...
 
-    def assess(self, payload: bytes, prompt_id: str) -> Assessment: ...
+    def assess(self, payload: bytes, prompt_id: str, compare: str | None = None) -> Assessment: ...
 
 
 def create_app(service: Service | None = None, settings: Settings | None = None) -> FastAPI:
@@ -50,11 +50,11 @@ def create_app(service: Service | None = None, settings: Settings | None = None)
         return [PromptOut(id=prompt.id, text=prompt.text) for prompt in service.prompts()]
 
     @app.post("/assess", response_model=Assessment)
-    def assess(audio: UploadFile = File(...), prompt_id: str = Form(...), service: Service = Depends(get_service)) -> Assessment:
+    def assess(audio: UploadFile = File(...), prompt_id: str = Form(...), compare: str | None = Query(default=None), service: Service = Depends(get_service)) -> Assessment:
         payload = audio.file.read(settings.max_upload_bytes + 1)
         if len(payload) > settings.max_upload_bytes:
             raise UploadTooLargeError(f"The recording is larger than {settings.max_upload_bytes // (1024 * 1024)} MB.")
-        return service.assess(payload, prompt_id)
+        return service.assess(payload, prompt_id, compare=compare) if compare else service.assess(payload, prompt_id)
 
     return app
 

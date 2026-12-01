@@ -37,11 +37,17 @@ export function fetchPrompts(): Promise<Prompt[]> {
   return request<Prompt[]>("/prompts");
 }
 
-export function assess(recording: Blob, promptId: string): Promise<Assessment> {
+export interface AssessOptions {
+  /** Ask the server to score the recording with the traditional-feature baseline as well. */
+  compare?: "baseline";
+}
+
+export function assess(recording: Blob, promptId: string, options: AssessOptions = {}): Promise<Assessment> {
   const form = new FormData();
   form.append("audio", recording, `recording.${extensionFor(recording.type)}`);
   form.append("prompt_id", promptId);
-  return request<Assessment>("/assess", { method: "POST", body: form });
+  const query = options.compare ? `?compare=${options.compare}` : "";
+  return request<Assessment>(`/assess${query}`, { method: "POST", body: form });
 }
 
 // The server decodes by content, so the extension only helps humans reading logs.

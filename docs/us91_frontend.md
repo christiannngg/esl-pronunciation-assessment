@@ -41,6 +41,14 @@ The smoke test plays a generated tone through Chrome's fake microphone, records 
 - **Upload a recording** lets you choose an audio file (for example a held-out `.wav`) instead of recording. It becomes the current recording and goes through the same **Get feedback** path as a microphone clip. Pick the file's own sentence; a different sentence is not rejected, but usually gets the `poor_sentence_fit` notice (see `docs/us92_no_participants.md`, section 3.4).
 - Recording stops by itself at 18 s (the server limit is 20 s).
 
+## Demo upgrades (US 11.7)
+
+- **Compare with traditional features** (checkbox under the recorder). When ticked, the request is `POST /assess?compare=baseline` and the results get a table, "Two ways of scoring this recording": the four sentence scores and every word's band and score, with the traditional-feature model on the left and the pretrained model on the right, plus how many sounds each flags (the pretrained model's count follows the sensitivity slider). The server answers `compare_unavailable` when the baseline bundle is not loaded; the app then says so and tells the learner to untick the box.
+- **Heard as.** When the server runs the recognizer, a sound the recognizer heard differently says "may have sounded like X" (or "a different sound" when it cannot name one) or "may have been left out" under the sound's score. It is shown whether or not the sound is flagged, never changes a flag, and nothing is shown for a sound heard as expected or when the recognizer is off.
+- **Sensitivity slider**: done in US 11.2 (not repeated here).
+- Alignment and wrong-sentence warnings from US 11.4 D–E were not adopted by their rules, so there are none.
+- Tests: `Results.test.tsx` (comparison table, counts moving with the slider, heard-as wording, nothing for a match), `client.test.ts` (query string, `compare_unavailable` copy), two new Playwright smoke tests (toggle on and off).
+
 ## Not yet done (iteration 4)
 
 - Band thresholds (8 and 5) are first guesses, not calibrated.

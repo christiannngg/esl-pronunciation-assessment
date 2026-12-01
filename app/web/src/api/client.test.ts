@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SAMPLE_ASSESSMENT } from "../test/fixtures";
+import { describeError } from "../copy/errors";
 import { ApiError, SERVER_UNREACHABLE, assess } from "./client";
 
 const recording = new Blob(["audio"], { type: "audio/webm" });
@@ -43,5 +44,20 @@ describe("assess", () => {
   it("copes with a non-JSON error response", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("oops", { status: 500 })));
     await expect(assess(recording, "p01")).rejects.toMatchObject({ code: "unexpected_error" });
+  });
+
+  it("asks for the baseline comparison only when told to", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async () => new Response(JSON.stringify(SAMPLE_ASSESSMENT), { status: 200 })));
+    await assess(recording, "p01");
+    await assess(recording, "p01", { compare: "baseline" });
+    expect(String(vi.mocked(fetch).mock.calls[0][0])).toMatch(/\/assess$/);
+    expect(String(vi.mocked(fetch).mock.calls[1][0])).toMatch(/\/assess\?compare=baseline$/);
+  });
+
+  it("explains when the server has no baseline loaded", async () => {
+    respondWith({ error: "compare_unavailable", message: "not loaded" }, 400);
+    const error = await assess(recording, "p01", { compare: "baseline" }).catch((e: ApiError) => e);
+    expect(error).toBeInstanceOf(ApiError);
+    expect(describeError(error as ApiError).title).toMatch(/comparison isn't available/);
   });
 });

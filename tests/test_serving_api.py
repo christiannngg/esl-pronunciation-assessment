@@ -5,7 +5,7 @@ from src.serving.api import create_app
 from src.serving.audio import AudioPreparer
 from src.serving.errors import AlignmentError
 from src.serving.settings import Settings
-from tests.serving_support import FakeAligner, FakeScorer, fixed_decoder, make_service, noise
+from tests.serving_support import FakeAligner, FakeBaseline, FakeRecognizer, FakeScorer, fixed_decoder, make_service, noise
 
 ORIGIN = "http://localhost:5173"
 
@@ -45,7 +45,9 @@ def test_assess_returns_feedback_for_the_recording(client):
     body = response.json()
     assert response.status_code == 200
     assert body["prompt_id"] == "p01"
-    assert set(body) == {"prompt_id", "duration_s", "sentence", "words", "warnings", "timings", "decision"}
+    assert set(body) == {"prompt_id", "duration_s", "sentence", "words", "warnings", "timings", "decision", "baseline"}
+    assert body["baseline"] is None
+    assert body["words"][0]["phones"][0]["heard_outcome"] is None
     assert body["words"][0]["phones"][1]["flagged"] is True
 
 
@@ -91,3 +93,49 @@ def test_frontend_origin_is_allowed_by_cors(client):
 def test_other_origins_are_not_allowed(client):
     response = client.get("/health", headers={"Origin": "http://evil.example"})
     assert "access-control-allow-origin" not in response.headers
+
+
+def upload_compare(client: TestClient, compare: str):
+    return client.post("/assess", params={"compare": compare}, files={"audio": ("recording.webm", b"audio", "audio/webm")}, data={"prompt_id": "p01"})
+
+
+def test_compare_baseline_returns_both_systems_for_the_same_words():
+    with client_for(make_service(baseline=FakeBaseline())) as compared:
+        body = upload_compare(compared, "baseline").json()
+    assert body["sentence"]["accuracy"] == 7.0 and body["baseline"]["sentence"]["accuracy"] == 5.0
+    assert body["baseline"]["label"] == "fake baseline"
+    assert [w["text"] for w in body["baseline"]["words"]] == [w["text"] for w in body["words"]]
+    assert [len(w["phones"]) for w in body["baseline"]["words"]] == [len(w["phones"]) for w in body["words"]]
+    assert body["baseline"]["words"][0]["accuracy"] == 6.0          # the pretrained model's -0.5 is clipped to 0, the baseline's own value is kept
+    assert body["words"][0]["accuracy"] == 0.0
+
+
+def test_without_compare_the_baseline_is_not_run():
+    baseline = FakeBaseline()
+    with client_for(make_service(baseline=baseline)) as plain:
+        body = upload(plain).json()
+    assert body["baseline"] is None and baseline.calls == 0
+
+
+def test_compare_without_a_loaded_baseline_is_a_clear_400(client):
+    response = upload_compare(client, "baseline")
+    assert response.status_code == 400
+    assert response.json()["error"] == "compare_unavailable"
+
+
+def test_an_unknown_comparison_is_a_400():
+    with client_for(make_service(baseline=FakeBaseline())) as compared:
+        assert upload_compare(compared, "gpt").status_code == 400
+
+
+def test_heard_as_is_informational_and_only_a_substitution_names_a_sound():
+    with client_for(make_service(recognizer=FakeRecognizer())) as heard:
+        body = upload(heard).json()
+    phones = [p for w in body["words"] for p in w["phones"]]
+    assert (phones[1]["heard_outcome"], phones[1]["heard"]) == ("substitution", "D")
+    assert (phones[2]["heard_outcome"], phones[2]["heard"]) == ("deletion", None)
+    assert (phones[0]["heard_outcome"], phones[0]["heard"]) == ("match", None)
+    plain = upload(client_for(make_service()).__enter__()).json()
+    plain_phones = [p for w in plain["words"] for p in w["phones"]]
+    assert [p["flagged"] for p in phones] == [p["flagged"] for p in plain_phones]
+    assert [p["score"] for p in phones] == [p["score"] for p in plain_phones]

@@ -378,3 +378,38 @@ button.recording::before {
 .sensitivity input[type="range"] {
   width: 100%;
 }
+
+.compare-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.phone-heard {
+  font-size: 0.75rem;
+  color: var(--muted);
+  max-width: 7rem;
+}
+
+.comparison {
+  margin-top: 1.5rem;
+}
+
+.comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.comparison th,
+.comparison td {
+  text-align: left;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.comparison th[scope="col"] {
+  font-weight: 700;
+}

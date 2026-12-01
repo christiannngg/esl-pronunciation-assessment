@@ -302,6 +302,16 @@ Word RMSE 1.607 to 1.476 (delta -0.131 [-0.172, -0.090]); phone RMSE 0.305 to 0.
   - Tag `demo-v1.1` once green.
 - **Deliverable:** updated app, `docs/us91_frontend.md` and `us91_backend.md` sections for the new features, tag `demo-v1.1`.
 
+### US 11.7 — scope decisions and status (Tue Dec 1)
+
+Decided with Chris before building: (1) **B is served at all three levels** (sentence, word, phone), by refitting the selected models once and saving them (Sprint 3 kept predictions only); (2) **the composite is served only if the measurement says so**, and the serving code for it does not exist yet (second encoder, context-head inference, recognizer GOP at inference), so the default outcome is "composite stays an offline result"; (3) "heard as" is informational and the flag threshold stays 0.075 (the US 11.4 fusion is adopted by its rule but not served: it would let the recognizer move the flag).
+
+Built (device, uncommitted until Chris commits): `src/serving/baseline_features.py`, `baseline.py`, `heard.py`, `src/models/baseline_serving_fit.py`, `src/serving/time_us117.py`; `compare` plumbing in `api.py`, `assessment.py`, `schemas.py`, `settings.py`, `bootstrap.py`, `errors.py` (`compare_unavailable`); front end `Comparison.tsx`, heard-as wording in `WordDetail.tsx`, toggle in `App.tsx`. The sensitivity slider was already done in US 11.2.
+
+Checked in the build environment: serving tests with fakes (compare, heard-as never changes a score or flag, unknown comparison, baseline absent), feature widths and scorer tests, 42 Vitest tests, `tsc --noEmit`, 4 Playwright smoke tests. **Not yet run (needs the Mac, data and the lab artefacts):** the feature parity test against the stored tables (`tests/test_baseline_parity.py`), the B fit (`python -m src.models.baseline_serving_fit`), the CPU timing (`python -m src.serving.time_us117`), and the live check with a real recording. Tag `demo-v1.1` only after those and the full suites are green.
+
+Update (Tue Dec 1, afternoon): B fitted (29 MB bundle), feature parity test passed on the Mac, timings measured (table in `docs/us91_backend.md`: every component well under a second, memory 0.5 to 1.4 GB). **Composite serving decided: not served** (Chris chose to keep MT-GN15 and spend the day on the freeze and video; the cost objection was removed by the timings, the missing serving path is the reason). A live test showed all words banded "needs practice" for B because the pretrained model's tuned cut-offs were applied to it; B now uses the plain 5 and 8 cut-offs. The sensitivity slider range was extended to 0.001, its chosen value now persists across recordings, and the page shows the highest mispronunciation probability so a model that is confident can be told from a slider that is too short.
+
 ---
 
 ## Sprint 11.8 — Test-Time Speaker Normalisation for Child/Teen Speech (could; Thu Dec 3)

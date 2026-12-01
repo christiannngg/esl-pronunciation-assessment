@@ -1,8 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { fireEvent } from "@testing-library/react";
-import { SAMPLE_ASSESSMENT } from "../test/fixtures";
+import { SAMPLE_ASSESSMENT, SAMPLE_BASELINE } from "../test/fixtures";
 import { Results } from "./Results";
 
 describe("Results", () => {
@@ -59,5 +59,86 @@ describe("Results", () => {
     render(<Results result={result} />);
     expect(screen.getByRole("button", { name: /world needs practice/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /she clear/ })).toBeInTheDocument();
+  });
+
+  it("shows no comparison unless the server sent one", () => {
+    render(<Results result={SAMPLE_ASSESSMENT} />);
+    expect(screen.queryByRole("region", { name: /Comparison of two scoring methods/ })).not.toBeInTheDocument();
+  });
+
+  it("puts the two methods side by side with the same words", () => {
+    render(<Results result={{ ...SAMPLE_ASSESSMENT, baseline: SAMPLE_BASELINE }} />);
+    const table = screen.getByRole("region", { name: /Comparison of two scoring methods/ });
+    expect(within(table).getByRole("columnheader", { name: "Traditional features" })).toBeInTheDocument();
+    expect(within(table).getByRole("columnheader", { name: "Pretrained model" })).toBeInTheDocument();
+    const overall = within(table).getByRole("row", { name: /Overall/ });
+    expect(overall).toHaveTextContent("6.0 / 10");
+    expect(overall).toHaveTextContent("8.2 / 10");
+    expect(within(table).getByRole("row", { name: /world/ })).toHaveTextContent(/mostly clear \(6\.2\).*needs practice \(4\.1\)/);
+  });
+
+  it("bands the baseline with the plain cut-offs, not the ones tuned for the pretrained model", () => {
+    const strict = { rule: "s11", phone_threshold: 0.075, practice_below: 9.6, clear_from: 9.65 };
+    render(<Results result={{ ...SAMPLE_ASSESSMENT, decision: strict, baseline: SAMPLE_BASELINE }} />);
+    const table = screen.getByRole("region", { name: /Comparison of two scoring methods/ });
+    expect(within(table).getByRole("row", { name: /she/ })).toHaveTextContent(/mostly clear \(7\.4\)/);
+  });
+
+  it("counts the flagged sounds of each method, the model's by the chosen sensitivity", () => {
+    render(<Results result={{ ...SAMPLE_ASSESSMENT, baseline: SAMPLE_BASELINE }} />);
+    const row = screen.getByRole("row", { name: /Sounds that might need practice/ });
+    expect(row).toHaveTextContent(/0.*1/);
+    fireEvent.change(screen.getByRole("slider", { name: "Sound sensitivity" }), { target: { value: "0.05" } });
+    expect(row).toHaveTextContent(/0.*2/);
+  });
+
+  it("words what the recognizer heard as a possibility, never a fact", async () => {
+    const world = SAMPLE_ASSESSMENT.words[1];
+    const heard = {
+      ...SAMPLE_ASSESSMENT,
+      words: [
+        SAMPLE_ASSESSMENT.words[0],
+        { ...world, phones: [{ ...world.phones[0], heard_outcome: "substitution" as const, heard: "V" }, { ...world.phones[1], heard_outcome: "deletion" as const }] },
+      ],
+    };
+    render(<Results result={heard} />);
+    await userEvent.click(screen.getByRole("button", { name: /world/ }));
+    expect(screen.getByText("may have sounded like V")).toBeInTheDocument();
+    expect(screen.getByText("may have been left out")).toBeInTheDocument();
+  });
+
+  it("says nothing about what was heard for a match or when the server did not run the recognizer", async () => {
+    const world = SAMPLE_ASSESSMENT.words[1];
+    const matched = { ...SAMPLE_ASSESSMENT, words: [SAMPLE_ASSESSMENT.words[0], { ...world, phones: world.phones.map((p) => ({ ...p, heard_outcome: "match" as const })) }] };
+    const { rerender } = render(<Results result={matched} />);
+    await userEvent.click(screen.getByRole("button", { name: /world/ }));
+    expect(screen.queryByText(/may have/)).not.toBeInTheDocument();
+    rerender(<Results result={SAMPLE_ASSESSMENT} />);
+    expect(screen.queryByText(/may have/)).not.toBeInTheDocument();
+  });
+
+  it("uses a generic wording when the recognizer could not name the sound", async () => {
+    const world = SAMPLE_ASSESSMENT.words[1];
+    const result = { ...SAMPLE_ASSESSMENT, words: [SAMPLE_ASSESSMENT.words[0], { ...world, phones: [{ ...world.phones[0], heard_outcome: "substitution" as const, heard: null }, world.phones[1]] }] };
+    render(<Results result={result} />);
+    await userEvent.click(screen.getByRole("button", { name: /world/ }));
+    expect(screen.getByText("may have sounded like a different sound")).toBeInTheDocument();
+  });
+
+  it("can go low enough to flag a sound the model thinks is very probably fine", () => {
+    const quiet = { ...SAMPLE_ASSESSMENT, words: SAMPLE_ASSESSMENT.words.map((w) => ({ ...w, phones: w.phones.map((p) => ({ ...p, mispronunciation_probability: 0.004, flagged: false })) })) };
+    render(<Results result={quiet} />);
+    const slider = screen.getByRole("slider", { name: "Sound sensitivity" });
+    expect(Number(slider.getAttribute("min"))).toBeLessThanOrEqual(0.001);
+    expect(screen.getByTestId("sensitivity-readout")).toHaveTextContent(/0 flagged.*highest value in this recording is 0\.004/);
+    fireEvent.change(slider, { target: { value: "0.003" } });
+    expect(screen.getByTestId("sensitivity-readout")).toHaveTextContent(/4 flagged/);
+  });
+
+  it("keeps the chosen sensitivity when the parent holds it (a new recording does not reset it)", () => {
+    const { rerender } = render(<Results result={SAMPLE_ASSESSMENT} sensitivity={0.02} />);
+    expect(screen.getByRole("slider", { name: "Sound sensitivity" })).toHaveValue("0.02");
+    rerender(<Results result={{ ...SAMPLE_ASSESSMENT }} sensitivity={0.02} />);
+    expect(screen.getByRole("slider", { name: "Sound sensitivity" })).toHaveValue("0.02");
   });
 });

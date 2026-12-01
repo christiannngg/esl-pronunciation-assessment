@@ -12,6 +12,8 @@ export function App() {
   const recorder = useRecorder();
   const assessment = useAssessment();
   const [promptId, setPromptId] = useState<string | null>(null);
+  const [compare, setCompare] = useState(false);
+  const [sensitivity, setSensitivity] = useState<number | null>(null);
 
   useEffect(() => {
     if (prompts.status === "ready") setPromptId((current) => current ?? prompts.prompts[0].id);
@@ -26,7 +28,7 @@ export function App() {
   };
 
   const submit = () => {
-    if (recorder.recording && promptId) void assessment.submit(recorder.recording.blob, promptId);
+    if (recorder.recording && promptId) void assessment.submit(recorder.recording.blob, promptId, compare ? { compare: "baseline" } : undefined);
   };
 
   return (
@@ -46,6 +48,10 @@ export function App() {
             onSelect={selectPrompt}
           />
           <Recorder recorder={recorder} analysing={analysing} onSubmit={submit} />
+          <label className="compare-toggle">
+            <input type="checkbox" checked={compare} disabled={analysing} onChange={(event) => setCompare(event.target.checked)} />
+            Compare with traditional features
+          </label>
 
           {analysing && (
             <p role="status" className="progress">
@@ -53,7 +59,7 @@ export function App() {
             </p>
           )}
           {assessment.state.status === "failed" && <ErrorNotice error={assessment.state.error} />}
-          {assessment.state.status === "done" && <Results result={assessment.state.result} />}
+          {assessment.state.status === "done" && <Results result={assessment.state.result} sensitivity={sensitivity} onSensitivityChange={setSensitivity} />}
         </>
       )}
     </main>

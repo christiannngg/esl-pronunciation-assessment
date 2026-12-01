@@ -38,3 +38,8 @@ class ConfigurationError(AssessmentError):
 class ScoringError(AssessmentError):
     status_code = 500
     code = "scoring_failed"
+
+
+class CompareUnavailableError(AssessmentError):
+    status_code = 400
+    code = "compare_unavailable"

@@ -15,6 +15,9 @@ class PhoneFeedback(BaseModel):
     score: float
     mispronunciation_probability: float
     flagged: bool
+    # US 11.7, informational only (never changes score or flag). From the phoneme recognizer: what it heard in place of this sound.
+    heard_outcome: str | None = None      # match | substitution | deletion
+    heard: str | None = None              # ARPAbet symbol heard, for a substitution
 
 
 class WordFeedback(BaseModel):
@@ -46,6 +49,13 @@ class Decision(BaseModel):
     clear_from: float
 
 
+class Comparison(BaseModel):
+    """The traditional-feature baseline's feedback for the same recording (``POST /assess?compare=baseline``)."""
+    label: str
+    sentence: SentenceScores
+    words: list[WordFeedback]
+
+
 class Assessment(BaseModel):
     prompt_id: str
     duration_s: float
@@ -54,6 +64,7 @@ class Assessment(BaseModel):
     warnings: list[str]
     timings: Timings
     decision: Decision | None = None
+    baseline: Comparison | None = None
 
 
 class Health(BaseModel):

@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import { ApiError, assess } from "../api/client";
+import { ApiError, assess, type AssessOptions } from "../api/client";
 import type { Assessment } from "../api/types";
 
 export type AssessmentState =
@@ -15,11 +15,11 @@ export function useAssessment() {
   // Lets a slow response be ignored after the learner has moved on.
   const latestRequest = useRef(0);
 
-  const submit = useCallback(async (recording: Blob, promptId: string) => {
+  const submit = useCallback(async (recording: Blob, promptId: string, options?: AssessOptions) => {
     const requestId = ++latestRequest.current;
     setState({ status: "loading" });
     try {
-      const result = await assess(recording, promptId);
+      const result = await assess(recording, promptId, options);
       if (requestId === latestRequest.current) setState({ status: "done", result });
     } catch (error) {
       if (requestId !== latestRequest.current) return;

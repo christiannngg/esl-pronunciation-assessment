@@ -3,6 +3,14 @@ import { BAND_LABEL, DEFAULT_CUTS, wordBand, type BandCuts } from "../scoring/ba
 
 const PHONE_SCALE_MAX = 2;
 
+export function heardNote(phone: PhoneFeedback): string | null {
+  if (phone.heard_outcome === "substitution") {
+    return phone.heard ? `may have sounded like ${phone.heard}` : "may have sounded like a different sound";
+  }
+  if (phone.heard_outcome === "deletion") return "may have been left out";
+  return null;
+}
+
 /** A sound is flagged when its probability is above the chosen sensitivity; without one, as the server decided. */
 export function isFlagged(phone: PhoneFeedback, threshold?: number): boolean {
   return threshold === undefined ? phone.flagged : phone.mispronunciation_probability > threshold;
@@ -31,6 +39,7 @@ export function WordDetail({ word, cuts = DEFAULT_CUTS, threshold }: Props) {
               {phone.score.toFixed(1)} / {PHONE_SCALE_MAX}
             </span>
             {flagged && <span className="phone-flag">might need practice</span>}
+            {heardNote(phone) && <span className="phone-heard">{heardNote(phone)}</span>}
           </li>
           );
         })}

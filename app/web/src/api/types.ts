@@ -13,6 +13,10 @@ export interface PhoneFeedback {
   score: number;
   mispronunciation_probability: number;
   flagged: boolean;
+  /** US 11.7, informational only: what the phoneme recognizer made of this sound. Absent unless the server runs it. */
+  heard_outcome?: "match" | "substitution" | "deletion" | null;
+  /** The sound it heard instead, for a substitution (absent when it could not name one) */
+  heard?: string | null;
 }
 
 export interface WordFeedback {
@@ -49,6 +53,13 @@ export interface Decision {
   clear_from: number;
 }
 
+/** The traditional-feature baseline's feedback for the same recording; present only when asked for with compare=baseline. */
+export interface Comparison {
+  label: string;
+  sentence: SentenceScores;
+  words: WordFeedback[];
+}
+
 export interface Assessment {
   prompt_id: string;
   duration_s: number;
@@ -57,6 +68,7 @@ export interface Assessment {
   warnings: string[];
   timings: Timings;
   decision?: Decision | null;
+  baseline?: Comparison | null;
 }
 
 export interface ApiErrorBody {

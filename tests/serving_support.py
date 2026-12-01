@@ -101,8 +101,28 @@ def fixed_decoder(samples: np.ndarray):
     return lambda payload: samples
 
 
-def make_service(samples: np.ndarray | None = None, decoder=None, aligner=None, scorer=None, settings: Settings | None = None) -> AssessmentService:
+class FakeBaseline(FakeScorer):
+    """A second scorer with visibly different numbers, so a test can tell the two columns apart."""
+    label = "fake baseline"
+
+    def predict(self, samples: np.ndarray, words: list[dict]) -> dict:
+        out = super().predict(samples, words)
+        out["sentence"] = {"sent_accuracy": 5.0, "sent_fluency": 5.5, "sent_prosodic": 5.2, "sent_total": 5.1}
+        out["words"] = [{"word_accuracy": 6.0} for _ in words]
+        out["phones"] = [{"phone_score": 1.0, "mispron_prob": 0.4, "mispron": False} for _ in out["phones"]]
+        return out
+
+
+class FakeRecognizer:
+    """Hears the second phone of the first word as another sound, deletes the third, everything else as expected."""
+
+    def heard(self, samples: np.ndarray, words: list[dict]) -> list[dict]:
+        n = sum(len(w["phones"]) for w in words)
+        return [{"outcome": "substitution", "heard": "D"} if i == 1 else {"outcome": "deletion", "heard": None} if i == 2 else {"outcome": "match", "heard": "X"} for i in range(n)]
+
+
+def make_service(samples: np.ndarray | None = None, decoder=None, aligner=None, scorer=None, settings: Settings | None = None, baseline=None, recognizer=None) -> AssessmentService:
     settings = settings or Settings()
     bank = PromptBank.from_file(settings.prompts)
     decoder = decoder or fixed_decoder(noise(2.0) if samples is None else samples)
-    return AssessmentService(bank, AudioPreparer(settings, decoder), aligner or FakeAligner(), scorer or FakeScorer(), "fake-model")
+    return AssessmentService(bank, AudioPreparer(settings, decoder), aligner or FakeAligner(), scorer or FakeScorer(), "fake-model", baseline=baseline, recognizer=recognizer)

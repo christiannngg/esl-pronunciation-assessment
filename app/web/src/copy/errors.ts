@@ -17,6 +17,11 @@ export function describeError(error: ApiError): ErrorCopy {
       return { title: error.message, advice: "Record again in a quiet place, close to the microphone." };
     case "upload_too_large":
       return { title: "The recording is too large.", advice: "Record the sentence again and stop when you finish." };
+    case "compare_unavailable":
+      return {
+        title: "The comparison isn't available on this server.",
+        advice: "Turn off \"Compare with traditional features\" and try again, or ask the person running the session to build the baseline model.",
+      };
     case SERVER_UNREACHABLE:
       return {
         title: error.message,
