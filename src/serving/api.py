@@ -56,6 +56,11 @@ def create_app(service: Service | None = None, settings: Settings | None = None)
             raise UploadTooLargeError(f"The recording is larger than {settings.max_upload_bytes // (1024 * 1024)} MB.")
         return service.assess(payload, prompt_id, compare=compare) if compare else service.assess(payload, prompt_id)
 
+    if settings.demo:
+        from src.serving.demo import add_demo_routes
+
+        add_demo_routes(app)
+
     return app
 
 

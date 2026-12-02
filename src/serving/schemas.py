@@ -67,6 +67,24 @@ class Assessment(BaseModel):
     baseline: Comparison | None = None
 
 
+class DemoWord(BaseModel):
+    """Expert scores for one word of a demo clip: word accuracy (0-10) and each phone's score (0-2), in the app's phone order."""
+    text: str
+    accuracy: float | None
+    phones: list[float | None]
+
+
+class DemoClip(BaseModel):
+    """A replay clip for the demo (``ESL_DEMO=1``): its prompt id, where it comes from, and the experts' scores."""
+    prompt_id: str
+    utt_id: str
+    kind: str              # "held-out" (test speaker, US 9.2 Check 1) or "failure example" (training-split clip, shown as a failure only)
+    split: str
+    age_group: str
+    expert: SentenceScores
+    expert_words: list[DemoWord]
+
+
 class Health(BaseModel):
     status: str
     model: str

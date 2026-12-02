@@ -8741,6 +8741,138 @@
    },
    "column": "delta",
    "precision": 3
+  },
+  {
+   "key": "s11.recognizer.planted.all.reads",
+   "value": 18.0,
+   "source": "results/tables/s11/us114_C_summary.csv",
+   "where": {
+    "sub": "all",
+    "condition": "planted"
+   },
+   "column": "reads",
+   "precision": 0
+  },
+  {
+   "key": "s11.recognizer.planted.all.target_mt",
+   "value": 0.0,
+   "source": "results/tables/s11/us114_C_summary.csv",
+   "where": {
+    "sub": "all",
+    "condition": "planted"
+   },
+   "column": "target_mt",
+   "precision": 0
+  },
+  {
+   "key": "s11.recognizer.planted.all.target_mismatch",
+   "value": 12.0,
+   "source": "results/tables/s11/us114_C_summary.csv",
+   "where": {
+    "sub": "all",
+    "condition": "planted"
+   },
+   "column": "target_mismatch",
+   "precision": 0
+  },
+  {
+   "key": "s11.recognizer.planted.all.target_heard_planted",
+   "value": 10.0,
+   "source": "results/tables/s11/us114_C_summary.csv",
+   "where": {
+    "sub": "all",
+    "condition": "planted"
+   },
+   "column": "target_heard_planted",
+   "precision": 0
+  },
+  {
+   "key": "s11.recognizer.normal.all.reads",
+   "value": 18.0,
+   "source": "results/tables/s11/us114_C_summary.csv",
+   "where": {
+    "sub": "all",
+    "condition": "normal"
+   },
+   "column": "reads",
+   "precision": 0
+  },
+  {
+   "key": "s11.recognizer.normal.all.target_mt",
+   "value": 1.0,
+   "source": "results/tables/s11/us114_C_summary.csv",
+   "where": {
+    "sub": "all",
+    "condition": "normal"
+   },
+   "column": "target_mt",
+   "precision": 0
+  },
+  {
+   "key": "s11.recognizer.normal.all.target_mismatch",
+   "value": 0.0,
+   "source": "results/tables/s11/us114_C_summary.csv",
+   "where": {
+    "sub": "all",
+    "condition": "normal"
+   },
+   "column": "target_mismatch",
+   "precision": 0
+  },
+  {
+   "key": "s11.recognizer.normal.all.target_heard_planted",
+   "value": 0.0,
+   "source": "results/tables/s11/us114_C_summary.csv",
+   "where": {
+    "sub": "all",
+    "condition": "normal"
+   },
+   "column": "target_heard_planted",
+   "precision": 0
+  },
+  {
+   "key": "s11.recognizer.planted.s4.reads",
+   "value": 3.0,
+   "source": "results/tables/s11/us114_C_summary.csv",
+   "where": {
+    "sub": "s4",
+    "condition": "planted"
+   },
+   "column": "reads",
+   "precision": 0
+  },
+  {
+   "key": "s11.recognizer.planted.s4.target_mt",
+   "value": 0.0,
+   "source": "results/tables/s11/us114_C_summary.csv",
+   "where": {
+    "sub": "s4",
+    "condition": "planted"
+   },
+   "column": "target_mt",
+   "precision": 0
+  },
+  {
+   "key": "s11.recognizer.planted.s4.target_mismatch",
+   "value": 3.0,
+   "source": "results/tables/s11/us114_C_summary.csv",
+   "where": {
+    "sub": "s4",
+    "condition": "planted"
+   },
+   "column": "target_mismatch",
+   "precision": 0
+  },
+  {
+   "key": "s11.recognizer.planted.s4.target_heard_planted",
+   "value": 3.0,
+   "source": "results/tables/s11/us114_C_summary.csv",
+   "where": {
+    "sub": "s4",
+    "condition": "planted"
+   },
+   "column": "target_heard_planted",
+   "precision": 0
   }
  ]
 }

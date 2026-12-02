@@ -32,6 +32,7 @@ S11 = RF.TABLES / "s11"
 HEADS = ["word_accuracy", "phone_score", "phone_mispron_t1.0"]
 GOPT_ROW = {"word_accuracy": "word_accuracy", "phone_score": "phone_score"}
 OWN = S11 / "us119_composite_own.csv"
+SRC_C = "results/tables/s11/us114_C_summary.csv"
 SRC_T8, SRC_T9 = "results/final/tables/t8_word_phone_heads.csv", "results/final/tables/t9_sprint11_decisions.csv"
 COMPOSITE = "composite (ctxgop_wp)"
 
@@ -121,6 +122,20 @@ def build_registry(heads: pd.DataFrame, dec: pd.DataFrame) -> list[dict]:
 
 
 # --------------------------------------------------------------------------- #
+def recognizer_registry() -> list[dict]:
+    """US 11.4 phoneme-recognizer planted-read counts (the Demo 3 slide): 18 planted reads and 18 normal reads, six speakers, three reads each.
+
+    target_mt = the main model flagged the target phone; target_mismatch = the recognizer heard something other than the expected sound there;
+    target_heard_planted = it heard exactly the planted sound (e.g. T for TH in "three").
+    """
+    df = pd.read_csv(S11 / "us114_C_summary.csv")
+    reg = []
+    for sub, cond in (("all", "planted"), ("all", "normal"), ("s4", "planted")):
+        for col in ("reads", "target_mt", "target_mismatch", "target_heard_planted"):
+            reg.append(EXT._entry(f"s11.recognizer.{cond}.{sub}.{col}", df, {"sub": sub, "condition": cond}, col, SRC_C, precision=0))
+    return reg
+
+
 def fig_calibration_maps(out: Path) -> None:
     from src.evaluation import s11_calibration as CAL
     plt = EX._plt()
@@ -171,7 +186,7 @@ def build_all(tdir: Path, out: Path, with_figures: bool = True) -> list[dict]:
     if with_figures:
         fig_calibration_maps(out / "figures" / "f9_calibration_maps")
         fig_composite_forest(heads, out / "figures" / "f10_composite_forest")
-    return build_registry(heads, dec)
+    return build_registry(heads, dec) + recognizer_registry()
 
 
 def main(argv=None) -> None:
