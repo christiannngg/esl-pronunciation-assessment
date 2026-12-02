@@ -1,4 +1,4 @@
-import type { ApiErrorBody, Assessment, Prompt } from "./types";
+import type { ApiErrorBody, Assessment, DemoClip, Prompt } from "./types";
 
 export const API_URL: string = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
 
@@ -57,4 +57,31 @@ function extensionFor(mimeType: string): string {
   if (mimeType.includes("mp4") || mimeType.includes("m4a")) return "mp4";
   if (mimeType.includes("ogg")) return "ogg";
   return "webm";
+}
+
+/**
+ * The replay clips of demo mode, or null when the server is not in demo mode (ESL_DEMO=1 not set).
+ * Anything other than a list of clips with expert scores also counts as "not in demo mode".
+ */
+export async function fetchDemoClips(): Promise<DemoClip[] | null> {
+  try {
+    const clips = await request<unknown>("/demo/clips");
+    if (!Array.isArray(clips) || clips.length === 0) return null;
+    const valid = clips.every((clip) => clip && typeof clip === "object" && "expert" in clip && "expert_words" in clip && "prompt_id" in clip);
+    return valid ? (clips as DemoClip[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The audio of one demo clip, as served by the backend from the dataset folder. */
+export async function fetchClipAudio(promptId: string): Promise<Blob> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/demo/clips/${encodeURIComponent(promptId)}/audio`);
+  } catch {
+    throw new ApiError(SERVER_UNREACHABLE, `Cannot reach the practice server at ${API_URL}.`);
+  }
+  if (!response.ok) throw await toApiError(response);
+  return new Blob([await response.arrayBuffer()], { type: response.headers.get("content-type") ?? "audio/wav" });
 }

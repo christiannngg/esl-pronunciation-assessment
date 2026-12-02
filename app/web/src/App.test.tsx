@@ -27,6 +27,17 @@ describe("App", () => {
     expect(screen.getByText("Please call Stella.", { selector: "p" })).toBeInTheDocument();
   });
 
+  it("hides developer controls in the default learner view and shows them in Dev", async () => {
+    serverReturns(SAMPLE_PROMPTS);
+    render(<App />);
+    await screen.findByText("She is out of this world.", { selector: "p" });
+    expect(screen.queryByLabelText("Compare with traditional features")).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Dev" }));
+
+    expect(screen.getByLabelText("Compare with traditional features")).toBeInTheDocument();
+  });
+
   it("tells the learner how to start the server when it is unreachable", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
     render(<App />);

@@ -78,3 +78,37 @@ export async function toPlayable(blob: Blob): Promise<Playable> {
     void context.close();
   }
 }
+
+export interface DecodedAudio {
+  samples: Float32Array;
+  sampleRate: number;
+  durationS: number;
+}
+
+/** Decodes a clip to mono samples (for drawing a waveform). Rejects if the browser cannot decode it. */
+export async function decodeMono(blob: Blob): Promise<DecodedAudio> {
+  const Context = audioContextConstructor();
+  if (!Context) throw new Error("This browser has no Web Audio support.");
+  const context = new Context();
+  try {
+    const decoded = await context.decodeAudioData(await blob.arrayBuffer());
+    return { samples: mixToMono(decoded), sampleRate: decoded.sampleRate, durationS: decoded.duration };
+  } finally {
+    void context.close();
+  }
+}
+
+/** The loudest absolute sample in each of `buckets` equal slices, scaled so the loudest slice is 1. */
+export function peaks(samples: Float32Array, buckets: number): number[] {
+  if (samples.length === 0 || buckets <= 0) return [];
+  const size = samples.length / buckets;
+  const out: number[] = [];
+  for (let b = 0; b < buckets; b += 1) {
+    let max = 0;
+    const end = Math.min(samples.length, Math.floor((b + 1) * size));
+    for (let i = Math.floor(b * size); i < end; i += 1) max = Math.max(max, Math.abs(samples[i]));
+    out.push(max);
+  }
+  const top = Math.max(...out);
+  return top > 0 ? out.map((v) => v / top) : out;
+}

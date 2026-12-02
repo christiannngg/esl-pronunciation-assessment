@@ -1,5 +1,6 @@
 import type { Assessment, Comparison as BaselineResult, PhoneFeedback, WordFeedback } from "../api/types";
 import { BAND_LABEL, DEFAULT_CUTS, SENTENCE_SCALE_MAX, wordBand, type BandCuts } from "../scoring/bands";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRowHead } from "@/components/ui/table";
 import { isFlagged } from "./WordDetail";
 
 interface Props {
@@ -28,45 +29,45 @@ function flaggedCount(words: WordFeedback[], flagged: (phone: PhoneFeedback) => 
 /** The same recording scored two ways, side by side: sound statistics + random forests against the fine-tuned pretrained model. */
 export function Comparison({ result, baseline, cuts, threshold }: Props) {
   return (
-    <section aria-label="Comparison of two scoring methods" className="comparison">
-      <h3>Two ways of scoring this recording</h3>
-      <p className="hint">
+    <section aria-label="Comparison of two scoring methods" className="mt-10">
+      <h3 className="mb-2 text-sm font-semibold uppercase tracking-[0.2em]">Two ways of scoring this recording</h3>
+      <p className="mb-4 max-w-3xl text-sm text-muted-foreground">
         Traditional features: sound statistics (MFCC), pitch, energy and pauses with random forests. Pretrained model: a speech model fine-tuned on
         learner recordings. Both are estimates. The word labels for the traditional model use the plain 5 and 8 cut-offs; the pretrained model uses the stricter ones chosen for it.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">&nbsp;</th>
-            <th scope="col">Traditional features</th>
-            <th scope="col">Pretrained model</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead scope="col">&nbsp;</TableHead>
+            <TableHead scope="col" className="text-chart-2">Traditional features</TableHead>
+            <TableHead scope="col" className="text-chart-1">Pretrained model</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {SENTENCE_ROWS.map(([label, key]) => (
-            <tr key={key}>
-              <th scope="row">{label}</th>
-              <td>{score(baseline.sentence[key])}</td>
-              <td>{score(result.sentence[key])}</td>
-            </tr>
+            <TableRow key={key}>
+              <TableRowHead>{label}</TableRowHead>
+              <TableCell>{score(baseline.sentence[key])}</TableCell>
+              <TableCell>{score(result.sentence[key])}</TableCell>
+            </TableRow>
           ))}
           {result.words.map((word, index) => {
             const other = baseline.words[index];
             return (
-              <tr key={`${word.text}-${index}`}>
-                <th scope="row">{word.text}</th>
-                <td>{other ? `${BAND_LABEL[wordBand(other.accuracy, DEFAULT_CUTS)]} (${other.accuracy.toFixed(1)})` : "no score"}</td>
-                <td>{`${BAND_LABEL[wordBand(word.accuracy, cuts)]} (${word.accuracy.toFixed(1)})`}</td>
-              </tr>
+              <TableRow key={`${word.text}-${index}`}>
+                <TableRowHead>{word.text}</TableRowHead>
+                <TableCell>{other ? `${BAND_LABEL[wordBand(other.accuracy, DEFAULT_CUTS)]} (${other.accuracy.toFixed(1)})` : "no score"}</TableCell>
+                <TableCell>{`${BAND_LABEL[wordBand(word.accuracy, cuts)]} (${word.accuracy.toFixed(1)})`}</TableCell>
+              </TableRow>
             );
           })}
-          <tr>
-            <th scope="row">Sounds that might need practice</th>
-            <td>{flaggedCount(baseline.words, (phone) => phone.flagged)}</td>
-            <td>{flaggedCount(result.words, (phone) => isFlagged(phone, threshold))}</td>
-          </tr>
-        </tbody>
-      </table>
+          <TableRow>
+            <TableRowHead>Sounds that might need practice</TableRowHead>
+            <TableCell>{flaggedCount(baseline.words, (phone) => phone.flagged)}</TableCell>
+            <TableCell>{flaggedCount(result.words, (phone) => isFlagged(phone, threshold))}</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
     </section>
   );
 }

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SAMPLE_ASSESSMENT } from "../test/fixtures";
 import { describeError } from "../copy/errors";
-import { ApiError, SERVER_UNREACHABLE, assess } from "./client";
+import { ApiError, SERVER_UNREACHABLE, assess, fetchClipAudio, fetchDemoClips } from "./client";
 
 const recording = new Blob(["audio"], { type: "audio/webm" });
 
@@ -59,5 +59,29 @@ describe("assess", () => {
     const error = await assess(recording, "p01", { compare: "baseline" }).catch((e: ApiError) => e);
     expect(error).toBeInstanceOf(ApiError);
     expect(describeError(error as ApiError).title).toMatch(/comparison isn't available/);
+  });
+});
+
+describe("demo clips", () => {
+  it("returns the clips when the server is in demo mode", async () => {
+    const clips = [{ prompt_id: "h01", utt_id: "1", kind: "held-out", split: "test", age_group: "adult", expert: {}, expert_words: [] }];
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify(clips), { status: 200 })));
+    expect(await fetchDemoClips()).toEqual(clips);
+  });
+
+  it("returns null when demo mode is off or the answer is not a clip list", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ detail: "Not Found" }), { status: 404 })));
+    expect(await fetchDemoClips()).toBeNull();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify([{ id: "p01", text: "x" }]), { status: 200 })));
+    expect(await fetchDemoClips()).toBeNull();
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+    expect(await fetchDemoClips()).toBeNull();
+  });
+
+  it("downloads a clip's audio and reports a missing file", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("RIFF", { headers: { "content-type": "audio/wav" } })));
+    expect((await fetchClipAudio("h01")).type).toBe("audio/wav");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ error: "clip_audio_missing", message: "m" }), { status: 404 })));
+    await expect(fetchClipAudio("h01")).rejects.toMatchObject({ code: "clip_audio_missing" });
   });
 });

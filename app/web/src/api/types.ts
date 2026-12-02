@@ -71,6 +71,26 @@ export interface Assessment {
   baseline?: Comparison | null;
 }
 
+/** Expert scores for one word of a demo clip (src/serving/schemas.py DemoWord). */
+export interface DemoWord {
+  text: string;
+  /** 0 to 10, null when the experts gave none */
+  accuracy: number | null;
+  /** each sound's expert score, 0 to 2, in the app's sound order */
+  phones: (number | null)[];
+}
+
+/** A replay clip served in demo mode (ESL_DEMO=1): a held-out test recording, or the labelled failure example. */
+export interface DemoClip {
+  prompt_id: string;
+  utt_id: string;
+  kind: "held-out" | "failure example";
+  split: string;
+  age_group: string;
+  expert: SentenceScores;
+  expert_words: DemoWord[];
+}
+
 export interface ApiErrorBody {
   error: string;
   message: string;

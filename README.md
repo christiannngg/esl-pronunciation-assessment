@@ -68,6 +68,8 @@ A FastAPI backend and a React front end. You pick one of 16 fixed sentences, rec
 
 Optional extras in the demo (details in `docs/us91_backend.md`): a *compare with baseline* checkbox shows the MFCC baseline's scores next to the model's at all three levels; a sensitivity slider moves the phone-flag threshold; and, when the backend is started with `ESL_HEARD=1`, flagged phones may show a note such as "may have sounded like /iy/" from a separate phoneme recognizer. The recognizer note is informational only: it never changes a score or a flag. The flag threshold and the word "needs practice" cut are the Sprint 11 operating points, not the defaults.
 
+**For the video (demo mode).** `DATA_ROOT=<dataset folder> ESL_DEMO=1 ./run_backend.sh` adds a *Held-out replay* tab: it scores the 12 held-out test recordings live, plots each against the experts' score next to the baseline, and opens any clip with the experts' word and sound scores beside the model's. Every result also gets a waveform where selecting a word plays it, and a switch between the Sprint 11 and Sprint 9 feedback rules on the same recording. Details in `docs/us91_frontend.md`.
+
 Two limits to know before relying on it (details in `docs/model_card.md`):
 
 - Word and phone feedback is approximate. Alignment shifts can move it, and about 1 recording in 30 aligns badly (one 30-clip check). When alignment goes wrong without failing outright, the app still returns normal-looking scores with no warning; one such clip is documented in `docs/us92_no_participants.md`, section 3.2.

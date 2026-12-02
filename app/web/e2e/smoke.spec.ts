@@ -31,7 +31,7 @@ async function recordAFewSeconds(page: Page) {
 
 test("record, upload and see feedback", async ({ page }) => {
   const uploads = await mockBackend(page, 200, SAMPLE_ASSESSMENT);
-  await page.goto("/");
+  await page.goto("/?view=dev");
   await expect(page.getByText("She is out of this world.", { exact: true }).first()).toBeVisible();
 
   await recordAFewSeconds(page);
@@ -39,7 +39,7 @@ test("record, upload and see feedback", async ({ page }) => {
 
   await expect(page.getByRole("heading", { name: "Your feedback" })).toBeVisible();
   await expect(page.getByRole("meter", { name: "Overall" })).toHaveAttribute("aria-valuenow", "8.2");
-  await page.getByRole("button", { name: /world/ }).click();
+  await page.getByRole("button", { name: /^world needs practice/ }).click();
   await expect(page.getByRole("region", { name: "Sounds in world" })).toBeVisible();
 
   expect(uploads).toHaveLength(1);
@@ -49,7 +49,7 @@ test("record, upload and see feedback", async ({ page }) => {
 
 test("shows guidance when the recording does not match the sentence", async ({ page }) => {
   await mockBackend(page, 422, { error: "alignment_failed", message: "no match" });
-  await page.goto("/");
+  await page.goto("/?view=dev");
 
   await recordAFewSeconds(page);
   await page.getByRole("button", { name: "Get feedback" }).click();
@@ -69,7 +69,7 @@ test("compare with traditional features: asks for it, shows both columns and wha
     ],
   };
   const uploads = await mockBackend(page, 200, withExtras);
-  await page.goto("/");
+  await page.goto("/?view=dev");
   await expect(page.getByText("She is out of this world.", { exact: true }).first()).toBeVisible();
 
   await page.getByLabel("Compare with traditional features").check();
@@ -83,13 +83,13 @@ test("compare with traditional features: asks for it, shows both columns and wha
   expect(uploads).toHaveLength(1);
   expect(uploads[0].url).toContain("compare=baseline");
 
-  await page.getByRole("button", { name: /world/ }).click();
+  await page.getByRole("button", { name: /^world needs practice/ }).click();
   await expect(page.getByText("may have sounded like V")).toBeVisible();
 });
 
 test("without the toggle the request has no comparison", async ({ page }) => {
   const uploads = await mockBackend(page, 200, SAMPLE_ASSESSMENT);
-  await page.goto("/");
+  await page.goto("/?view=dev");
   await recordAFewSeconds(page);
   await page.getByRole("button", { name: "Get feedback" }).click();
   await expect(page.getByRole("heading", { name: "Your feedback" })).toBeVisible();

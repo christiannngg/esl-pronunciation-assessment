@@ -142,3 +142,49 @@ describe("Results", () => {
     expect(screen.getByRole("slider", { name: "Sound sensitivity" })).toHaveValue("0.02");
   });
 });
+
+describe("Results: demo additions", () => {
+  const withRule = { ...SAMPLE_ASSESSMENT, decision: { rule: "s11", phone_threshold: 0.075, practice_below: 9.6, clear_from: 9.65 } };
+
+  it("switches between the tuned and the original feedback rule", async () => {
+    render(<Results result={withRule} />);
+    // tuned: she 9.9 is clear (>= 9.65), world 4.1 needs practice; both of world's sounds are above 0.075
+    expect(screen.getByTestId("feedback-summary")).toHaveTextContent("1 of 2 words need practice · 2 sounds might need practice");
+
+    await userEvent.click(screen.getByLabelText("Original defaults (Sprint 9)"));
+
+    // original: flag above 0.5 and bands at 5 and 8
+    expect(screen.getByTestId("feedback-summary")).toHaveTextContent("1 of 2 words need practice · 1 sounds might need practice");
+    expect(screen.getByTestId("sensitivity-readout")).toHaveTextContent("above 0.500");
+
+    await userEvent.click(screen.getByLabelText("Tuned on validation speakers (Sprint 11)"));
+    expect(screen.getByTestId("sensitivity-readout")).toHaveTextContent("above 0.075");
+  });
+
+  it("offers no rule switch when the server already uses the original rule", () => {
+    render(<Results result={{ ...withRule, decision: { ...withRule.decision, rule: "v1", phone_threshold: 0.5, practice_below: 5, clear_from: 8 } }} />);
+    expect(screen.queryByRole("group", { name: "Feedback rule" })).not.toBeInTheDocument();
+  });
+
+  it("shows the experts' word and sound scores for a replayed clip", async () => {
+    const expert = {
+      prompt_id: "h12",
+      utt_id: "096470023",
+      kind: "held-out" as const,
+      split: "test",
+      age_group: "adult",
+      expert: { accuracy: 3, fluency: 3, prosodic: 3, total: 3 },
+      expert_words: [
+        { text: "she", accuracy: 10, phones: [2, 2] },
+        { text: "world", accuracy: 3, phones: [0.4, 1.8] },
+      ],
+    };
+    render(<Results result={withRule} expert={expert} />);
+    expect(screen.getByText(/Held-out test speaker \(adult\), never seen in training/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /world needs practice model 4.1 · experts 3/ })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: /world needs practice/ }));
+
+    expect(screen.getByText("experts 0.4 / 2")).toHaveAttribute("data-low", "true");
+  });
+});
