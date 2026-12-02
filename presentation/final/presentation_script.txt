@@ -1,88 +1,132 @@
-# Video script and timing
+# Video script and timing (final, Sprint 11 version)
 
-Target: about 13 minutes 40 seconds, within the 10 to 15 minute limit. Spoken text is plain; lines in [square brackets] are what to show on screen and are not spoken. Numbers come from `results/final/numbers.json` and `docs/us92_no_participants.md` (the guard figures from `results/tables/serving/mismatch_*.csv`). Planted-error reads, the 12 held-out recordings and the failure clip are the real recordings described in `docs/us92_no_participants.md`.
+Target: about 14 minutes 25 seconds, within the 10 to 15 minute limit. Spoken text is plain; lines in [square brackets] are what to show on screen and are not spoken. The same text is in the slide notes.
 
-| # | slide | start | length | words | words/min |
+Numbers come from `results/final/numbers.json`, including the planted-read counts on slide 5 (keys `s11.recognizer.*`, from `results/tables/s11/us114_C_summary.csv`). Live demo values are read off the screen, not from this script.
+
+Before recording: start the backend with `DATA_ROOT=<dataset folder> ESL_DEMO=1 ESL_HEARD=1 ./run_backend.sh`, run the replay tab once (warms the aligner cache), and record each demo segment with a fallback take.
+
+| # | slide | start | length | spoken words | words/min |
 |---|---|---|---|---|---|
-| 1 | Title | 0:00 | 24 s | 52 | 130 |
-| 2 | Learners practise alone and get one number | 0:24 | 50 s | 118 | 142 |
-| 3 | Demo A: same sentence, one sound changed | 1:14 | 105 s | 137 | 78 |
-| 4 | Real learners: good at the score, weaker at the sound | 2:59 | 60 s | 132 | 132 |
-| 5 | Demo B: a clip the app gets wrong | 3:59 | 60 s | 109 | 109 |
-| 6 | Where else it fails, and what I added | 4:59 | 60 s | 133 | 133 |
-| 7 | What the numbers mean for a learner | 5:59 | 50 s | 103 | 124 |
-| 8 | Data: real learner speech, tested on unseen speakers | 6:49 | 50 s | 109 | 131 |
-| 9 | Method: a ladder that adds one thing at a time | 7:39 | 50 s | 111 | 133 |
-| 10 | How the app works | 8:29 | 30 s | 69 | 138 |
-| 11 | Evaluation: fixed in advance, resampled by speaker | 8:59 | 45 s | 108 | 144 |
-| 12 | Pretrained features win on all nine tasks | 9:44 | 60 s | 102 | 102 |
-| 13 | One encoder for seven heads, once balanced | 10:44 | 55 s | 121 | 132 |
-| 14 | A negative result: the child and teen gap | 11:39 | 65 s | 152 | 140 |
-| 15 | What worked, what did not, what is next | 12:44 | 62 s | 134 | 130 |
-| 16 | Sources and credits | 13:46 | 10 s | 25 | 150 |
+| 1 | Cold open and title | 0:00 | 40 s | 71 | 106 |
+| 2 | Learners practise alone and get one number | 0:40 | 40 s | 89 | 134 |
+| 3 | Demo 1: twelve learners the model never heard | 1:20 | 95 s | 162 | 102 |
+| 4 | Demo 2: same recording, two feedback rules | 2:55 | 80 s | 158 | 118 |
+| 5 | Demo 3: live, one sound changed | 4:15 | 85 s | 111 | 78 |
+| 6 | Demo 4: breaking it on purpose | 5:40 | 75 s | 161 | 129 |
+| 7 | What the numbers mean for a learner | 6:55 | 35 s | 80 | 137 |
+| 8 | Data: real learner speech, tested on unseen speakers | 7:30 | 40 s | 75 | 112 |
+| 9 | Method: a ladder that adds one thing at a time | 8:10 | 45 s | 85 | 113 |
+| 10 | How the app works | 8:55 | 20 s | 47 | 141 |
+| 11 | Evaluation: fixed in advance, resampled by speaker | 9:15 | 35 s | 64 | 110 |
+| 12 | Pretrained features win on all nine tasks | 9:50 | 40 s | 77 | 116 |
+| 13 | One encoder for seven heads, once balanced | 10:30 | 40 s | 66 | 99 |
+| 14 | Against the published state of the art | 11:10 | 40 s | 75 | 112 |
+| 15 | Sprint 11: closing part of the word-level gap | 11:50 | 50 s | 91 | 109 |
+| 16 | A negative result: the child and teen gap | 12:40 | 45 s | 84 | 112 |
+| 17 | What worked, what did not, what is next | 13:25 | 50 s | 99 | 119 |
+| 18 | Sources and credits | 14:15 | 10 s | 24 | 144 |
 
-Total: 13:56.
+Total: 14:25. Qualitative part (slides 1 to 7, problem, four demos, what it means): 7:30, about half.
 
-## 1. Title  (0:00–0:24)
+Demo slides (3 to 6) are shown briefly as a title card; most of their time is the screen recording of the app.
 
-Hi, I'm Chirstian. This project asks a simple question: can a computer tell a language learner not only how good their English sounds, but which word and which sound to work on? I built a model, a small app around it, and then tested where it works and where it does not.
+## 1. Cold open and title  (0:00–0:40)
 
-## 2. Learners practise alone and get one number  (0:24–1:14)
+[Cold open, before the title card. Screen: the app, Practice tab, microphone indicator visible. Pick "The house was very still.", record it live, click Get feedback, then click "still" under the waveform so it plays back.]
 
-Learners who practise speaking on their own get almost no feedback. A teacher can tell you which sound to fix, but not at eleven at night before a test. Apps usually give a single score, which does not say what to practise. So I wanted feedback at three levels at once: the whole sentence, each word, and each individual sound, which linguists call a phone. For a sentence like "She is out of this world", the system gives scores for the sentence, a rating for every word, and flags the sounds that might need practice. The people who would use it are learners, and tutors who want a quick second opinion. Let me show you how it behaves.
+That's me reading a sentence to a model I trained. In about four seconds it scores the sentence, rates every word, and lets me hear any word back. The question behind this project is whether it can also tell a learner which sound to fix.
 
-## 3. Demo A: same sentence, one sound changed  (1:14–2:59)
+[Title slide.] I'm Chirstian. I built a deep learning model for multi-level pronunciation feedback, an app around it, and then tested where it works and where it doesn't.
 
-[Screen: the app in Chrome, microphone indicator visible, nothing edited.] I pick the first sentence in the bank, the one that contains the word "this". I read it normally. [Record, get feedback.] The sentence scores are high and every word is rated clear. Now the same sentence again, but I say "dis" instead of "this", swapping the "th" sound for a "d", which many learners do. [Record, get feedback.] The word "this" drops, and the rest of the sentence barely moves. I did this three times each. The word score goes from about ten to about eight, a drop of 1.88 points. Two honest points. This is me imitating an error, one speaker, not a learner. And the "might need practice" flag did not fire on any of my planted reads, only the word score moved. Of six sounds I tried this way, this is the only one the app clearly picks up.
+## 2. Learners practise alone and get one number  (0:40–1:20)
 
-## 4. Real learners: good at the score, weaker at the sound  (2:59–3:59)
+Learners who practise speaking on their own get almost no feedback. A teacher can tell you which sound to fix, but not at eleven at night before a test, and most apps give one number that doesn't say what to practise. So I wanted feedback at three levels at once: the whole sentence, each word, and each single sound, which linguists call a phone. The users are learners, and tutors who want a quick second opinion. Let me show you how it does on people it has never heard.
 
-Me imitating errors is one thing, so I also ran twelve real recordings from the test speakers, people the model never saw in training, through the same app. [Screen: upload button, choose a held-out clip, get feedback.] For each one I have scores from human experts. For the whole sentence, the model tracks the experts well: a correlation of 0.87, and on average it is off by 0.72 points on a ten-point scale. For single words it agrees less, 0.55. The harder finding is about low scores. Nine words that the experts scored below seven all got model scores of at least 6.1, so weak words look fine. And of thirteen sounds the experts marked as errors, the app flagged two. It is good at telling you how good the sentence is, and much weaker at pointing at the exact sound.
+## 3. Demo 1: twelve learners the model never heard  (1:20–2:55)
 
-## 5. Demo B: a clip the app gets wrong  (3:59–4:59)
+[Screen: Held-out replay tab. Click "Run all 12".]
 
-[Screen: upload the failure clip, labelled on screen as a training-set utterance, not held-out speech.] This one shows a failure. The aligner, which places each word in time, put the words about a second off. The app returned a normal-looking result with no warning. The sentence total is 5.5 where the experts said 4, which is not terrible. But look at the words: "it's", "not" and "now" got between eight and ten, and the experts gave them 3. The app cannot tell, and it looks exactly like a real answer. That is the failure I am least comfortable with. The interface says the scores are estimates and uses "might need practice" wording, and in a thirty-clip check about one recording in thirty aligned badly.
+These are twelve real learners from the test set, speakers the model never saw in training. I didn't pick them: a fixed rule chose twelve evenly spaced test recordings before I ran the model. Each one goes through exactly the same path as my live recording and lands on this plot. The experts' overall score runs along the bottom, the prediction up the side, and the dashed line is perfect agreement. Green dots are my model; orange diamonds are a traditional-features baseline scoring the same recording.
 
-## 6. Where else it fails, and what I added  (4:59–5:59)
+[While dots arrive.] Watch where the green dots sit compared with the orange ones.
 
-Three more limits. First, the aligner fits any text to any audio, so if you read a different sentence than the one on screen, you still get scores. I found this when I added the upload button and tried it. [Screen: upload a clip against the wrong sentence, the notice appears.] So I added a check that looks at the alignment itself. On a second set of clips it was not tuned on, it flagged about nine in ten wrong-sentence recordings, and also gave a false alarm on about one in eight correct ones. It does not catch the shifted-alignment failure you just saw. Second, subtle sounds mostly do not show: five of my six planted substitutions barely moved the scores and none was flagged. Third, scores for the worst words are squeezed toward the average, so a really bad word can look fine.
+[All 12 in. Point to the panel on the right.] Over these twelve, the model's correlation with the experts is 0.87, and it's off by 0.72 points on average on a ten-point scale. [Read the baseline's two numbers and the "model closer on k of 12" line off the screen.] Twelve clips show the pattern; the test-set numbers later come from 125 speakers.
 
-## 7. What the numbers mean for a learner  (5:59–6:49)
+[Point to the bottom-left dot.] And look here: the weakest speaker, who the experts gave a 3, is pulled up toward the middle. Low scores get squeezed. That's the problem behind the next demo.
 
-So what do the numbers mean for a learner? Three things. One, a model built on pretrained speech beats a traditional audio-features baseline on every task I tested, by between five and thirty-nine percent. Two, one shared model can do the job of seven separate ones without a measurable loss. Three, it is uneven: it is worse at spotting mispronounced sounds for children and teens, and I tried to fix that and the fix did not work. I will show that. The practical advice from all of this is to trust the sentence score and treat word and sound feedback as a hint.
+## 4. Demo 2: same recording, two feedback rules  (2:55–4:15)
 
-## 8. Data: real learner speech, tested on unseen speakers  (6:49–7:39)
+[Screen: in the replay table click "Open" on h12.]
 
-Now the technical side. I used two public corpora. SpeechOcean762 has five thousand short utterances from two hundred and fifty non-native speakers, half of them children, with scores from human experts at sentence, word and phone level. L2-ARCTIC has twenty-four speakers with six first languages and about thirty-six hundred utterances where annotators marked phone errors. The key design rule is that every split is by speaker. The test speakers never appear in training, so a score on the test set says how the model treats a new learner, not how well it remembers voices it heard. SpeechOcean762 is released under CC BY 4.0 and L2-ARCTIC under a non-commercial licence.
+This is that weakest speaker. The table puts the experts' scores next to the model's, and under each word you see both. Now the feedback rule. [Select "Original defaults (Sprint 9)".] This is the rule the app shipped with: a word "needs practice" below 5. [Read the summary line.] It flags almost nothing, even though the experts scored most of these words below 7. Because low scores are squeezed, a fixed cut-off almost never fires.
 
-## 9. Method: a ladder that adds one thing at a time  (7:39–8:29)
+[Select "Tuned on validation speakers (Sprint 11)".] In Sprint 11 I chose new cut-offs on the validation speakers only, with a rule written down before I touched the test set that counts a missed error as worse than a false alarm. Same recording, nothing re-scored. [Read the new count. Click a flagged word in the waveform so it plays.]
 
-I compared four systems, each adding one thing. B is the baseline: a random forest on traditional audio features, MFCCs plus pitch, energy and pause features. F uses a frozen WavLM encoder, a self-supervised speech model from Microsoft, with a small learned head. FT-base fine-tunes that encoder end to end, one model per task. And MT-GN15 is the model of record: a single fine-tuned encoder with seven heads, balanced during training with GradNorm so that no task starves the others. Related work such as GOPT also predicts several aspects at several levels at once, but from alignment-based features; mine builds on self-supervised audio representations. MT-GN15 is the model the app serves.
+On all 125 test speakers, the recall-weighted F2 score of the word flag went from 0.094 to 0.529, and of the sound flag from 0.339 to 0.461. [Drag the sensitivity slider left, then back.] The cost is false alarms: drag left and more sounds light up, including correct ones. [Point to a word the experts rated 8 or more that is now flagged.] Like this one. It's a trade-off, and the slider makes it visible.
 
-## 10. How the app works  (8:29–8:59)
+## 5. Demo 3: live, one sound changed  (4:15–5:40)
 
-The app is a browser front end and a Python backend. The browser records audio, the backend converts it to sixteen kilohertz, aligns it to the chosen sentence with the Montreal Forced Aligner, runs the multi-task model on a CPU, and returns scores for the sentence, each word and each phone. It takes about four seconds, and about ninety-seven percent of that is the alignment. No audio is stored.
+[Screen: Practice tab, the sentence with "three". The backend runs with ESL_HEARD=1.]
 
-## 11. Evaluation: fixed in advance, resampled by speaker  (8:59–9:44)
+Now live. I read the sentence normally. [Record, Get feedback, click "three".] Clear. Now I'll say "tree" instead of "three", a T for the TH, which many learners do. [Record, Get feedback, click "three".] Under the TH, a second model, a phoneme recognizer I added in Sprint 11, says what it heard. [Read the note, for example "may have sounded like T". If no note appears, say so: "this time it didn't hear it", and move on.]
 
-For evaluation I used RMSE for the scores and macro-F1 for the error-detection tasks. Utterances from one speaker are not independent, so uncertainty comes from a bootstrap that resamples speakers, five hundred times, with the two systems compared on the same resampled speakers. Two headline families of comparisons were declared in advance and corrected with the Holm method: baseline against fine-tuned, nine tasks, and single-task against multi-task, seven tasks. Selection rules were written into the configuration before the runs, and choices were made on a validation set only, never on test. I also report what I saw before I set a rule, which is in the methodology document.
+In my planted-error test, 18 reads with a sound swapped on purpose, it heard something other than the expected sound at that spot in 12 of the 18, and in none of the 18 normal reads. For "tree", all three reads came out as T. The main model's flag fired on none of the 18. So the model hears that something is off in the word, but it can't name the sound; the recognizer can. That's why the note is kept separate from the flag.
 
-## 12. Pretrained features win on all nine tasks  (9:44–10:44)
+[Hand the microphone to a friend, ideally a non-native speaker, who reads a sentence they choose from the list.] Something I didn't plan. [React honestly to what comes out, including if it looks wrong.]
 
-Here are the results. Each panel is a task, each row a system, and the bars are ninety-five percent speaker-bootstrap intervals. Moving from the traditional baseline to the fine-tuned model improves every one of the nine tasks, and all nine differences survive the Holm correction. The gains range from about five percent on word accuracy to thirty-nine percent on phone error detection on L2-ARCTIC. The frozen model gets most of the way, and fine-tuning adds a smaller step. On the sentence scores the intervals overlap between the pretrained systems, so I would not claim one of them is better than another there.
+## 6. Demo 4: breaking it on purpose  (5:40–6:55)
 
-## 13. One encoder for seven heads, once balanced  (10:44–11:39)
+[Screen: Held-out replay tab, click "Failure example (x01)", then "Open".]
 
-Next, can one shared encoder replace seven separate models? With equal loss weights, almost. Six heads were fine, but the mispronounced-phone head got worse, by 0.026 F1. I measured why: that head received only about four and a half percent of the encoder's gradient, while the sentence heads together took seventy-three percent. It was being starved. GradNorm balances the gradient sizes during training, and with it the head is back to parity, plus 0.001. The multi-task model is not distinguishable from the seven single-task models on any head. The claim is parity at one seventh of the encoder cost, not an improvement. Disclosures: five balancing methods were screened on only nineteen validation speakers, and I did not run GradNorm for L2-ARCTIC.
+Now breaking it on purpose. This clip is from the training split, so it's labelled a failure example and never counted. The aligner, which places each word in time, put the words about a second off. [Click "it's" under the waveform.] You can hear it: the highlighted span isn't where the word is. The app still returns a normal-looking result. The overall 5.5 against the experts' 4 looks fine, but "it's", "not" and "now" get 8 to 10 where the experts gave 3, and there's no warning. In a thirty-clip check, about one recording in thirty aligned badly.
 
-## 14. A negative result: the child and teen gap  (11:39–12:44)
+[Screen: Practice tab. Pick a sentence and read a different one.] Second: read the wrong sentence. The aligner fits any text to any audio, so I added a check on the alignment itself. [The notice appears.] On clips it wasn't tuned on, it caught about 95 in 100 wrong-sentence recordings, with a false alarm on about 12 in 100 correct ones. In Sprint 11 I tested two recognizer-based warnings; neither met the rule I set beforehand, so neither is in the app.
 
-Now the result I most want to be straight about. For mispronounced-sound detection, children and teens score lower than adults: macro-F1 of 0.584 against 0.709, a gap of 0.125, and it is the only age gap that survives correction across the seven heads. I tried two inexpensive fixes, reweighting the loss by group and augmenting adult speech with pitch and formant shifts to sound more child-like. I screened them on validation first and tested the one eligible candidate once on the test speakers. It made things worse: the gap went from 0.120 to 0.154, and the change is not distinguishable from zero. I also tested my own explanation, that the gap was a threshold problem. Per-age thresholds did not help. So the diagnosis was wrong, the fix was not adopted, and the gap is documented as a limitation. More real child speech with phone labels would be the next thing to try.
+## 7. What the numbers mean for a learner  (6:55–7:30)
 
-## 15. What worked, what did not, what is next  (12:44–13:46)
+So what does this mean for a learner? Three things. A model built on pretrained speech beats traditional audio features on every task I tested, by five to thirty-nine percent. One shared model does the job of seven separate ones. And it's uneven: weaker for children and teens, and my fix for that failed. In practice: trust the sentence score; word and sound flags now catch more real problems, but with more false alarms, so treat them as a hint.
 
-To wrap up. What worked: pretrained speech beats handcrafted features everywhere, and one shared model can do seven jobs once the loss is balanced. What did not: pointing at the exact sound, the child and teen gap, and catching badly aligned recordings. Next: real child speech with phone labels, a confidence signal from the aligner, and a user study with actual learners, which I did not have. What I learned: without participants, I replaced a user study with two checks on real inputs, and I said plainly what they cannot show. And I learned to treat every number as something that has to trace back to a source table. Every figure in the write-up is read from a registry of six hundred and twenty-nine entries and re-checked by an independent script. Thanks for watching.
+## 8. Data: real learner speech, tested on unseen speakers  (7:30–8:10)
 
-## 16. Sources and credits  (13:46–13:56)
+Now the technical side. I used two public corpora. SpeechOcean762 has five thousand short utterances from two hundred and fifty non-native speakers, half of them children, with expert scores at sentence, word and phone level. L2-ARCTIC has twenty-four speakers with six first languages and about thirty-six hundred utterances with phone errors marked. Every split is by speaker, so a test score says how the model treats a new learner, not how well it remembers voices.
 
-The sources and datasets are on screen. The code is in the zip with a README, and the model weights are linked from the README.
+## 9. Method: a ladder that adds one thing at a time  (8:10–8:55)
+
+I compared four systems, each adding one thing. B, the baseline, is a random forest on MFCCs, pitch, energy and pause features. F uses a frozen WavLM encoder, a self-supervised speech model, with a small learned head. FT-base fine-tunes that encoder end to end, one model per task. And MT-GN15 is a single fine-tuned encoder with seven heads, balanced with GradNorm so no task starves the others. It's the model the app serves. In Sprint 11 I added one more, offline; I'll come to it.
+
+## 10. How the app works  (8:55–9:15)
+
+The app is a React front end and a Python backend. It converts the audio to sixteen kilohertz, aligns it with the Montreal Forced Aligner, and runs the model on a CPU. About four seconds per recording, almost all of it alignment, and no audio is stored.
+
+## 11. Evaluation: fixed in advance, resampled by speaker  (9:15–9:50)
+
+Utterances from one speaker aren't independent, so uncertainty comes from a bootstrap that resamples speakers five hundred times, with paired comparisons. Comparison families were declared in advance and Holm-corrected. Every selection was made on validation, by a rule written before the run, and the test set was touched once per system. Sprint 11 added four more families, H4 to H7, under the same rules.
+
+## 12. Pretrained features win on all nine tasks  (9:50–10:30)
+
+Here's the main result. Going from the traditional baseline to the fine-tuned model improves every one of the nine tasks, and all nine survive the Holm correction. The gains run from about five percent on word accuracy to thirty-nine percent on phone error detection in L2-ARCTIC. Most of that comes from the pretrained representation; fine-tuning adds a smaller step. It is the same comparison as the green dots and orange diamonds, on 125 speakers instead of 12.
+
+## 13. One encoder for seven heads, once balanced  (10:30–11:10)
+
+Can one shared encoder replace seven models? With equal loss weights, almost: the mispronounced-phone head got worse by 0.026 F1. I measured why: it received about four and a half percent of the encoder's gradient, while the sentence heads took seventy-three percent. GradNorm balances that, and the head is back to parity. The claim is parity at one seventh of the encoder cost, not an improvement.
+
+## 14. Against the published state of the art  (11:10–11:50)
+
+How does this compare with published work? GOPT, from ICASSP 2022, reports results on exactly the same 2,500 test utterances. The stars are GOPT; the thick orange bars are my served model with ninety-five percent intervals. At sentence level GOPT's value sits inside my interval on all four scores, so: not distinguishable. At word and phone level GOPT is clearly ahead, 0.533 against 0.462 on word accuracy. That gap is what Sprint 11 went after.
+
+## 15. Sprint 11: closing part of the word-level gap  (11:50–12:40)
+
+My served model scores each phone on its own, while GOPT is a transformer over the whole phone sequence. So I added context-aware word and phone heads that also read the phoneme recognizer's output. Word-accuracy correlation rose from 0.462 to 0.575, and mispronunciation F1 from 0.681 to 0.717, both significant after correction; phone score didn't move significantly. Against GOPT that's not distinguishable, not better, and it isn't served yet. Two fixes for the squeezed low scores, calibration maps and a correlation loss, failed their rules and are reported as negative results.
+
+## 16. A negative result: the child and teen gap  (12:40–13:25)
+
+The result I most want to be straight about. For mispronounced-sound detection, children and teens score lower than adults, 0.584 against 0.709 macro-F1, and it's the only age gap that survives correction. I tried reweighting the loss and augmenting adult speech to sound younger, tested the one eligible candidate once, and it made things worse: the gap went from 0.120 to 0.154, not distinguishable from zero. Per-age thresholds didn't help either. So my diagnosis was wrong, and the gap is documented as a limitation.
+
+## 17. What worked, what did not, what is next  (13:25–14:15)
+
+To wrap up. What worked: pretrained speech beats handcrafted features everywhere, one encoder does seven jobs once balanced, and tuned flags catch far more real word problems. What didn't: reliably naming the exact sound, the child and teen gap, and silent alignment failures. Next: serve the composite model, real child speech with phone labels, and a study with actual learners. What I learned: without participants, live checks on real recordings stand in for a user study, as long as I say what they can't show, and every number has to trace back to a source table. Thanks for watching.
+
+## 18. Sources and credits  (14:15–14:25)
+
+The sources and datasets are on screen. The code is in the zip with a README, and the model weights are linked from it.
