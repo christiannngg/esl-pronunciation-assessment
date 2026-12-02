@@ -61,3 +61,5 @@ s8_*.out
 slurm-*.out
 _sync/
 _to_delete/
+
+Claude outputs
