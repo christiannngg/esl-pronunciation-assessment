@@ -11,17 +11,22 @@ describe("LearnerResults", () => {
     expect(screen.getByTestId("learner-level")).toHaveTextContent(/clear/i);
   });
 
+  it("says the overall score is not an average of the three below", () => {
+    render(<LearnerResults result={SAMPLE_ASSESSMENT} />);
+    expect(screen.getByTestId("overall-note")).toHaveTextContent(/not an average/);
+  });
+
   it("explains sounds, smoothness and melody in plain words", () => {
     render(<LearnerResults result={SAMPLE_ASSESSMENT} />);
     for (const key of ["accuracy", "fluency", "prosodic"]) expect(screen.getByTestId(`skill-${key}`)).toBeInTheDocument();
     expect(screen.getByText(/Do you speak without long stops/)).toBeInTheDocument();
   });
 
-  it("tells the learner which word and sound to practise first", () => {
+  it("tells the learner which word and sound to practice first", () => {
     render(<LearnerResults result={SAMPLE_ASSESSMENT} />);
-    const list = screen.getByRole("region", { name: "Practise these first" });
+    const list = screen.getByRole("region", { name: "Practice these first" });
     expect(within(list).getByText("world")).toBeInTheDocument();
-    expect(within(list).getByText(/Practise the/, { selector: "span" })).toBeInTheDocument();
+    expect(within(list).getByText(/Practice the/, { selector: "span" })).toBeInTheDocument();
   });
 
   it("always shows the scoring legend", () => {
@@ -29,12 +34,30 @@ describe("LearnerResults", () => {
     expect(screen.getByRole("region", { name: "How to read your results" })).toBeInTheDocument();
   });
 
-  it("shows each sound of a tapped word as good or to practise", async () => {
+  it("shows each sound of a tapped word as good or to practice", async () => {
     render(<LearnerResults result={SAMPLE_ASSESSMENT} />);
-    await userEvent.click(within(screen.getByRole("region", { name: "Practise these first" })).getByRole("button", { name: /world/ }));
+    await userEvent.click(within(screen.getByRole("region", { name: "Practice these first" })).getByRole("button", { name: /world/ }));
     const sounds = screen.getByRole("region", { name: "Sounds in world" });
-    expect(within(sounds).getByText("Practise this sound")).toBeInTheDocument();
+    expect(within(sounds).getByText("Practice this sound")).toBeInTheDocument();
     expect(within(sounds).getByText("Good")).toBeInTheDocument();
+  });
+
+  it("never calls a word clear when one of its sounds is flagged", () => {
+    const words = SAMPLE_ASSESSMENT.words.map((word) => ({ ...word, accuracy: 10 }));
+    render(<LearnerResults result={{ ...SAMPLE_ASSESSMENT, words }} />);
+    const list = screen.getByRole("region", { name: "Practice these first" });
+    expect(within(list).getByRole("button", { name: /world/ })).toHaveAttribute("data-band", "mostly");
+  });
+
+  it("explains a low-scoring word whose sounds are all good", async () => {
+    const words = SAMPLE_ASSESSMENT.words.map((word) => ({ ...word, accuracy: 1, phones: word.phones.map((phone) => ({ ...phone, flagged: false })) }));
+    render(<LearnerResults result={{ ...SAMPLE_ASSESSMENT, words }} />);
+    const list = screen.getByRole("region", { name: "Practice these first" });
+    await userEvent.click(within(list).getByRole("button", { name: /world/ }));
+    const sounds = screen.getByRole("region", { name: "Sounds in world" });
+    expect(within(sounds).getByText(/can’t tell which sound/)).toBeInTheDocument();
+    expect(within(sounds).getAllByText("Not sure").length).toBeGreaterThan(0);
+    expect(within(sounds).queryByText("Good")).not.toBeInTheDocument();
   });
 
   it("compares with the last try when there is one", () => {

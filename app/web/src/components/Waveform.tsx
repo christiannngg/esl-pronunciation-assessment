@@ -14,6 +14,8 @@ interface Props {
   words: WordFeedback[];
   cuts: BandCuts;
   selectedIndex: number | null;
+  /** Overrides the score-only band, for a view that also counts flagged sounds. */
+  bandOf?: (word: WordFeedback) => Band;
   onSelect: (index: number) => void;
   /** Expert word scores, shown under each word when the clip has them (demo mode). */
   expertWords?: DemoWord[] | null;
@@ -26,7 +28,8 @@ interface Props {
 type State = { status: "loading" } | { status: "ready"; bars: number[]; durationS: number; url: string } | { status: "failed" };
 
 /** The recording's waveform with each word's span marked in its band colour. Selecting a word plays just that word. */
-export function Waveform({ blob, words, cuts, selectedIndex, onSelect, expertWords, labels = BAND_LABEL, decode = decodeMono }: Props) {
+export function Waveform({ blob, words, cuts, selectedIndex, onSelect, expertWords, labels = BAND_LABEL, decode = decodeMono, bandOf }: Props) {
+  const statusOf = (word: WordFeedback) => (bandOf ? bandOf(word) : wordBand(word.accuracy, cuts));
   const [state, setState] = useState<State>({ status: "loading" });
   const [playhead, setPlayhead] = useState<number | null>(null);
   const audio = useRef<HTMLAudioElement>(null);
@@ -104,7 +107,7 @@ export function Waveform({ blob, words, cuts, selectedIndex, onSelect, expertWor
             <rect
               key={`span-${index}`}
               className="waveform-span"
-              data-band={wordBand(word.accuracy, cuts)}
+              data-band={statusOf(word)}
               data-selected={selectedIndex === index}
               x={x(word.start)}
               y={0}
@@ -123,7 +126,7 @@ export function Waveform({ blob, words, cuts, selectedIndex, onSelect, expertWor
       </div>
       <div className="waveform-words">
         {words.map((word, index) => {
-          const band = wordBand(word.accuracy, cuts);
+          const band = statusOf(word);
           const expert = expertWords?.[index]?.accuracy;
           return (
             <button

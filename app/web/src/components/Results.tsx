@@ -144,7 +144,7 @@ export function Results({ result, sensitivity, onSensitivityChange, audio, exper
       </div>
 
       <p className="mt-12 max-w-[60ch] border-l-2 border-border pl-4 text-sm text-muted-foreground">
-        These scores are estimates to help you practise, not a grade. Word and sound feedback is less reliable than the overall scores, so use it as a
+        These scores are estimates to help you practice, not a grade. Word and sound feedback is less reliable than the overall scores, so use it as a
         guide.
       </p>
     </section>

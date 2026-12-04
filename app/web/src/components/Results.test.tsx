@@ -35,7 +35,7 @@ describe("Results", () => {
 
   it("always says the scores are estimates", () => {
     render(<Results result={SAMPLE_ASSESSMENT} />);
-    expect(screen.getByText(/estimates to help you practise/)).toBeInTheDocument();
+    expect(screen.getByText(/estimates to help you practice/)).toBeInTheDocument();
   });
 
   it("starts the sensitivity slider at the server's threshold", () => {

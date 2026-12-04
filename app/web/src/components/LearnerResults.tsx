@@ -1,10 +1,11 @@
-import { ArrowRight, Check, TriangleAlert } from "lucide-react";
+import { ArrowRight, Check, Minus, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import type { Assessment, PhoneFeedback, WordFeedback } from "../api/types";
 import { WARNING_COPY } from "../copy/errors";
 import { describeSound } from "../copy/sounds";
-import { DEFAULT_CUTS, wordBand, type Band, type BandCuts } from "../scoring/bands";
+import { DEFAULT_CUTS, type Band, type BandCuts } from "../scoring/bands";
 import { LEARNER_BAND_LABEL, SCORE_LEVELS, SKILLS, displayScore, scoreLevel } from "../scoring/levels";
+import { wordStatus } from "../scoring/wordStatus";
 import { Alert } from "@/components/ui/alert";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -36,8 +37,8 @@ function ScoreHero({ result }: { result: Assessment }) {
   const level = scoreLevel(result.sentence.total);
   const shown = displayScore(result.sentence.total);
   const cuts = cutsOf(result);
-  const wordsClear = result.words.filter((word) => wordBand(word.accuracy, cuts) === "clear").length;
-  const soundsToPractise = result.words.reduce((total, word) => total + word.phones.filter((phone) => phone.flagged).length, 0);
+  const wordsClear = result.words.filter((word) => wordStatus(word, cuts) === "clear").length;
+  const soundsToPractice = result.words.reduce((total, word) => total + word.phones.filter((phone) => phone.flagged).length, 0);
   return (
     <Card className="border-foreground/30">
       <CardContent className="grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
@@ -64,9 +65,9 @@ function ScoreHero({ result }: { result: Assessment }) {
               </dd>
             </div>
             <div>
-              <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Sounds to practise</dt>
+              <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Sounds to practice</dt>
               <dd className="m-0 text-xl font-bold tabular-nums">
-                <span className={soundsToPractise > 0 ? "text-practice" : "text-clear"}>{soundsToPractise}</span>
+                <span className={soundsToPractice > 0 ? "text-practice" : "text-clear"}>{soundsToPractice}</span>
               </dd>
             </div>
           </dl>
@@ -140,13 +141,16 @@ function heardText(phone: PhoneFeedback): string | null {
   return null;
 }
 
+const WHOLE_WORD_NOTE = "This word could be clearer, but we can’t tell which sound. Say the whole word again.";
+
 /** The words to work on first (at most three), with the sound in each that needs the work. */
 function PracticeFirst({ result, onSelect }: { result: Assessment; onSelect: (index: number) => void }) {
   const cuts = cutsOf(result);
   const candidates = result.words
     .map((word, index) => ({ word, index }))
-    .filter(({ word }) => wordBand(word.accuracy, cuts) === "practice" || flaggedPhones(word).length > 0)
-    .sort((a, b) => a.word.accuracy - b.word.accuracy)
+    .filter(({ word }) => wordStatus(word, cuts) !== "clear")
+    // red words before amber ones, then the lowest score first
+    .sort((a, b) => Number(wordStatus(b.word, cuts) === "practice") - Number(wordStatus(a.word, cuts) === "practice") || a.word.accuracy - b.word.accuracy)
     .slice(0, 3);
 
   if (candidates.length === 0) {
@@ -164,7 +168,7 @@ function PracticeFirst({ result, onSelect }: { result: Assessment; onSelect: (in
       <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.2em]">Practice these first</h3>
       <ol className="m-0 grid list-none gap-3 p-0">
         {candidates.map(({ word, index }) => {
-          const band = wordBand(word.accuracy, cuts);
+          const band = wordStatus(word, cuts);
           const sounds = flaggedPhones(word);
           return (
             <li key={`${word.text}-${index}`}>
@@ -172,7 +176,8 @@ function PracticeFirst({ result, onSelect }: { result: Assessment; onSelect: (in
                 type="button"
                 onClick={() => onSelect(index)}
                 className="flex w-full flex-col gap-2 rounded-md border border-border border-l-4 bg-card p-4 text-left transition-colors hover:bg-accent"
-                style={{ borderLeftColor: `var(--${band === "mostly" ? "mostly" : "practice"})` }}
+                data-band={band}
+                style={{ borderLeftColor: `var(--${band})` }}
               >
                 <span className="text-2xl font-bold">{word.text}</span>
                 {sounds.length > 0 ? (
@@ -183,7 +188,7 @@ function PracticeFirst({ result, onSelect }: { result: Assessment; onSelect: (in
                     </span>
                   ))
                 ) : (
-                  <span className="text-base text-muted-foreground">Say this word again, slowly and clearly.</span>
+                  <span className="text-base text-muted-foreground">{WHOLE_WORD_NOTE}</span>
                 )}
               </button>
             </li>
@@ -194,11 +199,14 @@ function PracticeFirst({ result, onSelect }: { result: Assessment; onSelect: (in
   );
 }
 
-/** Each sound of the chosen word: good, or one to practise. */
-function SoundsOfWord({ word }: { word: WordFeedback }) {
+/** Each sound of the chosen word: good, or one to practice. */
+function SoundsOfWord({ word, status }: { word: WordFeedback; status: Band }) {
+  // The word scored low but no sound was flagged: the sounds cannot be called good.
+  const unsure = status !== "clear" && flaggedPhones(word).length === 0;
   return (
     <section aria-label={`Sounds in ${word.text}`} className="mt-5 border-t border-border pt-5">
       <h4 className="mb-3 text-2xl font-bold">{word.text}</h4>
+      {unsure && <p className="mb-3 mt-0 text-sm text-mostly">{WHOLE_WORD_NOTE}</p>}
       <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
         {word.phones.map((phone, index) => {
           const sound = describeSound(phone.phone);
@@ -208,13 +216,13 @@ function SoundsOfWord({ word }: { word: WordFeedback }) {
               key={`${phone.phone}-${index}`}
               className={cn(
                 "flex min-w-[8rem] flex-col gap-1 rounded-md border px-4 py-3",
-                phone.flagged ? "border-practice/70 bg-practice/10" : "border-clear/40 bg-clear/5",
+                phone.flagged ? "border-practice/70 bg-practice/10" : unsure ? "border-border bg-card" : "border-clear/40 bg-clear/5",
               )}
             >
               <span className="text-xl font-bold">{sound.spell}</span>
-              <span className={cn("flex items-center gap-1.5 text-sm font-semibold", phone.flagged ? "text-practice" : "text-clear")}>
-                {phone.flagged ? <TriangleAlert aria-hidden="true" className="size-4" /> : <Check aria-hidden="true" className="size-4" />}
-                {phone.flagged ? "Practicre this sound" : "Good"}
+              <span className={cn("flex items-center gap-1.5 text-sm font-semibold", phone.flagged ? "text-practice" : unsure ? "text-muted-foreground" : "text-clear")}>
+                {phone.flagged ? <TriangleAlert aria-hidden="true" className="size-4" /> : unsure ? <Minus aria-hidden="true" className="size-4" /> : <Check aria-hidden="true" className="size-4" />}
+                {phone.flagged ? "Practice this sound" : unsure ? "Not sure" : "Good"}
               </span>
               {heard && <span className="max-w-[12rem] text-xs text-mostly">{heard}</span>}
             </li>
@@ -232,7 +240,7 @@ function WordStrip({ result, label }: { result: Assessment; label: string }) {
       <p className="m-0 mb-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{label}</p>
       <ul className="m-0 flex list-none flex-wrap gap-1 p-0">
         {result.words.map((word, index) => {
-          const band = wordBand(word.accuracy, cuts);
+          const band = wordStatus(word, cuts);
           return (
             <li key={`${word.text}-${index}`} data-band={band} className="rounded-sm border-t-4 border-[var(--band)] bg-card px-2 py-1 text-sm font-semibold">
               {word.text} <span className="sr-only">({LEARNER_BAND_LABEL[band]})</span>
@@ -281,7 +289,7 @@ function Legend() {
       <Card>
         <CardContent className="grid gap-8 md:grid-cols-3">
           <div>
-            <h4 className="m-0 mb-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Scores, out of 10</h4>
+            <h4 className="m-0 mb-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Overall and detail scores, out of 10</h4>
             <ul className="m-0 grid list-none gap-3 p-0">
               {SCORE_LEVELS.map((level) => (
                 <li key={level.band} className="grid grid-cols-[0.75rem_1fr] gap-x-3">
@@ -299,15 +307,15 @@ function Legend() {
             <ul className="m-0 grid list-none gap-3 p-0">
               <li className="grid grid-cols-[0.75rem_1fr] gap-x-3">
                 <span className="mt-1.5 size-3 bg-clear" aria-hidden="true" />
-                <span><strong className="text-clear">Clear</strong><span className="block text-sm text-muted-foreground">Easy to understand.</span></span>
+                <span><strong className="text-clear">Clear</strong><span className="block text-sm text-muted-foreground">No sounds to work on.</span></span>
               </li>
               <li className="grid grid-cols-[0.75rem_1fr] gap-x-3">
                 <span className="mt-1.5 size-3 bg-mostly" aria-hidden="true" />
-                <span><strong className="text-mostly">Almost there</strong><span className="block text-sm text-muted-foreground">Understandable, but could be clearer.</span></span>
+                <span><strong className="text-mostly">Almost there</strong><span className="block text-sm text-muted-foreground">A sound or the whole word could be clearer.</span></span>
               </li>
               <li className="grid grid-cols-[0.75rem_1fr] gap-x-3">
                 <span className="mt-1.5 size-3 bg-practice" aria-hidden="true" />
-                <span><strong className="text-practice">Needs practice</strong><span className="block text-sm text-muted-foreground">Hard to understand. Work on this word.</span></span>
+                <span><strong className="text-practice">Needs practice</strong><span className="block text-sm text-muted-foreground">Worth another try: both the word and a sound in it.</span></span>
               </li>
             </ul>
           </div>
@@ -316,13 +324,14 @@ function Legend() {
             <ul className="m-0 grid list-none gap-3 p-0 text-sm">
               <li className="flex gap-2"><Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-clear" /><span><strong className="text-clear">Good</strong><span className="block text-muted-foreground">This sound was fine.</span></span></li>
               <li className="flex gap-2"><TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-practice" /><span><strong className="text-practice">Practice this sound</strong><span className="block text-muted-foreground">Say it again, slowly.</span></span></li>
+              <li className="flex gap-2"><Minus aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" /><span><strong className="text-muted-foreground">Not sure</strong><span className="block text-muted-foreground">The word could be clearer, but no one sound stood out.</span></span></li>
               <li className="flex gap-2"><span className="mt-0.5 size-4 shrink-0 text-center font-bold text-mostly" aria-hidden="true">?</span><span><strong className="text-mostly">We may have heard…</strong><span className="block text-muted-foreground">Our best guess of what we heard instead. It can be wrong.</span></span></li>
             </ul>
           </div>
         </CardContent>
       </Card>
       <p className="mt-4 max-w-[60ch] border-l-2 border-border pl-4 text-sm text-muted-foreground">
-        These scores are estimates to help you practise, not a grade. Word and sound feedback is less reliable than the overall score, so use it as a guide.
+        These scores are estimates to help you practice, not a grade. Word and sound feedback is less reliable than the overall score, so use it as a guide.
       </p>
     </section>
   );
@@ -333,6 +342,7 @@ export function LearnerResults({ result, audio, previous }: Props) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const cuts = cutsOf(result);
   const selectedWord = selectedIndex === null ? null : result.words[selectedIndex];
+  const bandOf = (word: WordFeedback) => wordStatus(word, cuts);
 
   return (
     <section aria-labelledby="results-heading" className="mt-14 border-t border-foreground pt-10">
@@ -353,11 +363,11 @@ export function LearnerResults({ result, audio, previous }: Props) {
 
       <h3 className="mb-3 mt-12 text-sm font-semibold uppercase tracking-[0.2em]">Word by word</h3>
       {audio && (
-        <Waveform blob={audio} words={result.words} cuts={cuts} selectedIndex={selectedIndex} onSelect={setSelectedIndex} labels={LEARNER_BAND_LABEL} />
+        <Waveform blob={audio} words={result.words} cuts={cuts} selectedIndex={selectedIndex} onSelect={setSelectedIndex} labels={LEARNER_BAND_LABEL} bandOf={bandOf} />
       )}
       <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Tap a word to hear it and see its sounds.</p>
-      <WordTimeline words={result.words} selectedIndex={selectedIndex} onSelect={setSelectedIndex} cuts={cuts} labels={LEARNER_BAND_LABEL} showScores={false} />
-      {selectedWord && <SoundsOfWord word={selectedWord} />}
+      <WordTimeline words={result.words} selectedIndex={selectedIndex} onSelect={setSelectedIndex} cuts={cuts} labels={LEARNER_BAND_LABEL} showScores={false} bandOf={bandOf} />
+      {selectedWord && <SoundsOfWord word={selectedWord} status={wordStatus(selectedWord, cuts)} />}
 
       <Legend />
     </section>
