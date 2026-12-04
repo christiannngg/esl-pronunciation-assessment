@@ -1,11 +1,25 @@
 # Independent numbers audit
 
-Registry entries re-read from source: 629. Checks run: 1729. Failures: 0.
+Registry entries re-read from source: 835. Checks run: 2404. Failures: 0.
 
 ## Checks by kind
 
 - `ci.point_inside_interval`: 61
-- `docs.traceable_decimals`: 231
+- `docs.traceable_decimals`: 368
+- `external.acoustic_model`: 10
+- `external.diff`: 7
+- `external.gopt_interval`: 6
+- `external.gopt_value`: 7
+- `external.ladder_matches_slices`: 24
+- `external.mse_from_rmse`: 1
+- `external.one_published_row`: 7
+- `external.our_pcc_source_row`: 6
+- `external.ours_matches_slices`: 6
+- `external.provenance`: 10
+- `external.same_test_items`: 6
+- `external.same_test_set_flag`: 7
+- `external.value_in_verbatim_row`: 20
+- `external.verdict`: 7
 - `guard.cal_rate`: 2
 - `guard.no_overlap`: 2
 - `guard.rule_in_code`: 1
@@ -27,12 +41,12 @@ Registry entries re-read from source: 629. Checks run: 1729. Failures: 0.
 - `planted.n_reads`: 1
 - `planted.no_guard_warning`: 1
 - `planted.totals`: 2
-- `registry.groups_complete`: 6
+- `registry.groups_complete`: 8
 - `registry.prose_evidence_present`: 43
 - `registry.prose_value_in_evidence`: 43
 - `registry.unique_keys`: 1
-- `registry.unique_row`: 586
-- `registry.value_matches_source`: 586
+- `registry.unique_row`: 792
+- `registry.value_matches_source`: 792
 - `t2.ci_excludes_zero_flag`: 16
 - `t2.delta_inside_ci`: 16
 - `t2.holm_flag`: 16
@@ -60,7 +74,7 @@ Registry entries re-read from source: 629. Checks run: 1729. Failures: 0.
 - Check 2 control-word accuracy: normal 9.94, planted 9.95
 - Guard on the 12 held-out clips: h11 (5), h12 (3) flagged (expert total in brackets).
 - docs/weakness_fix_casebook.md: every decimal traceable
-- docs/us92_no_participants.md: 5 decimals not traceable to the registry or raw CSVs (manual review): 3.3@L80, 2.7@L94, 6.1@L95, 6.1@L95, 3.1@L125
-- README.md: 1 decimals not traceable to the registry or raw CSVs (manual review): 3.10@L44
-- docs/model_card.md: 1 decimals not traceable to the registry or raw CSVs (manual review): 6.1@L40
+- docs/us92_no_participants.md: 4 decimals not traceable to the registry or raw CSVs (manual review): 2.7@L94, 6.1@L95, 6.1@L95, 3.1@L125
+- README.md: 1 decimals not traceable to the registry or raw CSVs (manual review): 3.10@L82
+- docs/model_card.md: 2 decimals not traceable to the registry or raw CSVs (manual review): 9.6@L7, 6.1@L44
 - Manual review of the 4 remaining us92 decimals (2026-11-27): 2.7 = model total 5.7135 minus expert 3 for h12 (heldout_replay.csv); 6.1 = the 6.13 minimum above, rounded; 3.1 = a section cross-reference. Failure-example word scores 9.2, 9.9, 8.5, 9.2, 5.2 match heldout_failure_example_words.csv. README 3.10 is the Python version; model_card 6.1 is the same 6.13 minimum. docs/methodology.md and docs/REPRODUCE.md are not scanned: they hold configuration values (learning rates, epochs) and no results.
